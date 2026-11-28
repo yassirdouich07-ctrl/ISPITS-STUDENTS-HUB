@@ -2622,6 +2622,7 @@ body{overflow-x:hidden}
     <aside class="sidebar" id="sidebar">
       <div class="side-label">MENU PRINCIPAL</div>
 
+      <button class="nav-item" data-page="Mon espace" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-user"/></svg></span>Mon espace</button>
       <button class="nav-item active" data-page="Accueil" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-home"/></svg></span>Accueil</button>
       <button class="nav-item" data-page="Annonces" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-bell"/></svg></span>Annonces<span class="ann-dot hidden" id="annDot"></span></button>
       <button class="nav-item" data-page="Recherche" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-search"/></svg></span>Recherche</button>
@@ -2703,36 +2704,6 @@ body{overflow-x:hidden}
                 <span class="td-go">↗</span>
               </button>
             </div>
-          </section>
-
-          <section class="smart-dashboard" id="smartDashboard" aria-label="Tableau de bord intelligent">
-            <div class="sd-heading"><div><span class="sd-kicker">VOTRE PARCOURS</span><h2>Tableau de bord intelligent</h2><p>Un aperçu de votre activité et de la prochaine étape utile.</p></div><span class="sd-live"><i></i> Personnel</span></div>
-            <div class="sd-metrics" id="sdMetrics"><div class="sd-loading">Chargement de votre activité…</div></div>
-            <div class="sd-lower">
-              <article class="sd-panel sd-next" id="sdNext"><div class="sd-panel-kicker">PROCHAINE ÉTAPE</div><h3>Préparons votre apprentissage</h3><p>Vos recommandations apparaîtront ici selon vos cours et vos révisions.</p><button type="button" data-open="AI Study Lab">Ouvrir AI Study Lab <span>↗</span></button></article>
-              <article class="sd-panel sd-recent"><div class="sd-panel-head"><div><div class="sd-panel-kicker">REPRENDRE</div><h3>Vos derniers cours importés</h3></div><button type="button" data-open="AI Study Lab">Voir tout</button></div><div id="sdRecent" class="sd-recent-list"><p class="sd-muted">Chargement…</p></div></article>
-            </div>
-            <div class="sd-planner">
-              <section class="sd-planner-card" aria-label="Objectifs hebdomadaires">
-                <div class="sd-section-title"><div><span class="sd-kicker">CAP SUR LA SEMAINE</span><h3>Mes objectifs hebdomadaires</h3><p>Définissez vos priorités et suivez leur réalisation.</p></div><span class="sd-pill" id="sdGoalCount">0 / 0</span></div>
-                <div class="sd-goal-progress"><span id="sdGoalBar" style="width:0%"></span></div>
-                <form class="sd-inline-form" id="sdGoalForm"><input id="sdGoalInput" maxlength="100" placeholder="Ex. Réviser la pharmacologie…" required><button class="sd-action" type="submit">+ Ajouter</button></form>
-                <div class="sd-goal-list" id="sdGoalList"><div class="sd-empty-small">Aucun objectif cette semaine.</div></div>
-              </section>
-              <section class="sd-planner-card" aria-label="Calendrier de révision">
-                <div class="sd-section-title"><div><span class="sd-kicker">ORGANISATION</span><h3>Calendrier de révision</h3><p>Planifiez vos séances et échéances.</p></div><span class="sd-pill">Personnel</span></div>
-                <div class="sd-calendar-head"><button type="button" id="sdCalPrev" aria-label="Mois précédent">‹</button><strong id="sdCalMonth"></strong><button type="button" id="sdCalNext" aria-label="Mois suivant">›</button></div>
-                <div class="sd-calendar-grid" id="sdCalendar"></div>
-                <form class="sd-inline-form" id="sdEventForm"><input id="sdEventTitle" maxlength="90" placeholder="Séance : Anatomie digestive" required><input id="sdEventDate" type="date" required><button class="sd-action" type="submit">Planifier</button></form>
-                <div class="sd-event-list" id="sdEventList"><div class="sd-empty-small">Aucune séance planifiée.</div></div>
-              </section>
-              <section class="sd-planner-card sd-wide" aria-label="Suivi des compétences">
-                <div class="sd-section-title"><div><span class="sd-kicker">DÉVELOPPEMENT PROFESSIONNEL</span><h3>Suivi de mes compétences</h3><p>Auto-évaluez votre progression, de « à découvrir » à « autonome ».</p></div><span class="sd-pill" id="sdSkillCount">0 compétence</span></div>
-                <div class="sd-skill-list" id="sdSkillList"></div>
-                <div class="sd-disclaimer">Auto-évaluation indicative : elle ne constitue pas une validation officielle. Les gestes cliniques doivent être évalués par un encadrant habilité, selon les protocoles de l'établissement.</div>
-              </section>
-            </div>
-            <div class="sd-footnote">Vos objectifs, séances et auto-évaluations sont enregistrés sur cet appareil et associés à votre compte sur ce navigateur. Ils ne constituent pas une note académique.</div>
           </section>
 
           <div class="stats-grid">
@@ -2903,6 +2874,43 @@ body{overflow-x:hidden}
           </div>
 
           <div class="bottom-footer">ISPITS STUDENTS HUB · Plateforme pédagogique indépendante · 2026</div>
+        </section>
+
+        <!-- ESPACE PERSONNEL ETUDIANT -->
+        <section id="studentSpacePage" class="hidden" aria-label="Mon espace étudiant">
+          <div class="welcome-row" style="margin-bottom:20px">
+            <div><div class="welcome-small">ESPACE PERSONNEL</div><h1>Mon espace étudiant</h1><p>Organisez vos révisions, suivez vos objectifs et développez vos compétences.</p></div>
+          </div>
+          <section class="smart-dashboard" id="smartDashboard" aria-label="Tableau de bord intelligent">
+            <div class="sd-heading"><div><span class="sd-kicker">VOTRE PARCOURS</span><h2>Tableau de bord intelligent</h2><p>Un aperçu de votre activité et de la prochaine étape utile.</p></div><span class="sd-live"><i></i> Personnel</span></div>
+            <div class="sd-metrics" id="sdMetrics"><div class="sd-loading">Chargement de votre activité…</div></div>
+            <div class="sd-lower">
+              <article class="sd-panel sd-next" id="sdNext"><div class="sd-panel-kicker">PROCHAINE ÉTAPE</div><h3>Préparons votre apprentissage</h3><p>Vos recommandations apparaîtront ici selon vos cours et vos révisions.</p><button type="button" data-open="AI Study Lab">Ouvrir AI Study Lab <span>↗</span></button></article>
+              <article class="sd-panel sd-recent"><div class="sd-panel-head"><div><div class="sd-panel-kicker">REPRENDRE</div><h3>Vos derniers cours importés</h3></div><button type="button" data-open="AI Study Lab">Voir tout</button></div><div id="sdRecent" class="sd-recent-list"><p class="sd-muted">Chargement…</p></div></article>
+            </div>
+            <div class="sd-planner">
+              <section class="sd-planner-card" aria-label="Objectifs hebdomadaires">
+                <div class="sd-section-title"><div><span class="sd-kicker">CAP SUR LA SEMAINE</span><h3>Mes objectifs hebdomadaires</h3><p>Définissez vos priorités et suivez leur réalisation.</p></div><span class="sd-pill" id="sdGoalCount">0 / 0</span></div>
+                <div class="sd-goal-progress"><span id="sdGoalBar" style="width:0%"></span></div>
+                <form class="sd-inline-form" id="sdGoalForm"><input id="sdGoalInput" maxlength="100" placeholder="Ex. Réviser la pharmacologie…" required><button class="sd-action" type="submit">+ Ajouter</button></form>
+                <div class="sd-goal-list" id="sdGoalList"><div class="sd-empty-small">Aucun objectif cette semaine.</div></div>
+              </section>
+              <section class="sd-planner-card" aria-label="Calendrier de révision">
+                <div class="sd-section-title"><div><span class="sd-kicker">ORGANISATION</span><h3>Calendrier de révision</h3><p>Planifiez vos séances et échéances.</p></div><span class="sd-pill">Personnel</span></div>
+                <div class="sd-calendar-head"><button type="button" id="sdCalPrev" aria-label="Mois précédent">‹</button><strong id="sdCalMonth"></strong><button type="button" id="sdCalNext" aria-label="Mois suivant">›</button></div>
+                <div class="sd-calendar-grid" id="sdCalendar"></div>
+                <form class="sd-inline-form" id="sdEventForm"><input id="sdEventTitle" maxlength="90" placeholder="Séance : Anatomie digestive" required><input id="sdEventDate" type="date" required><button class="sd-action" type="submit">Planifier</button></form>
+                <div class="sd-event-list" id="sdEventList"><div class="sd-empty-small">Aucune séance planifiée.</div></div>
+              </section>
+              <section class="sd-planner-card sd-wide" aria-label="Suivi des compétences">
+                <div class="sd-section-title"><div><span class="sd-kicker">DÉVELOPPEMENT PROFESSIONNEL</span><h3>Suivi de mes compétences</h3><p>Auto-évaluez votre progression, de « à découvrir » à « autonome ».</p></div><span class="sd-pill" id="sdSkillCount">0 compétence</span></div>
+                <div class="sd-skill-list" id="sdSkillList"></div>
+                <div class="sd-disclaimer">Auto-évaluation indicative : elle ne constitue pas une validation officielle. Les gestes cliniques doivent être évalués par un encadrant habilité, selon les protocoles de l'établissement.</div>
+              </section>
+            </div>
+            <div class="sd-footnote">Vos objectifs, séances et auto-évaluations sont personnels. Ils ne constituent pas une note académique.</div>
+          </section>
+
         </section>
 
         <!-- DYNAMIC PAGE -->
@@ -3263,6 +3271,7 @@ function showHome() {
   histPush("Accueil");
   stopSim();
   document.getElementById("homePage").classList.remove("hidden");
+  document.getElementById("studentSpacePage").classList.add("hidden");
   document.getElementById("innerPage").classList.add("hidden");
   setActiveNav("Accueil");
   document.getElementById("sidebar").classList.remove("open");
@@ -3288,6 +3297,18 @@ function openPage(pageName, arg) {
 
   const home = document.getElementById("homePage");
   const inner = document.getElementById("innerPage");
+  const studentSpace = document.getElementById("studentSpacePage");
+
+  if (pageName === "Mon espace") {
+    home.classList.add("hidden");
+    inner.classList.add("hidden");
+    studentSpace.classList.remove("hidden");
+    document.getElementById("sidebar").classList.remove("open");
+    renderSmartDashboard();
+    renderStudentPlanner();
+    return;
+  }
+  studentSpace.classList.add("hidden");
 
   if (pageName === "Accueil") {
     showHome();
