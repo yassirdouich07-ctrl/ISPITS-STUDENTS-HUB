@@ -415,6 +415,9 @@ button:focus-visible,input:focus-visible{
   border:1px solid var(--border);border-radius:14px;
   background:white;color:var(--text);transition:.2s;
 }
+.ai-study-lab-home-card .module-icon{background:linear-gradient(135deg,#e5fbf7,#eaf0ff);color:#159c94}
+.ai-study-lab-home-card{border-color:#ccebe6;background:linear-gradient(145deg,#fff 0%,#f7fffd 100%)}
+.ai-study-lab-home-card:hover{border-color:#79d4c8;box-shadow:0 8px 24px rgba(21,156,148,.12)}
 .module-card:hover{
   transform:translateY(-3px);border-color:#cce5e2;box-shadow:var(--shadow);
 }
@@ -2518,6 +2521,12 @@ body{overflow-x:hidden}
               <div class="module-icon"><svg class="ico"><use href="#i-file"/></svg></div>
               <h3>Résumés</h3>
               <p>Fiches de révision et synthèses pour mieux préparer vos examens.</p>
+              <span class="module-arrow">↗</span>
+            </button>
+<button class="module-card ai-study-lab-home-card" data-open="AI Study Lab" type="button" aria-label="Ouvrir AI Study Lab">
+              <div class="module-icon"><svg class="ico"><use href="#i-spark"/></svg></div>
+              <h3>AI Study Lab</h3>
+              <p>Transformez vos cours PDF en résumés, QCM, flashcards et supports de révision grâce à l’intelligence artificielle.</p>
               <span class="module-arrow">↗</span>
             </button>
 <button class="module-card" data-open="Stages" type="button">
