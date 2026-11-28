@@ -2188,6 +2188,45 @@ body{overflow-x:hidden}
 .sl-selected-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 10px;border-radius:30px;background:#edf8f6;color:#167d76;font-size:11px;font-weight:800;overflow-wrap:anywhere}
 .sl-work{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:14px;align-items:start}.sl-output{white-space:normal;line-height:1.75;color:#34485a;font-size:13px;min-width:0;overflow-wrap:anywhere}.sl-output h3{margin:18px 0 8px;color:var(--navy);font:750 20px Outfit,sans-serif}.sl-output h4{margin:14px 0 6px;color:var(--navy);font-size:14px}.sl-output li{margin:5px 0}.sl-output p{margin:7px 0}.sl-q{padding:14px;border:1px solid var(--border);border-radius:13px;margin:10px 0;background:#fff}.sl-q label{display:flex;gap:9px;align-items:flex-start;padding:8px 9px;margin-top:5px;border:1px solid #edf0f3;border-radius:9px;cursor:pointer;line-height:1.45}.sl-q label:has(input:checked){border-color:#65bdb4;background:#f2fbf9}.sl-correct{color:#16804b;font-weight:800}.sl-wrong{color:#b42318;font-weight:800}
 .sl-chat-panel{display:flex;flex-direction:column;min-height:390px}.sl-chat{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:440px;overflow:auto;padding:8px;background:#f8fafc;border:1px solid #edf0f3;border-radius:13px}.sl-chat-msg{max-width:92%;padding:11px 13px;border-radius:13px;background:#eef2f6;white-space:pre-wrap;line-height:1.6;font-size:12px;overflow-wrap:anywhere}.sl-chat-msg.user{align-self:flex-end;background:#e1f5f1;color:#155f5a}.sl-chat-form{display:flex;gap:8px;margin-top:10px}.sl-chat-form input{min-width:0;flex:1;border:1px solid var(--border);border-radius:11px;padding:12px;font-size:13px}.sl-empty{padding:22px 14px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed #e2e8ee;border-radius:13px;font-size:12px;line-height:1.6}
+
+.sl-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.sl-result-head h3{margin:8px 0 3px!important}.sl-result-head .sl-muted{margin:0!important}
+.sl-intro-card{padding:15px 17px;background:linear-gradient(135deg,#f0faf8,#f4f7ff);border:1px solid #d9eeea;border-radius:14px;margin:12px 0 16px;line-height:1.75}
+.sl-summary-section{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 12px rgba(16,43,70,.025)}
+.sl-summary-section h4{font:750 16px Outfit,sans-serif;margin:4px 0 10px!important}
+.sl-section-kicker{font-size:9px;letter-spacing:1.2px;font-weight:900;color:#159c94;margin-bottom:5px}
+.sl-subsection{margin:12px 0 4px;padding:10px 12px;border-left:3px solid #a5dcd5;background:#f8fbfb;border-radius:0 9px 9px 0}
+.sl-subsection h5{margin:0 0 5px;color:var(--navy);font-size:13px}
+.sl-source{display:block;color:#788899;font-size:10px;margin-top:9px}
+.sl-keypoints{background:#f3fbf8;border-color:#cce9df}.sl-glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sl-glossary>div{border:1px solid #e8edf0;border-radius:10px;padding:10px}.sl-glossary p{font-size:11px}.sl-glossary strong{display:block;color:#157f77;text-align:right}
+.sl-quiz-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px;background:#f6f9fb;border-radius:10px;color:#617487;font-size:11px;font-weight:700}
+.sl-quiz-toolbar span{padding:3px 7px}.sl-q{padding:16px!important;margin:12px 0!important;border-radius:14px!important}
+.sl-q-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:9px;letter-spacing:1px;font-weight:900;color:#159c94}
+.sl-difficulty{background:#f0f4f8;color:#64748b;border-radius:20px;padding:3px 8px;letter-spacing:0}
+.sl-options{display:grid;gap:7px;margin-top:12px}.sl-options label{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;padding:10px 11px!important;border:1px solid #e7edf0!important;border-radius:10px!important}
+.sl-options input{accent-color:#159c94;flex:none}.sl-option-letter{width:24px;height:24px;flex:none;border-radius:7px;background:#eef5f5;color:#177f78;display:grid;place-items:center;font-size:10px;font-weight:900}
+.sl-q.is-correct{border-color:#9bd7b7!important;background:#f8fdf9}.sl-q.is-wrong{border-color:#efc0b9!important;background:#fffafa}
+.sl-q-feedback{margin-top:10px;padding-top:8px;border-top:1px solid #edf0f3;font-size:11px;line-height:1.6}.sl-q-feedback:empty{display:none}
+.sl-answer-reveal{color:#177f78;font-weight:800}.sl-quiz-submit{position:sticky;bottom:8px;background:#fff;padding:12px;border:1px solid var(--border);border-radius:13px;box-shadow:0 8px 22px #102b4618;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}
+#slQuizScore{display:grid;text-align:right;color:var(--navy)}#slQuizScore strong{font-size:20px}#slQuizScore span{font-size:10px;color:var(--muted)}
+.sl-flash-stage{max-width:680px;margin:18px auto;padding:clamp(14px,3vw,25px);border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#f8fbfc,#f0f8f6)}
+.sl-flash-meta{display:flex;justify-content:space-between;gap:8px;color:#638078;font-size:10px;font-weight:900;letter-spacing:.8px;margin-bottom:12px}
+.sl-flip{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:230px!important;border-radius:17px!important;background:#fff!important;border:1px solid #d8e7e4!important;box-shadow:0 10px 26px rgba(15,75,70,.08)!important;padding:25px!important;cursor:pointer}
+.sl-flip.revealed{background:linear-gradient(145deg,#f0faf7,#fff)!important}.sl-flip small{font-size:10px;letter-spacing:1.4px;color:#159c94!important}.sl-flip strong{font-size:clamp(16px,2.6vw,21px);line-height:1.55}.sl-flip em{font-size:10px;font-style:normal;color:#82919d;font-weight:500}
+.sl-flash-progress{height:5px;border-radius:20px;background:#dcebe7;margin:14px 0;overflow:hidden}.sl-flash-progress span{display:block;height:100%;background:#159c94;border-radius:20px}
+.sl-flash-controls{justify-content:space-between}.sl-flash-controls button:disabled{opacity:.4}
+.sl-mindmap{padding:16px;background:linear-gradient(145deg,#f8fbfd,#f3f9f7);border:1px solid #e3eceb;border-radius:17px}
+.sl-mindmap-center{max-width:340px;margin:0 auto 22px;padding:15px 20px;text-align:center;color:#fff;background:linear-gradient(120deg,#12334f,#168d85);border-radius:14px;font:800 16px Outfit,sans-serif;box-shadow:0 8px 18px #12334f20}
+.sl-mindmap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sl-mind-branch{background:#fff;border:1px solid #dfe9eb;border-radius:13px;padding:12px;box-shadow:0 4px 12px #102b4608;min-width:0}
+.sl-mind-branch-title{display:flex;align-items:center;gap:8px;font-weight:850;color:#146e70;font-size:13px;padding-bottom:9px;border-bottom:1px solid #edf1f2}
+.sl-mind-branch-title span{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#e7f5f2;font-size:10px}
+.sl-mind-child{margin-top:8px;padding:8px 9px;border-left:2px solid #8bcfc4;background:#f7fafb;border-radius:0 8px 8px 0;font-size:11px;line-height:1.5}
+.sl-mind-child b{display:block;color:#29485c}.sl-mind-child small{display:block;margin-top:5px;color:#667b89}
+@media(max-width:600px){.sl-result-head{flex-direction:column}.sl-result-head .sl-actions{width:100%}.sl-result-head .sl-btn{flex:1}.sl-glossary,.sl-mindmap-grid{grid-template-columns:1fr}.sl-quiz-submit{align-items:flex-start;flex-direction:column}.sl-quiz-submit #slQuizScore{text-align:left}.sl-flip{min-height:210px!important}}
+@media print{.sl-result-head .sl-actions,.sl-quiz-submit button{display:none!important}.sl-output{font-size:12pt}.sl-summary-section,.sl-q,.sl-mind-branch{break-inside:avoid;box-shadow:none}}
+
 .sl-flip{width:100%;min-height:150px;border:1px solid #cce5e1;background:linear-gradient(145deg,#f6fbfa,#eaf7f4);border-radius:16px;padding:20px;text-align:center;color:var(--navy);font-weight:700;font-size:15px;line-height:1.65;box-shadow:0 8px 20px rgba(15,120,112,.06)}.sl-tree{display:grid;gap:10px}.sl-branch{padding:12px;border-left:3px solid var(--teal);background:#f7fafb;border-radius:8px}.sl-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sl-badge{display:inline-flex;padding:5px 9px;border-radius:20px;background:#eaf7f5;color:#147d76;font-size:10px;font-weight:800}.sl-note{border-left:3px solid #e5a23a;background:#fff9ed;padding:11px 13px;border-radius:9px;color:#77551b;font-size:11px;line-height:1.6}
 @media(max-width:850px){.sl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-work{grid-template-columns:1fr}.sl-chat-panel{min-height:0}}
 @media(max-width:600px){.sl-wrap{gap:12px}.sl-hero{padding:18px;border-radius:17px}.sl-hero h1{font-size:25px}.sl-hero p{font-size:12px;line-height:1.55}.sl-hero-icon{width:54px;height:54px;border-radius:16px;font-size:25px}.sl-hero-meta{margin-top:11px;gap:6px}.sl-hero-meta span{font-size:9px;padding:5px 8px}.sl-top-grid{grid-template-columns:1fr;gap:11px}.sl-panel{padding:14px;border-radius:15px}.sl-panel h2{font-size:18px}.sl-muted{font-size:11px;margin-bottom:10px}.sl-upload{min-height:0;padding:16px 12px}.sl-upload input{font-size:11px}.sl-upload .sl-btn{width:100%}.sl-docs{max-height:230px}.sl-doc{gap:7px;padding:9px}.sl-doc .sl-btn{padding:7px 8px!important;font-size:10px!important}.sl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sl-tool{padding:11px;min-height:112px;border-radius:13px}.sl-tool .ico2{width:33px;height:33px;font-size:19px;margin-bottom:8px}.sl-tool strong{font-size:12px}.sl-tool small{font-size:10px}.sl-tools-heading{align-items:flex-start;flex-direction:column;gap:5px}.sl-work{gap:11px}.sl-chat-panel{min-height:0}.sl-chat{max-height:340px;min-height:150px}.sl-chat-form{gap:7px}.sl-chat-form input{padding:11px;font-size:12px}.sl-chat-form .sl-btn{padding:10px 13px}.sl-output{font-size:12px}.sl-q{padding:11px}.sl-empty{padding:18px 11px}}
@@ -11210,7 +11249,8 @@ function slValidateGenerated(kind,value){
   const key=arrays[kind];
   if(key&&(!Array.isArray(value[key])||value[key].length===0))throw new Error("Le contenu généré ne contient pas la liste attendue : "+key+".");
   if(kind==="flashcards"&&value.cards.some(c=>!c||typeof c.front!=="string"||typeof c.back!=="string"))throw new Error("Certaines flashcards ne contiennent pas leur question et leur réponse.");
-  if(kind==="quiz"&&value.questions.some(q=>!q||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(Number(q.answer_index))))throw new Error("Une question QCM est incomplète.");
+  if(kind==="quiz"&&value.questions.some(q=>!q||typeof q.question!=="string"||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(Number(q.answer_index))||Number(q.answer_index)<0||Number(q.answer_index)>3))throw new Error("Une question QCM est incomplète ou ne possède pas exactement 4 choix.");
+  if(kind==="mindmap"&&value.branches.some(b=>!b||typeof b.title!=="string"||!Array.isArray(b.children)))throw new Error("La structure de la carte mentale est incomplète.");
   return value;
 }
 async function slParseOrRepair(raw,kind,docTitle){
@@ -11243,28 +11283,63 @@ async function slGenerate(kind){
 }
 async function slLoadOutputs(){if(!slSelected)return;const out=document.getElementById("slOutput");if(!out)return;const {data,error}=await db.from("study_lab_outputs").select("id,kind,title,content,created_at").eq("document_id",slSelected.id).order("created_at",{ascending:false}).limit(30);if(error){out.textContent="Impossible de charger l'historique.";return;}if(!data?.length){out.innerHTML='<div class="sl-empty">Aucun contenu généré pour ce cours.</div>';return;}out.innerHTML=`<h3>Historique des générations</h3>`+data.map(x=>`<button class="sl-tool" data-sl-history="${x.id}" type="button" style="width:100%;min-height:0;margin:5px 0"><strong>${slEsc(x.title)}</strong><small>${slEsc(x.kind)} · ${slFormatDate(x.created_at)}</small></button>`).join("");out.querySelectorAll("[data-sl-history]").forEach(b=>b.addEventListener("click",()=>{const item=data.find(x=>x.id===b.dataset.slHistory);if(item){slOutput=item;slRenderOutput(item);}}));}
 function slRenderOutput(item){
-  const box=document.getElementById("slOutput");if(!box)return;const c=item.content||{};let html=`<div class="sl-actions"><span class="sl-badge">${slEsc(item.kind)}</span><button class="sl-btn alt" id="slBackHistory" type="button">Historique</button></div><h3>${slEsc(c.title||item.title)}</h3>`;
+  const box=document.getElementById("slOutput");if(!box)return;
+  const c=item.content||{};
+  let html=`<div class="sl-result-head"><div><span class="sl-badge">${slEsc(item.kind)}</span><h3>${slEsc(c.title||item.title)}</h3><p class="sl-muted">Généré à partir de votre document sélectionné · contenu ancré dans le cours</p></div><div class="sl-actions"><button class="sl-btn alt" id="slBackHistory" type="button">Historique</button><button class="sl-btn alt" id="slPrint" type="button">Imprimer / PDF</button></div></div>`;
   if(item.kind==="summary"){
-    if(c.introduction)html+=`<p>${slEsc(c.introduction)}</p>`;
-    (c.sections||[]).forEach(x=>html+=`<h4>${slEsc(x.heading)}</h4><p>${slEsc(x.content)}</p>${x.page?`<small class="sl-muted">Source : ${slEsc(x.page)}</small>`:""}`);
-    if(c.key_points?.length)html+='<h4>Points essentiels</h4><ul>'+c.key_points.map(x=>`<li>${slEsc(x)}</li>`).join("")+'</ul>';
-    if(c.glossary?.length)html+='<h4>Glossaire FR / AR</h4>'+c.glossary.map(x=>`<p><b>${slEsc(x.term)}</b> — ${slEsc(x.meaning)} <span dir="rtl">${slEsc(x.arabic)}</span></p>`).join("");
+    if(c.introduction)html+=`<div class="sl-intro-card">${slEsc(c.introduction)}</div>`;
+    if(c.objectives?.length)html+=`<section class="sl-summary-section"><h4>Objectifs d’apprentissage</h4><ul>${c.objectives.map(x=>`<li>${slEsc(x)}</li>`).join("")}</ul></section>`;
+    (c.sections||[]).forEach((x,i)=>{
+      html+=`<section class="sl-summary-section"><div class="sl-section-kicker">PARTIE ${i+1}</div><h4>${slEsc(x.heading)}</h4><p>${slEsc(x.content)}</p>`;
+      (x.subsections||[]).forEach(y=>html+=`<div class="sl-subsection"><h5>${slEsc(y.heading)}</h5><p>${slEsc(y.content)}</p></div>`);
+      if(x.page)html+=`<small class="sl-source">Référence dans le document : ${slEsc(x.page)}</small>`;
+      html+=`</section>`;
+    });
+    if(c.key_points?.length)html+=`<section class="sl-summary-section sl-keypoints"><h4>À retenir absolument</h4><ul>${c.key_points.map(x=>`<li>${slEsc(x)}</li>`).join("")}</ul></section>`;
+    if(c.glossary?.length)html+=`<section class="sl-summary-section"><h4>Glossaire français – arabe</h4><div class="sl-glossary">${c.glossary.map(x=>`<div><b>${slEsc(x.term)}</b><p>${slEsc(x.meaning)}</p><strong dir="rtl">${slEsc(x.arabic)}</strong></div>`).join("")}</div></section>`;
   }else if(item.kind==="quiz"){
-    (c.questions||[]).forEach((q,i)=>html+=`<div class="sl-q" data-sl-q="${i}"><b>${i+1}. ${slEsc(q.question)}</b>${(q.options||[]).map((o,j)=>`<label><input type="radio" name="slq${i}" value="${j}"> ${slEsc(o)}</label>`).join("")}<div class="sl-q-feedback" style="font-size:12px;margin-top:6px"></div><input type="hidden" class="sl-q-answer" value="${Number(q.answer_index)}"><input type="hidden" class="sl-q-explain" value="${slEsc(q.explanation||"")}"></div>`);
-    html+='<button class="sl-btn" id="slCheckQuiz" type="button">Corriger mes réponses</button>';
+    html+=`<div class="sl-quiz-toolbar"><span>${(c.questions||[]).length} questions</span><span>Une seule bonne réponse par question</span><span id="slQuizProgress">0 / ${(c.questions||[]).length} répondues</span></div><div class="sl-quiz-list">`;
+    (c.questions||[]).forEach((q,i)=>html+=`<article class="sl-q" data-sl-q="${i}"><div class="sl-q-top"><span>QUESTION ${String(i+1).padStart(2,"0")}</span><span class="sl-difficulty">${slEsc(q.difficulty||"Révision")}</span></div><b>${slEsc(q.question)}</b><div class="sl-options">${(q.options||[]).map((o,j)=>`<label><input type="radio" name="slq${i}" value="${j}"><span class="sl-option-letter">${String.fromCharCode(65+j)}</span><span>${slEsc(o)}</span></label>`).join("")}</div><div class="sl-q-feedback"></div><input type="hidden" class="sl-q-answer" value="${Number(q.answer_index)}"><input type="hidden" class="sl-q-explain" value="${slEsc(q.explanation||"")}"></article>`);
+    html+=`</div><div class="sl-quiz-submit"><button class="sl-btn" id="slCheckQuiz" type="button">Corriger mes réponses</button><div id="slQuizScore" aria-live="polite"></div></div>`;
   }else if(item.kind==="flashcards"){
-    const cards=c.cards||[];const card=cards[slFlashIndex%Math.max(1,cards.length)];html+=card?`<div class="sl-flash-count">Carte ${slFlashIndex+1} / ${cards.length}</div><button class="sl-flip" id="slFlipCard" type="button">${slFlashRevealed?slEsc(card.back):slEsc(card.front)}<small style="display:block;margin-top:15px;color:var(--muted)">${slFlashRevealed?"Réponse":"Appuyez pour afficher la réponse"}</small></button><div class="sl-actions" style="margin-top:10px"><button class="sl-btn alt" id="slPrevCard" type="button">Précédente</button><button class="sl-btn" id="slNextCard" type="button">Suivante</button></div>`:'<p>Aucune carte générée.</p>';
+    const cards=c.cards||[];slFlashIndex=Math.min(slFlashIndex,Math.max(0,cards.length-1));
+    const card=cards[slFlashIndex];
+    html+=`<div class="sl-flash-stage">${card?`<div class="sl-flash-meta"><span>CARTE ${slFlashIndex+1} / ${cards.length}</span><span>${slEsc(card.category||"Révision")}</span></div><button class="sl-flip ${slFlashRevealed?"revealed":""}" id="slFlipCard" type="button"><small>${slFlashRevealed?"RÉPONSE":"QUESTION"}</small><strong>${slEsc(slFlashRevealed?card.back:card.front)}</strong><em>${slFlashRevealed?"Touchez pour revoir la question":"Touchez pour révéler la réponse"}</em></button><div class="sl-flash-progress"><span style="width:${((slFlashIndex+1)/Math.max(1,cards.length))*100}%"></span></div><div class="sl-actions sl-flash-controls"><button class="sl-btn alt" id="slPrevCard" type="button" ${slFlashIndex===0?"disabled":""}>Précédente</button><button class="sl-btn" id="slNextCard" type="button">${slFlashIndex===cards.length-1?"Recommencer":"Suivante"}</button></div>${card.page?`<small class="sl-source">Référence : ${slEsc(card.page)}</small>`:""}`:'<p>Aucune carte générée.</p>'}</div>`;
   }else if(item.kind==="mindmap"){
-    html+=`<div class="sl-branch"><b>${slEsc(c.central||c.title)}</b></div><div class="sl-tree">${(c.branches||[]).map(b=>`<div class="sl-branch"><b>${slEsc(b.title)}</b><ul>${(b.children||[]).map(x=>`<li>${slEsc(x)}</li>`).join("")}</ul>${b.page?`<small>${slEsc(b.page)}</small>`:""}</div>`).join("")}</div>`;
+    html+=`<div class="sl-mindmap"><div class="sl-mindmap-center">${slEsc(c.central||c.title)}</div><div class="sl-mindmap-grid">${(c.branches||[]).map((b,i)=>`<section class="sl-mind-branch"><div class="sl-mind-branch-title"><span>${String(i+1).padStart(2,"0")}</span>${slEsc(b.title)}</div>${(b.children||[]).map(ch=>typeof ch==="string"?`<div class="sl-mind-child">${slEsc(ch)}</div>`:`<div class="sl-mind-child"><b>${slEsc(ch.title)}</b>${(ch.children||[]).map(z=>`<small>${slEsc(z)}</small>`).join("")}</div>`).join("")}${b.page?`<small class="sl-source">Source : ${slEsc(b.page)}</small>`:""}</section>`).join("")}</div></div>`;
   }else if(item.kind==="clinical_case"){
-    (c.cases||[]).forEach((x,i)=>{html+=`<h4>Cas ${i+1}</h4><p>${slEsc(x.scenario)}</p>`+(x.questions||[]).map(q=>`<div class="sl-q"><b>${slEsc(q.question)}</b><details style="margin-top:8px"><summary>Voir la correction</summary><p>${slEsc(q.expected_answer)}</p><p>${slEsc(q.explanation)}</p></details></div>`).join("")+(x.learning_points||[]).map(p=>`<p>• ${slEsc(p)}</p>`).join("");});
+    (c.cases||[]).forEach((x,i)=>{html+=`<section class="sl-summary-section"><div class="sl-section-kicker">SITUATION CLINIQUE ${i+1}</div><p>${slEsc(x.scenario)}</p>`+(x.questions||[]).map(q=>`<div class="sl-q"><b>${slEsc(q.question)}</b><details style="margin-top:8px"><summary>Voir la correction</summary><p>${slEsc(q.expected_answer)}</p><p>${slEsc(q.explanation)}</p></details></div>`).join("")+(x.learning_points||[]).map(p=>`<p>• ${slEsc(p)}</p>`).join("")+`</section>`;});
   }
   if(c.limitations)html+=`<div class="sl-note">Limites du document : ${slEsc(c.limitations)}</div>`;
-  box.innerHTML=html;box.querySelector("#slBackHistory")?.addEventListener("click",slLoadOutputs);
+  box.innerHTML=html;
+  box.querySelector("#slBackHistory")?.addEventListener("click",slLoadOutputs);
+  box.querySelector("#slPrint")?.addEventListener("click",()=>window.print());
+  box.querySelector("#slCheckQuiz")?.addEventListener("click",slGradeQuiz);
+  box.querySelectorAll('.sl-options input').forEach(input=>input.addEventListener("change",slUpdateQuizProgress));
 }
-function slOutputAction(e){const b=e.target.closest("button");if(!b)return;if(b.id==="slCheckQuiz"){
-  let score=0,total=0;document.querySelectorAll(".sl-q").forEach(q=>{total++;const ans=Number(q.querySelector(".sl-q-answer").value),picked=q.querySelector("input[type=radio]:checked"),fb=q.querySelector(".sl-q-feedback");const ok=picked&&Number(picked.value)===ans;if(ok)score++;fb.innerHTML=`<span class="${ok?"sl-correct":"sl-wrong"}">${ok?"Bonne réponse":"Réponse incorrecte"}</span><br>${slEsc(q.querySelector(".sl-q-explain").value)}`;});b.textContent=`Résultat : ${score} / ${total}`;
-  }else if(b.id==="slFlipCard"){slFlashRevealed=!slFlashRevealed;slRenderOutput(slOutput);}else if(b.id==="slNextCard"){slFlashIndex++;slFlashRevealed=false;slRenderOutput(slOutput);}else if(b.id==="slPrevCard"){slFlashIndex=Math.max(0,slFlashIndex-1);slFlashRevealed=false;slRenderOutput(slOutput);}}
+function slUpdateQuizProgress(){
+  const total=document.querySelectorAll(".sl-q").length;
+  const answered=document.querySelectorAll(".sl-q input[type=radio]:checked").length;
+  const el=document.getElementById("slQuizProgress");if(el)el.textContent=`${answered} / ${total} répondues`;
+}
+function slGradeQuiz(){
+  const questions=[...document.querySelectorAll(".sl-q")];let score=0,answered=0;
+  questions.forEach(q=>{
+    const ans=Number(q.querySelector(".sl-q-answer").value);
+    const picked=q.querySelector("input[type=radio]:checked");
+    const fb=q.querySelector(".sl-q-feedback");
+    const ok=!!picked&&Number(picked.value)===ans;
+    if(picked)answered++;
+    if(ok)score++;
+    q.classList.toggle("is-correct",ok);q.classList.toggle("is-wrong",!ok);
+    fb.innerHTML=`<strong class="${ok?"sl-correct":"sl-wrong"}">${ok?"Bonne réponse":picked?"Réponse incorrecte":"Question non répondue"}</strong><p>${slEsc(q.querySelector(".sl-q-explain").value)}</p><p class="sl-answer-reveal">Bonne réponse : ${slEsc(q.querySelectorAll(".sl-options label")[ans]?.innerText||"")}</p>`;
+  });
+  const scoreBox=document.getElementById("slQuizScore");
+  if(scoreBox)scoreBox.innerHTML=`<strong>${score} / ${questions.length}</strong><span>${Math.round(score/Math.max(1,questions.length)*100)} % · ${answered} réponse(s) donnée(s)</span>`;
+  const btn=document.getElementById("slCheckQuiz");if(btn)btn.textContent="Correction affichée";
+}
+
+function slOutputAction(e){const b=e.target.closest("button");if(!b)return;if(b.id==="slFlipCard"){slFlashRevealed=!slFlashRevealed;slRenderOutput(slOutput);}else if(b.id==="slNextCard"){const n=slOutput?.content?.cards?.length||1;slFlashIndex=slFlashIndex>=n-1?0:slFlashIndex+1;slFlashRevealed=false;slRenderOutput(slOutput);}else if(b.id==="slPrevCard"){slFlashIndex=Math.max(0,slFlashIndex-1);slFlashRevealed=false;slRenderOutput(slOutput);}}
 async function slLoadChat(){const box=document.getElementById("slChat");if(!box||!slSelected)return;const {data,error}=await db.from("study_lab_chat_messages").select("role,content,created_at").eq("document_id",slSelected.id).order("created_at",{ascending:true}).limit(80);if(error){box.innerHTML='<div class="sl-empty">Impossible de charger la conversation.</div>';return;}slChat=data||[];slRenderChat();}
 function slRenderChat(){const box=document.getElementById("slChat");if(!box)return;if(!slChat.length){box.innerHTML='<div class="sl-empty">Bonjour ! Posez-moi une question sur le cours sélectionné.</div>';return;}box.innerHTML=slChat.map(m=>`<div class="sl-chat-msg ${m.role}">${slEsc(m.content)}</div>`).join("");box.scrollTop=box.scrollHeight;}
 async function slSendChat(e){e.preventDefault();const input=document.getElementById("slChatInput"),text=input.value.trim();if(!text||!slSelected||slBusy)return;input.value="";slBusy=true;const {error:saveUserErr}=await db.from("study_lab_chat_messages").insert({document_id:slSelected.id,user_id:currentUser.id,role:"user",content:text});if(saveUserErr){slSetStatus(saveUserErr.message,true);slBusy=false;return;}slChat.push({role:"user",content:text});slRenderChat();const placeholder={role:"assistant",content:"Réflexion en cours…"};slChat.push(placeholder);slRenderChat();
