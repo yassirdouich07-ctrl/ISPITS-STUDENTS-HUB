@@ -2406,6 +2406,19 @@ body{overflow-x:hidden}
   }
 }
 </style>
+
+<style id="ish-smart-dashboard-css">
+.smart-dashboard{margin:24px 0 30px;padding:clamp(18px,2.4vw,28px);border:1px solid #dce8eb;border-radius:22px;background:linear-gradient(145deg,#f7fbfc,#fff 58%,#f2f8f7);box-shadow:0 12px 34px #102b460a;color:#173b53}
+.sd-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.sd-kicker,.sd-panel-kicker{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#17867d}.sd-heading h2{margin:6px 0 5px;font:800 clamp(20px,2.3vw,27px)/1.2 Outfit,sans-serif;color:#163b53}.sd-heading p{margin:0;color:#738794;font-size:12px;line-height:1.6}.sd-live{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #d8e9e5;border-radius:30px;background:#f0faf7;color:#34766e;font-size:10px;font-weight:800;white-space:nowrap}.sd-live i{width:7px;height:7px;border-radius:50%;background:#28a88c;box-shadow:0 0 0 4px #28a88c18}
+.sd-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.sd-metric{min-width:0;padding:15px;border:1px solid #e2ebee;border-radius:15px;background:#fff}.sd-metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#82949e;font-size:10px;font-weight:700}.sd-metric-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#eaf6f3;color:#14877d;font-size:15px}.sd-metric strong{display:block;margin:12px 0 3px;color:#173d55;font:800 25px/1 Outfit,sans-serif}.sd-metric small{display:block;color:#82929b;font-size:10px;line-height:1.45}.sd-lower{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;margin-top:12px}.sd-panel{min-width:0;padding:17px;border:1px solid #e2ebee;border-radius:15px;background:#fff}.sd-next{background:linear-gradient(135deg,#153b58,#176b70);border:0;color:#fff}.sd-next .sd-panel-kicker{color:#9ce0d4}.sd-next h3,.sd-panel h3{margin:7px 0;color:#173d55;font:800 16px/1.35 Outfit,sans-serif}.sd-next h3{color:#fff}.sd-next p{margin:6px 0 15px;color:#d4e9e8;font-size:11px;line-height:1.7}.sd-next button{padding:9px 12px;border:1px solid #ffffff45;border-radius:10px;background:#ffffff16;color:#fff;font-size:11px;font-weight:800;cursor:pointer}.sd-next button span{margin-left:9px}.sd-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.sd-panel-head h3{margin-bottom:0}.sd-panel-head>button{border:0;background:transparent;color:#17867d;font-size:10px;font-weight:800;cursor:pointer}.sd-recent-list{display:grid;gap:7px;margin-top:12px}.sd-recent-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px;border:1px solid #edf1f2;border-radius:10px;background:#fbfdfd;text-align:left;cursor:pointer}.sd-recent-item:hover{border-color:#a9d8d0;background:#f3faf8}.sd-recent-icon{display:grid;place-items:center;flex:none;width:31px;height:34px;border-radius:9px;background:#eaf4f7;color:#28728a;font-size:14px}.sd-recent-copy{min-width:0;flex:1}.sd-recent-copy strong{display:block;overflow:hidden;color:#315266;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.sd-recent-copy small{display:block;margin-top:3px;color:#8a9aa3;font-size:9px}.sd-recent-arrow{color:#17867d}.sd-muted,.sd-loading{padding:10px;color:#8a9aa3;font-size:11px;line-height:1.6}.sd-footnote{margin-top:12px;color:#8a9aa3;font-size:9px;line-height:1.5}.sd-empty{padding:11px;border:1px dashed #dce7e9;border-radius:10px;color:#82939d;font-size:10px;line-height:1.6}
+@media(max-width:900px){.sd-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-lower{grid-template-columns:1fr}}
+@media(max-width:520px){.smart-dashboard{padding:15px;border-radius:17px}.sd-heading{gap:8px}.sd-heading p{font-size:11px}.sd-live{font-size:9px;padding:6px 8px}.sd-metric{padding:12px}.sd-metric strong{font-size:22px}.sd-panel{padding:14px}}
+.sd-planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;margin-top:13px}.sd-wide{grid-column:1/-1}.sd-planner-card{min-width:0;padding:18px;border:1px solid #e2ebee;border-radius:16px;background:#fff}.sd-section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}.sd-section-title h3{margin:4px 0;color:#173d55;font:800 16px/1.3 Outfit,sans-serif}.sd-section-title p{margin:0;color:#82929b;font-size:10px;line-height:1.5}.sd-pill{padding:5px 9px;border-radius:20px;background:#edf8f5;color:#168477;font-size:10px;font-weight:800;white-space:nowrap}.sd-inline-form{display:flex;gap:7px;margin:10px 0}.sd-inline-form input,.sd-inline-form select,.sd-inline-form textarea{min-width:0;width:100%;padding:10px 11px;border:1px solid #dce7e9;border-radius:9px;background:#fbfdfd;color:#23475b;font:inherit;font-size:11px;outline:none}.sd-inline-form input:focus,.sd-inline-form select:focus{border-color:#62bdb0;box-shadow:0 0 0 3px #62bdb01a}.sd-action{flex:none;padding:9px 12px;border:0;border-radius:9px;background:#176b70;color:#fff;font-size:11px;font-weight:800;cursor:pointer}.sd-goal-progress{height:7px;overflow:hidden;border-radius:20px;background:#edf2f3;margin:10px 0 12px}.sd-goal-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#168b83,#55bca8);transition:width .2s}.sd-goal-list,.sd-event-list,.sd-skill-list{display:grid;gap:7px}.sd-goal-row,.sd-event-row,.sd-skill-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #edf1f2;border-radius:10px;background:#fbfdfd}.sd-goal-row input[type=checkbox]{accent-color:#168b83;width:16px;height:16px;flex:none}.sd-goal-row span,.sd-event-copy,.sd-skill-copy{min-width:0;flex:1;color:#35566a;font-size:11px;line-height:1.45}.sd-goal-row.done span{text-decoration:line-through;color:#91a0a8}.sd-mini-delete{border:0;background:transparent;color:#9aa8ae;font-size:16px;cursor:pointer;padding:2px 5px}.sd-mini-delete:hover{color:#c44}.sd-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.sd-calendar-head strong{color:#25485c;font-size:12px}.sd-calendar-head button{border:1px solid #e1e9eb;border-radius:8px;background:#fff;color:#477080;padding:5px 9px;cursor:pointer}.sd-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.sd-calendar-dayname{text-align:center;color:#8b9aa2;font-size:9px;font-weight:800;padding:4px 0}.sd-calendar-day{position:relative;min-height:43px;border:1px solid #edf1f2;border-radius:8px;background:#fff;color:#36566a;font-size:10px;cursor:pointer}.sd-calendar-day.muted{opacity:.35}.sd-calendar-day.today{border-color:#168b83;background:#effaf7;font-weight:900}.sd-calendar-day.selected{box-shadow:inset 0 0 0 2px #168b83;background:#f0faf7}.sd-calendar-day.has-event:after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:#e29b43}.sd-event-row{align-items:flex-start}.sd-event-date{flex:none;min-width:43px;padding:5px;border-radius:8px;background:#eef7f6;color:#168477;text-align:center;font-size:9px;font-weight:900}.sd-event-date b{display:block;font-size:15px}.sd-event-copy strong{display:block;color:#315266;font-size:11px}.sd-event-copy small{display:block;margin-top:3px;color:#8a9aa3;font-size:9px}.sd-skill-row{align-items:center}.sd-skill-level{display:flex;gap:3px;flex:none}.sd-skill-level button{width:15px;height:15px;padding:0;border:1px solid #d9e5e7;border-radius:4px;background:#fff;cursor:pointer}.sd-skill-level button.on{border-color:#168b83;background:#168b83}.sd-skill-level button.on:after{content:"";display:block;width:5px;height:5px;margin:auto;border-radius:50%;background:white}.sd-empty-small{padding:10px;color:#8a9aa3;font-size:10px;line-height:1.5}.sd-disclaimer{margin-top:10px;color:#8999a1;font-size:9px;line-height:1.5}
+@media(max-width:760px){.sd-planner{grid-template-columns:1fr}.sd-wide{grid-column:auto}}
+@media(max-width:520px){.sd-planner-card{padding:14px}.sd-inline-form{flex-wrap:wrap}.sd-inline-form .sd-action{width:100%}.sd-calendar-day{min-height:37px}}
+
+</style>
+
 </head>
 
 <body>
@@ -2690,6 +2703,36 @@ body{overflow-x:hidden}
                 <span class="td-go">↗</span>
               </button>
             </div>
+          </section>
+
+          <section class="smart-dashboard" id="smartDashboard" aria-label="Tableau de bord intelligent">
+            <div class="sd-heading"><div><span class="sd-kicker">VOTRE PARCOURS</span><h2>Tableau de bord intelligent</h2><p>Un aperçu de votre activité et de la prochaine étape utile.</p></div><span class="sd-live"><i></i> Personnel</span></div>
+            <div class="sd-metrics" id="sdMetrics"><div class="sd-loading">Chargement de votre activité…</div></div>
+            <div class="sd-lower">
+              <article class="sd-panel sd-next" id="sdNext"><div class="sd-panel-kicker">PROCHAINE ÉTAPE</div><h3>Préparons votre apprentissage</h3><p>Vos recommandations apparaîtront ici selon vos cours et vos révisions.</p><button type="button" data-open="AI Study Lab">Ouvrir AI Study Lab <span>↗</span></button></article>
+              <article class="sd-panel sd-recent"><div class="sd-panel-head"><div><div class="sd-panel-kicker">REPRENDRE</div><h3>Vos derniers cours importés</h3></div><button type="button" data-open="AI Study Lab">Voir tout</button></div><div id="sdRecent" class="sd-recent-list"><p class="sd-muted">Chargement…</p></div></article>
+            </div>
+            <div class="sd-planner">
+              <section class="sd-planner-card" aria-label="Objectifs hebdomadaires">
+                <div class="sd-section-title"><div><span class="sd-kicker">CAP SUR LA SEMAINE</span><h3>Mes objectifs hebdomadaires</h3><p>Définissez vos priorités et suivez leur réalisation.</p></div><span class="sd-pill" id="sdGoalCount">0 / 0</span></div>
+                <div class="sd-goal-progress"><span id="sdGoalBar" style="width:0%"></span></div>
+                <form class="sd-inline-form" id="sdGoalForm"><input id="sdGoalInput" maxlength="100" placeholder="Ex. Réviser la pharmacologie…" required><button class="sd-action" type="submit">+ Ajouter</button></form>
+                <div class="sd-goal-list" id="sdGoalList"><div class="sd-empty-small">Aucun objectif cette semaine.</div></div>
+              </section>
+              <section class="sd-planner-card" aria-label="Calendrier de révision">
+                <div class="sd-section-title"><div><span class="sd-kicker">ORGANISATION</span><h3>Calendrier de révision</h3><p>Planifiez vos séances et échéances.</p></div><span class="sd-pill">Personnel</span></div>
+                <div class="sd-calendar-head"><button type="button" id="sdCalPrev" aria-label="Mois précédent">‹</button><strong id="sdCalMonth"></strong><button type="button" id="sdCalNext" aria-label="Mois suivant">›</button></div>
+                <div class="sd-calendar-grid" id="sdCalendar"></div>
+                <form class="sd-inline-form" id="sdEventForm"><input id="sdEventTitle" maxlength="90" placeholder="Séance : Anatomie digestive" required><input id="sdEventDate" type="date" required><button class="sd-action" type="submit">Planifier</button></form>
+                <div class="sd-event-list" id="sdEventList"><div class="sd-empty-small">Aucune séance planifiée.</div></div>
+              </section>
+              <section class="sd-planner-card sd-wide" aria-label="Suivi des compétences">
+                <div class="sd-section-title"><div><span class="sd-kicker">DÉVELOPPEMENT PROFESSIONNEL</span><h3>Suivi de mes compétences</h3><p>Auto-évaluez votre progression, de « à découvrir » à « autonome ».</p></div><span class="sd-pill" id="sdSkillCount">0 compétence</span></div>
+                <div class="sd-skill-list" id="sdSkillList"></div>
+                <div class="sd-disclaimer">Auto-évaluation indicative : elle ne constitue pas une validation officielle. Les gestes cliniques doivent être évalués par un encadrant habilité, selon les protocoles de l'établissement.</div>
+              </section>
+            </div>
+            <div class="sd-footnote">Vos objectifs, séances et auto-évaluations sont enregistrés sur cet appareil et associés à votre compte sur ce navigateur. Ils ne constituent pas une note académique.</div>
           </section>
 
           <div class="stats-grid">
@@ -10736,7 +10779,7 @@ async function loadHomeAnn() {
 // SYNCHRO CLOUD : progression (E-learning, Flashcards, Concours, scores) et Carnet de stage
 // Les données restent en local (rapide, hors ligne) et sont copiées dans Supabase (table user_data).
 // =====================================
-const CS_RE = /^ish_(el|carnet2|fc|conc|best|last)_/;
+const CS_RE = /^ish_(el|carnet2|fc|conc|best|last|student_planner)_/;
 const CS_PAGES = ["Carnet de stage", "E-learning", "Flashcards", "Préparation concours"];
 const csTsKey = k => "ish_ts_" + k;
 const csMine = k => !!currentUser && CS_RE.test(k) && k.includes(currentUser.id);
@@ -10758,6 +10801,7 @@ Storage.prototype.setItem = function (k, v) {
   }
 };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") csFlush(); });
+window.addEventListener("online", () => { if (currentUser && csDirty.size) csFlush(); });
 
 async function csFlush() {
   if (!currentUser || !csDirty.size) return;
@@ -10787,6 +10831,13 @@ function csMerge(k, a, b) {
     return { ...b, notes: [...(b.notes || []), ...(a.notes || []).filter(n => !ids.has(n.id))] };
   }
   if (/^ish_el_/.test(k)) return (a.xp || 0) > (b.xp || 0) ? a : b;
+  if (/^ish_student_planner_/.test(k)) {
+    const ta = Date.parse(a?._updatedAt || 0) || 0, tb = Date.parse(b?._updatedAt || 0) || 0;
+    if (ta > tb) return a;
+    if (tb > ta) return b;
+    const mergeById = (left, right) => [...new Map([...(left || []), ...(right || [])].filter(x => x && x.id).map(x => [x.id, x])).values()];
+    return { ...a, ...b, goals: mergeById(a?.goals, b?.goals), events: mergeById(a?.events, b?.events), skills: { ...(a?.skills || {}), ...(b?.skills || {}) }, _updatedAt: a?._updatedAt || b?._updatedAt || new Date().toISOString() };
+  }
   return (a && b && typeof a === "object" && typeof b === "object") ? Object.assign({}, a, b) : b;
 }
 
@@ -10815,7 +10866,7 @@ async function csPull() {
     await csFlush();
   } catch (e) { console.error("Synchro :", e); return; }
   if (changed) {
-    try { renderToday(); } catch (e) { /* ignoré */ }
+    try { renderToday(); renderStudentPlanner(); } catch (e) { /* ignoré */ }
     const act = document.querySelector(".nav-item.active")?.dataset.page;
     if (CS_PAGES.includes(act) && modalOverlay.classList.contains("hidden")) openPage(act);
   }
@@ -11062,7 +11113,84 @@ function revealHome() {
   setTimeout(() => { io.disconnect(); els.forEach(done); }, 2500);
 }
 
-function homeFx() { try { renderToday(); countUpAll(); revealHome(); } catch (e) { console.error("Animations :", e); } }
+
+// ===== Tableau de bord intelligent : indicateurs fondés sur les données réelles =====
+async function renderSmartDashboard(){
+  const root=document.getElementById("smartDashboard");
+  if(!root||!currentUser)return;
+  const metrics=document.getElementById("sdMetrics"),recent=document.getElementById("sdRecent"),next=document.getElementById("sdNext");
+  const uid=currentUser.id;
+  let docs=[],docCount=0,outputCount=0;
+  try{
+    const r=await db.from("study_lab_documents").select("id,title,original_name,page_count,created_at,status").eq("user_id",uid).order("created_at",{ascending:false}).limit(5);
+    if(!r.error)docs=r.data||[];
+    const c=await db.from("study_lab_documents").select("id",{count:"exact",head:true}).eq("user_id",uid);if(!c.error)docCount=Number(c.count||0);
+  }catch(e){console.warn("Dashboard documents:",e)}
+  try{
+    const r=await db.from("study_lab_outputs").select("id",{count:"exact",head:true}).eq("user_id",uid);
+    if(!r.error)outputCount=Number(r.count||0);
+  }catch(e){console.warn("Dashboard outputs:",e)}
+  let due=0,seen=0;
+  try{const st=JSON.parse(localStorage.getItem("ish_fc_"+mxUid())||"{}"),now=Date.now();Object.values(st).forEach(x=>{if(x&&typeof x.d==="number"){seen++;if(x.d<=now)due++}})}catch(e){}
+  let score=null;try{score=elLoad()}catch(e){}
+  const xp=score?Number(score.xp||0):0,streak=score?Number(score.streak||0):0;
+  const items=[
+    ["Cours importés","▤",String(docCount),docCount===1?"document enregistré":"documents enregistrés"],
+    ["Ressources IA","✦",String(outputCount),"productions sauvegardées"],
+    ["Flashcards à revoir","▧",String(due),seen?seen+" cartes suivies":"aucune carte encore suivie"],
+    ["Activité e-learning","⌁",xp+" XP","🔥 "+streak+" jour(s) de série"]
+  ];
+  metrics.innerHTML=items.map(x=>`<article class="sd-metric"><div class="sd-metric-top"><span>${x[0]}</span><span class="sd-metric-icon">${x[1]}</span></div><strong>${x[2]}</strong><small>${x[3]}</small></article>`).join("");
+  if(docs.length){
+    recent.innerHTML=docs.map(d=>`<button type="button" class="sd-recent-item" data-sd-doc="${String(d.id).replace(/[^a-zA-Z0-9_-]/g,"")}"><span class="sd-recent-icon">▤</span><span class="sd-recent-copy"><strong>${esc(d.title||d.original_name||"Cours sans titre")}</strong><small>${Number(d.page_count||0)} pages · ${d.created_at?new Date(d.created_at).toLocaleDateString("fr-FR"):"Document importé"}</small></span><span class="sd-recent-arrow">↗</span></button>`).join("");
+    recent.querySelectorAll("[data-sd-doc]").forEach(b=>b.addEventListener("click",()=>{openPage("AI Study Lab");}));
+  }else recent.innerHTML='<div class="sd-empty">Vous n’avez pas encore importé de cours dans AI Study Lab. Ajoutez un PDF pour créer votre premier espace de révision.</div>';
+  let recommendation="Commencez par importer un cours PDF dans AI Study Lab pour créer vos premières ressources de révision.";
+  let action="Ouvrir AI Study Lab",target="AI Study Lab";
+  if(due>0){recommendation=`Vous avez ${due} flashcard(s) à revoir. Une courte séance de répétition espacée peut vous aider à consolider vos acquis.`;action="Réviser mes flashcards";target="Flashcards"}
+  else if(docs.length&&outputCount===0){recommendation="Votre cours est importé. Générez un Notebook détaillé ou un premier QCM pour commencer à travailler activement."}
+  else if(docs.length&&outputCount>0){recommendation="Vous avez déjà créé des ressources avec vos cours. Passez à l’auto-évaluation avec un QCM ou un cas clinique.";action="Faire un entraînement";target="Examens & QCM"}
+  else if(streak>0){recommendation=`Vous avez une série d’apprentissage de ${streak} jour(s). Continuez avec une courte activité aujourd’hui.`;action="Continuer l’apprentissage";target="E-learning"}
+  next.querySelector("p").textContent=recommendation;
+  const btn=next.querySelector("button");btn.innerHTML=esc(action)+" <span>↗</span>";btn.dataset.open=target;
+}
+
+// ===== Planificateur étudiant : objectifs, calendrier et auto-évaluation =====
+const sdStateKey=()=>"ish_student_planner_"+(currentUser?.id||"anonymous");
+function sdReadState(){try{return JSON.parse(localStorage.getItem(sdStateKey())||"{}")}catch(e){return {}}}
+function sdWriteState(v){try{v={...v,_updatedAt:new Date().toISOString()};localStorage.setItem(sdStateKey(),JSON.stringify(v))}catch(e){console.warn("Planner storage:",e)}}
+function sdWeekKey(d=new Date()){const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));const w=Math.ceil((((x-y)/86400000)+1)/7);return `${x.getUTCFullYear()}-W${String(w).padStart(2,"0")}`}
+const sdDefaultSkills=["Hygiène des mains et prévention des infections","Mesure des paramètres vitaux","Évaluation de la douleur","Communication et relation soignant-soigné","Réalisation d'un pansement (sous supervision)","Préparation sécurisée d'un soin","Surveillance clinique et transmissions","Éducation thérapeutique du patient"];
+function renderStudentPlanner(){
+ const goalsEl=document.getElementById("sdGoalList");if(!goalsEl)return;
+ const state=sdReadState(),week=sdWeekKey(),goals=(state.goals||[]).filter(g=>g.week===week),done=goals.filter(g=>g.done).length;
+ document.getElementById("sdGoalCount").textContent=`${done} / ${goals.length}`;document.getElementById("sdGoalBar").style.width=(goals.length?Math.round(done/goals.length*100):0)+"%";
+ goalsEl.innerHTML=goals.length?goals.map(g=>`<label class="sd-goal-row ${g.done?"done":""}"><input type="checkbox" data-sd-goal="${g.id}" ${g.done?"checked":""}><span>${esc(g.text)}</span><button type="button" class="sd-mini-delete" data-sd-goal-del="${g.id}" aria-label="Supprimer">×</button></label>`).join(""):'<div class="sd-empty-small">Aucun objectif pour cette semaine. Ajoutez une priorité pour commencer.</div>';
+ goalsEl.querySelectorAll("[data-sd-goal]").forEach(el=>el.addEventListener("change",()=>{const st=sdReadState(),g=(st.goals||[]).find(x=>x.id===el.dataset.sdGoal);if(g)g.done=el.checked;sdWriteState(st);renderStudentPlanner()}));
+ goalsEl.querySelectorAll("[data-sd-goal-del]").forEach(el=>el.addEventListener("click",()=>{const st=sdReadState();st.goals=(st.goals||[]).filter(x=>x.id!==el.dataset.sdGoalDel);sdWriteState(st);renderStudentPlanner()}));
+ const gf=document.getElementById("sdGoalForm");if(gf&&!gf.dataset.bound){gf.dataset.bound="1";gf.addEventListener("submit",e=>{e.preventDefault();const inp=document.getElementById("sdGoalInput"),v=inp.value.trim();if(!v)return;const st=sdReadState();st.goals=st.goals||[];st.goals.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),text:v,week:sdWeekKey(),done:false});sdWriteState(st);inp.value="";renderStudentPlanner()})}
+ // Calendar month and selected date
+ if(!window.sdCalendarCursor)window.sdCalendarCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+ if(!window.sdCalendarSelected)window.sdCalendarSelected=new Date().toISOString().slice(0,10);
+ const cursor=window.sdCalendarCursor,year=cursor.getFullYear(),month=cursor.getMonth(),first=new Date(year,month,1),offset=(first.getDay()+6)%7,start=new Date(year,month,1-offset),events=state.events||[];
+ document.getElementById("sdCalMonth").textContent=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(cursor);
+ const cal=document.getElementById("sdCalendar"),dayNames=["L","M","M","J","V","S","D"];
+ cal.innerHTML=dayNames.map(x=>`<div class="sd-calendar-dayname">${x}</div>`).join("");
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,cls=[d.getMonth()!==month?"muted":"",iso===new Date().toISOString().slice(0,10)?"today":"",iso===window.sdCalendarSelected?"selected":"",events.some(x=>x.date===iso)?"has-event":""].filter(Boolean).join(" ");cal.insertAdjacentHTML("beforeend",`<button type="button" class="sd-calendar-day ${cls}" data-sd-date="${iso}">${d.getDate()}</button>`)}
+ cal.querySelectorAll("[data-sd-date]").forEach(b=>b.addEventListener("click",()=>{window.sdCalendarSelected=b.dataset.sdDate;renderStudentPlanner()}));
+ const prev=document.getElementById("sdCalPrev"),next=document.getElementById("sdCalNext");if(!prev.dataset.bound){prev.dataset.bound="1";prev.addEventListener("click",()=>{window.sdCalendarCursor.setMonth(window.sdCalendarCursor.getMonth()-1);renderStudentPlanner()});next.addEventListener("click",()=>{window.sdCalendarCursor.setMonth(window.sdCalendarCursor.getMonth()+1);renderStudentPlanner()})}
+ const dateInput=document.getElementById("sdEventDate");if(dateInput&&!dateInput.value)dateInput.value=window.sdCalendarSelected;
+ const ef=document.getElementById("sdEventForm");if(ef&&!ef.dataset.bound){ef.dataset.bound="1";ef.addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("sdEventTitle"),date=document.getElementById("sdEventDate"),st=sdReadState();st.events=st.events||[];st.events.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:title.value.trim(),date:date.value});sdWriteState(st);window.sdCalendarSelected=date.value;title.value="";renderStudentPlanner()})}
+ const selectedEvents=events.filter(x=>x.date===window.sdCalendarSelected).sort((a,b)=>a.date.localeCompare(b.date));
+ document.getElementById("sdEventList").innerHTML=`<div class="sd-section-title" style="margin:12px 0 7px"><div><p>${new Date(window.sdCalendarSelected+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p></div></div>`+(selectedEvents.length?selectedEvents.map(x=>`<div class="sd-event-row"><span class="sd-event-date"><b>${new Date(x.date+"T12:00:00").getDate()}</b>${new Date(x.date+"T12:00:00").toLocaleDateString("fr-FR",{month:"short"})}</span><span class="sd-event-copy"><strong>${esc(x.title)}</strong><small>Séance planifiée</small></span><button type="button" class="sd-mini-delete" data-sd-event-del="${x.id}" aria-label="Supprimer">×</button></div>`).join(""):'<div class="sd-empty-small">Aucune séance pour cette date.</div>');
+ document.getElementById("sdEventList").querySelectorAll("[data-sd-event-del]").forEach(b=>b.addEventListener("click",()=>{const st=sdReadState();st.events=(st.events||[]).filter(x=>x.id!==b.dataset.sdEventDel);sdWriteState(st);renderStudentPlanner()}));
+ // Competence levels: 0 découvrir, 1 observé, 2 avec supervision, 3 autonome (self-assessment only)
+ const levels=["À découvrir","Observé","Avec supervision","Auto-déclaré autonome"],skills=state.skills||{};
+ document.getElementById("sdSkillCount").textContent=`${Object.keys(skills).filter(k=>skills[k]>=3).length} / ${sdDefaultSkills.length} au niveau 3`;
+ document.getElementById("sdSkillList").innerHTML=sdDefaultSkills.map((name,i)=>{const level=Number(skills[name]||0);return `<div class="sd-skill-row"><span class="sd-skill-copy"><strong>${esc(name)}</strong><small style="display:block;color:#8a9aa3;margin-top:3px">${levels[level]}</small></span><span class="sd-skill-level" aria-label="Niveau ${level}">${[0,1,2,3].map(n=>`<button type="button" class="${n<=level?"on":""}" data-sd-skill="${i}" data-level="${n}" title="${levels[n]}" aria-label="${levels[n]}"></button>`).join("")}</span></div>`}).join("");
+ document.getElementById("sdSkillList").querySelectorAll("[data-sd-skill]").forEach(b=>b.addEventListener("click",()=>{const st=sdReadState();st.skills=st.skills||{};st.skills[sdDefaultSkills[Number(b.dataset.sdSkill)]]=Number(b.dataset.level);sdWriteState(st);renderStudentPlanner()}));
+}
+function homeFx() { try { renderToday(); countUpAll(); revealHome(); renderSmartDashboard(); renderStudentPlanner(); } catch (e) { console.error("Animations :", e); } }
 
 // Entrée douce des pages intérieures
 function pgEnter() {
