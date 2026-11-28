@@ -2030,6 +2030,55 @@ body{overflow-x:hidden}
 
 /* ===== ADMIN EXAMENS & QCM ===== */
 .exam-admin-top{display:flex;justify-content:flex-end;margin:0 0 12px}.exam-admin-list{margin-top:14px;max-height:55vh;overflow:auto}.exam-admin-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #edf1f5}.exam-admin-row>div{flex:1;min-width:0}.exam-admin-row strong,.exam-admin-row small{display:block}.exam-admin-row strong{font-size:13px;color:var(--navy)}.exam-admin-row small{font-size:11px;color:var(--muted);margin-top:4px}.exam-admin-row button{border:1px solid var(--border);border-radius:9px;background:#fff;padding:7px 9px;font-size:11px;font-weight:700;color:var(--navy)}.exam-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.exam-editor-grid label,.exam-file-label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px}.exam-editor-grid input,.exam-editor-grid select,.exam-editor-q textarea,.exam-editor-q input:not([type=radio]),.exam-file-label input{width:100%;min-width:0;border:1px solid var(--border);border-radius:10px;padding:10px;background:#fff;color:var(--text);font:inherit}.exam-publish{padding:10px;background:#f2fbf9;border-radius:10px;font-size:13px;margin:12px 0}.exam-editor-head,.exam-editor-qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 9px}.exam-editor-q{border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0}.exam-editor-q textarea{display:block;min-height:62px;margin:8px 0;resize:vertical}.exam-editor-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}.exam-editor-options label{display:flex;align-items:center;gap:5px;font-size:12px}.exam-editor-options input[type=text],.exam-editor-options input:not([type=radio]){min-width:0;width:100%;border:1px solid var(--border);border-radius:8px;padding:8px}.exam-quiz-head small{color:var(--muted);font-weight:700}.exam-quiz-head h3{margin:8px 0 12px;color:var(--navy)}.exam-progress{height:7px;background:#eaf0f4;border-radius:9px;overflow:hidden}.exam-progress i{display:block;height:100%;background:var(--teal)}.exam-question{padding:18px 0}.exam-q-title{font-size:16px;font-weight:800;line-height:1.5;color:var(--navy);margin-bottom:14px}.exam-options{display:grid;gap:9px}.exam-option{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:14px}.exam-option:has(input:checked){border-color:var(--teal);background:#effaf8}.exam-option input{accent-color:var(--teal)}.exam-feedback{margin-top:14px;padding:12px;border-radius:10px;background:#effaf8;color:var(--navy);font-weight:800}.exam-feedback p{font-weight:400;margin:5px 0 0}.exam-quiz-actions{display:flex;justify-content:space-between;gap:10px}.exam-result{text-align:center;padding:25px 5px}.exam-result-icon{width:54px;height:54px;border-radius:50%;background:#e2f7f2;color:var(--teal);display:grid;place-items:center;margin:0 auto 12px;font-size:25px}.exam-result strong{display:block;font-size:34px;color:var(--teal);margin:14px}.exam-result p{color:var(--muted)}@media(max-width:520px){.exam-editor-grid{grid-template-columns:1fr}.exam-admin-row{flex-wrap:wrap}.exam-admin-row>div{flex-basis:100%}.exam-editor-options{grid-template-columns:1fr}}
+
+/* ===== AI STUDY LAB — language policy & interactive assessment polish ===== */
+.sl-score-hint{display:block;max-width:390px;color:#718293;font-size:11px;line-height:1.55}
+.sl-score-result{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sl-score-ring{width:82px;height:82px;flex:0 0 82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#159889 var(--score),#e7eef0 0);position:relative}
+.sl-score-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.sl-score-ring>div{position:relative;display:grid;text-align:center;line-height:1.1}
+.sl-score-ring strong{font-size:21px;color:#173c55;font-weight:850;font-variant-numeric:tabular-nums}
+.sl-score-ring small{font-size:8px;letter-spacing:.8px;color:#718293;font-weight:800;margin-top:4px}
+.sl-score-details{display:grid;gap:4px;font-size:10px;color:#607486}
+.sl-score-details>strong{font-size:13px;color:#173c55;margin-bottom:2px}
+.sl-score-good{color:#16804d}.sl-score-bad{color:#bd4c43}.sl-score-neutral{color:#788795}
+.sl-score-message{margin:9px 0 0;color:#526b7b;font-size:11px;line-height:1.5}
+.sl-q input:disabled+span,.sl-q input:disabled~span{cursor:default}
+.sl-q.is-correct{border-color:#b8e2c8!important}.sl-q.is-wrong{border-color:#f0c8c3!important}
+.sl-options label:has(input:disabled){cursor:default;transform:none!important}
+.sl-quiz-submit #slCheckQuiz{min-height:43px;font-weight:800;letter-spacing:.1px}
+.sl-quiz-submit #slCheckQuiz[data-graded="true"]{background:#173c55}
+@media(max-width:600px){.sl-score-result{gap:11px}.sl-score-ring{width:72px;height:72px;flex-basis:72px}.sl-score-ring strong{font-size:18px}.sl-score-details>strong{font-size:12px}}
+
+
+/* AI Study Lab — notebook library + dedicated tool workspace */
+.sl-home-view{display:grid;gap:18px}
+.sl-home-view .sl-hero{border-radius:24px;padding:clamp(24px,4vw,38px);min-height:190px}
+.sl-home-view .sl-top-grid{align-items:stretch}
+.sl-home-view .sl-panel{border:1px solid #e3ebef;box-shadow:0 8px 28px rgba(16,43,70,.045);border-radius:20px}
+.sl-tools-panel{background:linear-gradient(180deg,#fff,#fbfdfd)}
+.sl-tools-heading{margin-bottom:15px}
+.sl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.sl-tool{position:relative;min-height:155px;padding:19px;border:1px solid #e3ebef;border-radius:17px;background:linear-gradient(155deg,#fff 0%,#f8fbfc 100%);text-align:left;box-shadow:0 5px 16px rgba(16,43,70,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.sl-tool:hover:not(:disabled){transform:translateY(-4px);border-color:#a8d8d1;box-shadow:0 13px 28px rgba(16,80,75,.1)}
+.sl-tool .ico2{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#e7f7f3,#edf4fa);display:grid;place-items:center;font-size:23px;margin-bottom:13px}
+.sl-tool strong{display:block;font-size:15px;color:#173c55;margin-bottom:6px}
+.sl-tool small{display:block;font-size:11px;line-height:1.55;color:#738392}
+.sl-work[hidden],.sl-home-view[hidden],.sl-chat-panel[hidden]{display:none!important}
+.sl-work{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1040px;margin:0 auto}
+.sl-work-top{display:flex;align-items:center;gap:15px;padding:12px 2px 4px}
+.sl-work-top>div{display:grid;gap:3px;min-width:0}.sl-work-top strong{font-size:14px;color:#23445a;overflow-wrap:anywhere}
+.sl-work-top .sl-eyebrow{font-size:9px;color:#14877d;letter-spacing:1.3px}
+.sl-work>.sl-panel{border:1px solid #e1e9ed;border-radius:20px;box-shadow:0 8px 28px rgba(16,43,70,.05);padding:clamp(15px,2.5vw,24px)}
+.sl-work .sl-chat-panel{min-height:420px}
+.sl-history-heading{padding:6px 2px 15px}.sl-history-heading h3{font-size:19px;color:#173c55;margin:0 0 5px}.sl-history-heading p{font-size:12px;color:#718292;margin:0}
+.sl-result-head{display:flex;justify-content:space-between;gap:16px}
+.sl-result-head .sl-actions{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.sl-more-note{font-size:11px;color:#718292}
+@media(max-width:850px){.sl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sl-home-view{gap:12px}.sl-home-view .sl-hero{min-height:0;padding:19px}.sl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sl-tool{min-height:132px;padding:13px}.sl-tool strong{font-size:12px}.sl-tool small{font-size:10px}.sl-work-top{align-items:flex-start;flex-direction:column;gap:8px}.sl-work>.sl-panel{padding:13px;border-radius:16px}.sl-result-head{display:grid}.sl-result-head .sl-actions{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}.sl-result-head .sl-actions #slMoreContent{grid-column:1/-1}.sl-work .sl-chat-panel{min-height:0}}
+@media(max-width:360px){.sl-grid{grid-template-columns:1fr}.sl-tool{min-height:105px}}
+
 </style>
 
 <style id="ish-instagram-profile-refresh">
@@ -11125,7 +11174,7 @@ let slFlashIndex = 0;
 let slFlashRevealed = false;
 const slEsc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slKinds = [
-  {id:"summary",icon:"📝",title:"Résumé",desc:"Synthèse complète, structurée et bilingue"},
+  {id:"summary",icon:"📝",title:"Résumé",desc:"Synthèse complète, structurée et claire"},
   {id:"quiz",icon:"☑️",title:"QCM interactifs",desc:"Questions, correction et explications"},
   {id:"flashcards",icon:"🗂️",title:"Flashcards",desc:"Mémorisation active et répétition"},
   {id:"mindmap",icon:"🧠",title:"Cartes mentales",desc:"Organiser les notions et leurs liens"},
@@ -11141,12 +11190,13 @@ function slFormatDate(value){try{return new Date(value).toLocaleDateString("fr-F
 function renderStudyLab(){
   const inner=document.getElementById("innerPage");
   inner.innerHTML=`<div class="sl-wrap">
+    <div id="slHomeView" class="sl-home-view">
     <section class="sl-hero">
       <div class="sl-hero-copy">
         <div class="sl-eyebrow">ESPACE PERSONNEL · APPRENDRE PLUS EFFICACEMENT</div>
         <h1>AI Study Lab</h1>
-        <p>Votre atelier intelligent pour transformer vos cours en supports de révision clairs, structurés et interactifs. Importez un PDF ou choisissez un document déjà enregistré.</p>
-        <div class="sl-hero-meta"><span>🔒 Documents privés</span><span>📄 PDF · 15 MB max.</span><span>🌐 Français + العربية</span></div>
+        <p>Votre espace de révision intelligent : transformez vos cours en fiches structurées, QCM interactifs et outils de mémorisation. Langue par défaut : français.</p>
+        <div class="sl-hero-meta"><span>🔒 Documents privés</span><span>📄 PDF · 15 MB max.</span><span>🌐 Français par défaut</span></div>
       </div>
       <div class="sl-hero-icon" aria-hidden="true">✦</div>
     </section>
@@ -11174,7 +11224,9 @@ function renderStudyLab(){
       <div class="sl-grid" id="slTools">${slKinds.map(k=>`<button class="sl-tool" data-sl-kind="${k.id}" type="button"><span class="ico2">${k.icon}</span><strong>${k.title}</strong><small>${k.desc}</small></button>`).join("")}</div>
     </section>
 
-    <section class="sl-work">
+    </div>
+    <section class="sl-work" id="slWorkView" hidden>
+      <div class="sl-work-top"><button class="sl-btn alt" id="slBackHome" type="button">← Bibliothèque</button><div><span class="sl-eyebrow">ESPACE DE TRAVAIL</span><strong id="slWorkCourse"></strong></div></div>
       <div class="sl-panel">
         <div class="sl-panel-head"><div><h2 id="slOutputTitle">Votre espace de travail</h2><p class="sl-muted" id="slOutputSub">Les contenus générés à partir de votre cours apparaîtront ici.</p></div><button class="sl-btn alt" id="slRefreshOutputs" type="button">Historique</button></div>
         <div id="slOutput" class="sl-output"><div class="sl-empty">Sélectionnez un cours, puis choisissez l'un des six outils pour commencer.</div></div>
@@ -11188,8 +11240,9 @@ function renderStudyLab(){
     <div class="sl-note">Important : les contenus générés sont des supports pédagogiques. Vérifiez les notions médicales avec votre cours, les protocoles en vigueur et vos enseignants. L'IA peut commettre des erreurs.</div>
   </div>`;
   inner.querySelector("#slUploadBtn").addEventListener("click",slUploadDocument);
+  inner.querySelector("#slBackHome").addEventListener("click",slBackToHome);
   inner.querySelector("#slDocs").addEventListener("click",e=>{const pick=e.target.closest("[data-sl-select]");const del=e.target.closest("[data-sl-delete]");if(pick)slSelectDocument(pick.dataset.slSelect);if(del){e.stopPropagation();slDeleteDocument(del.dataset.slDelete);}});
-  inner.querySelector("#slTools").addEventListener("click",e=>{const b=e.target.closest("[data-sl-kind]");if(b)slGenerate(b.dataset.slKind);});
+  inner.querySelector("#slTools").addEventListener("click",e=>{const b=e.target.closest("[data-sl-kind]");if(b)slOpenTool(b.dataset.slKind);});
   inner.querySelector("#slRefreshOutputs").addEventListener("click",slLoadOutputs);
   inner.querySelector("#slChatForm").addEventListener("submit",slSendChat);
   inner.querySelector("#slOutput").addEventListener("click",slOutputAction);
@@ -11262,13 +11315,13 @@ async function slDeleteDocument(id){
   if(error){slSetStatus("Le fichier a été supprimé du stockage, mais la fiche n'a pas pu être supprimée : "+error.message,true);return;}
   if(slSelected?.id===id)slSelected=null;slOutput=null;await slLoadDocuments();
 }
-function slPrompt(kind,doc){
+function slPrompt(kind,doc,additional=false){
   const source=doc.extracted_text.slice(0,28000);
-  const base=`Tu es un enseignant universitaire en sciences infirmières pour des étudiants ISPITS au Maroc. Utilise exclusivement le cours fourni pour les faits attribués au document. Réponds en français avec des explications en arabe (arabe standard simple, Darija seulement si utile). N'invente aucune information ni référence de page. Si le document ne permet pas de répondre, indique-le. Signale clairement les informations absentes ou ambiguës. Document: ${doc.title}. Texte extrait avec repères de pages:\n${source}`;
+  const base=`Tu es un enseignant universitaire en sciences infirmières pour des étudiants ISPITS au Maroc. Utilise exclusivement le cours fourni pour les faits attribués au document. Réponds exclusivement en français, avec une terminologie académique claire. N’utilise aucune phrase en arabe, sauf si la consigne de l’étudiant demande explicitement une explication ou une traduction en arabe ou en darija. N’invente aucune information ni référence de page. Si le document ne permet pas de répondre, indique-le. Signale clairement les informations absentes ou ambiguës. Document: ${doc.title}. Texte extrait avec repères de pages:\n${source}`;
   const specs={
-    summary:`Produis un résumé COMPLET, détaillé et structuré sans omettre les notions importantes. Conserve l'organisation du cours. Inclure objectifs, définitions, explications par partie, tableaux comparatifs en objets simples, points à retenir et glossaire FR/AR. Retourne uniquement un JSON valide: {"title":"...","introduction":"...","sections":[{"heading":"...","content":"...","page":"..."}],"key_points":["..."],"glossary":[{"term":"...","meaning":"...","arabic":"..."}],"limitations":"..."}.`,
-    quiz:`Crée 12 QCM fondés sur le cours, niveaux mélangés. Une seule bonne réponse par question. Retourne uniquement JSON: {"title":"...","questions":[{"question":"...","options":["A...","B...","C...","D..."],"answer_index":0,"explanation":"...","page":"..."}]}.`,
-    flashcards:`Crée 20 flashcards de révision actives. Retourne uniquement JSON: {"title":"...","cards":[{"front":"...","back":"...","page":"..."}]}.`,
+    summary:`Produis un résumé COMPLET, détaillé et structuré sans omettre les notions importantes. Conserve l'organisation du cours. Inclure objectifs, définitions, explications par partie, tableaux comparatifs en objets simples, points à retenir et glossaire en français uniquement. Retourne uniquement un JSON valide: {"title":"...","introduction":"...","objectives":["..."],"sections":[{"heading":"...","content":"...","subsections":[{"heading":"...","content":"..."}],"page":"..."}],"key_points":["..."],"glossary":[{"term":"...","meaning":"..."}],"limitations":"..."}.`,
+    quiz:`Crée ${additional?"12 QCM SUPPLÉMENTAIRES, entièrement nouveaux et sans répéter les précédents":"12 QCM"} fondés sur le cours, niveaux mélangés. Une seule bonne réponse par question. Retourne uniquement JSON: {"title":"...","questions":[{"question":"...","options":["A...","B...","C...","D..."],"answer_index":0,"explanation":"...","page":"..."}]}.`,
+    flashcards:`Crée ${additional?"20 flashcards SUPPLÉMENTAIRES, différentes de celles déjà générées":"20 flashcards"} de révision actives. Retourne uniquement JSON: {"title":"...","cards":[{"front":"...","back":"...","page":"..."}]}.`,
     mindmap:`Organise les idées du cours en carte mentale hiérarchique. Retourne uniquement JSON: {"title":"...","central":"...","branches":[{"title":"...","children":["..."],"page":"..."}]}.`,
     clinical_case:`Crée 2 cas cliniques pédagogiques qui restent strictement dans les limites du cours fourni. Ne formule pas de prescription réelle. Retourne uniquement JSON: {"title":"...","cases":[{"scenario":"...","questions":[{"question":"...","expected_answer":"...","explanation":"...","page":"..."}],"learning_points":["..."]}]}.`
   };
@@ -11299,18 +11352,37 @@ async function slParseOrRepair(raw,kind,docTitle){
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
     try{return slValidateGenerated(kind,slParseJson(data.reply||""));}
-    catch(secondError){throw new Error("La réponse de l'IA كانت غير صالحة حتى بعد محاولة إصلاحها. عاود المحاولة؛ الدرس الأصلي باقي محفوظ. ("+secondError.message+")");}
+    catch(secondError){throw new Error("La réponse de l’IA reste invalide après la tentative de réparation. Réessayez ; le document original est toujours enregistré. ("+secondError.message+")");}
   }
 }
-async function slGenerate(kind){
+function slOpenTool(kind){
+  if(!slSelected){slSetStatus("Sélectionnez d'abord un cours.",true);return;}
+  const home=document.getElementById("slHomeView"),work=document.getElementById("slWorkView");
+  if(home)home.hidden=true;if(work)work.hidden=false;
+  const title=slKinds.find(x=>x.id===kind)?.title||kind;
+  const h=document.getElementById("slOutputTitle"),sub=document.getElementById("slOutputSub"),course=document.getElementById("slWorkCourse");
+  if(h)h.textContent=title;if(sub)sub.textContent="Un espace dédié pour travailler à partir de votre cours.";if(course)course.textContent=slSelected.title;
+  const chatPanel=document.querySelector(".sl-chat-panel");if(chatPanel)chatPanel.hidden=kind!=="chat";
+  const out=document.getElementById("slOutput");if(out)out.innerHTML='<div class="sl-empty">Préparation de votre espace…</div>';
+  if(kind==="chat"){slLoadChat();if(out)out.innerHTML='<div class="sl-empty">Posez vos questions dans le chat. Les réponses seront fondées sur le PDF sélectionné.</div>';document.getElementById("slChatInput")?.focus();}
+  else slGenerate(kind);
+}
+function slBackToHome(){const home=document.getElementById("slHomeView"),work=document.getElementById("slWorkView");if(work)work.hidden=true;if(home)home.hidden=false;}
+async function slGenerate(kind,additional=false){
   if(!slSelected){slSetStatus("Sélectionnez d'abord un cours.",true);return;}
   if(kind==="chat"){document.getElementById("slChatInput")?.focus();return;}
   if(slBusy)return;slBusy=true;const title=slKinds.find(x=>x.id===kind)?.title||kind;const out=document.getElementById("slOutput");
-  document.getElementById("slOutputTitle").textContent=title;document.getElementById("slOutputSub").textContent="Génération à partir de : "+slSelected.title;
+  document.getElementById("slOutputTitle").textContent=title;document.getElementById("slOutputSub").textContent=(additional?"Nouvelle série · ":"Génération à partir de : ")+slSelected.title;
   out.innerHTML='<div class="sl-empty">Génération en cours… Merci de patienter.</div>';
   document.querySelectorAll(".sl-tool").forEach(b=>b.disabled=true);
   try{
-    const {data,error}=await db.functions.invoke("study-lab",{body:{prompt:slPrompt(kind,slSelected)}});
+    let generationPrompt=slPrompt(kind,slSelected,additional);
+    if(additional&&(kind==="quiz"||kind==="flashcards")){
+      const prior=await db.from("study_lab_outputs").select("content").eq("document_id",slSelected.id).eq("kind",kind).order("created_at",{ascending:false}).limit(6);
+      const previous=(prior.data||[]).flatMap(row=>kind==="quiz"?(row.content?.questions||[]).map(q=>q.question):(row.content?.cards||[]).map(c=>c.front)).slice(0,100);
+      if(previous.length)generationPrompt+="\n\nCONTENUS DÉJÀ GÉNÉRÉS À NE PAS REPRODUIRE (crée des questions/cartes réellement nouvelles) :\n"+previous.map((x,i)=>(i+1)+". "+x).join("\n");
+    }
+    const {data,error}=await db.functions.invoke("study-lab",{body:{prompt:generationPrompt}});
     if(error)throw error;if(data?.error)throw new Error(data.error);
     const content=await slParseOrRepair(data.reply||"",kind,slSelected.title);
     const {data:saved,error:saveErr}=await db.from("study_lab_outputs").insert({document_id:slSelected.id,user_id:currentUser.id,kind,title:content.title||title,content}).select("id,kind,title,content,created_at").single();
@@ -11318,14 +11390,14 @@ async function slGenerate(kind){
   }catch(err){console.error("Study Lab generation:",err);out.innerHTML=`<div class="sl-empty">La génération n'a pas abouti : ${slEsc(err.message||"Erreur inconnue")}<br><br>Votre document reste enregistré. Vous pouvez relancer la génération sans le téléverser de nouveau.</div>`;}
   finally{slBusy=false;document.querySelectorAll(".sl-tool").forEach(b=>b.disabled=!slSelected);}
 }
-async function slLoadOutputs(){if(!slSelected)return;const out=document.getElementById("slOutput");if(!out)return;const {data,error}=await db.from("study_lab_outputs").select("id,kind,title,content,created_at").eq("document_id",slSelected.id).order("created_at",{ascending:false}).limit(30);if(error){out.textContent="Impossible de charger l'historique.";return;}if(!data?.length){out.innerHTML='<div class="sl-empty">Aucun contenu généré pour ce cours.</div>';return;}out.innerHTML=`<h3>Historique des générations</h3>`+data.map(x=>`<button class="sl-tool" data-sl-history="${x.id}" type="button" style="width:100%;min-height:0;margin:5px 0"><strong>${slEsc(x.title)}</strong><small>${slEsc(x.kind)} · ${slFormatDate(x.created_at)}</small></button>`).join("");out.querySelectorAll("[data-sl-history]").forEach(b=>b.addEventListener("click",()=>{const item=data.find(x=>x.id===b.dataset.slHistory);if(item){slOutput=item;slRenderOutput(item);}}));}
+async function slLoadOutputs(){if(!slSelected)return;const out=document.getElementById("slOutput");if(!out)return;const {data,error}=await db.from("study_lab_outputs").select("id,kind,title,content,created_at").eq("document_id",slSelected.id).order("created_at",{ascending:false}).limit(30);if(error){out.textContent="Impossible de charger l'historique.";return;}if(!data?.length){out.innerHTML='<div class="sl-empty">Aucun contenu généré pour ce cours.</div>';return;}out.innerHTML=`<div class="sl-history-heading"><h3>Historique des générations</h3><p>Retrouvez vos productions précédentes pour ce cours.</p></div>`+data.map(x=>`<button class="sl-tool" data-sl-history="${x.id}" type="button" style="width:100%;min-height:0;margin:5px 0"><strong>${slEsc(x.title)}</strong><small>${slEsc(x.kind)} · ${slFormatDate(x.created_at)}</small></button>`).join("");out.querySelectorAll("[data-sl-history]").forEach(b=>b.addEventListener("click",()=>{const item=data.find(x=>x.id===b.dataset.slHistory);if(item){slOutput=item;slRenderOutput(item);}}));}
 function slRenderOutput(item){
   const box=document.getElementById("slOutput");if(!box)return;
   const c=item.content||{};
   const labels={summary:"FICHE DE RÉVISION",quiz:"QCM INTERACTIF",flashcards:"CARTES MÉMO",mindmap:"CARTE MENTALE",clinical_case:"CAS CLINIQUES"};
   const icons={summary:"▤",quiz:"✓",flashcards:"▣",mindmap:"✳",clinical_case:"＋"};
   const label=labels[item.kind]||item.kind;
-  let html=`<div class="sl-result-head"><div><span class="sl-badge">${icons[item.kind]||"✦"} &nbsp;${slEsc(label)}</span><h3>${slEsc(c.title||item.title)}</h3><p class="sl-muted">Support pédagogique généré à partir du document sélectionné. Vérifiez toujours les notions avec le cours original.</p></div><div class="sl-actions"><button class="sl-btn alt" id="slBackHistory" type="button">↶ Historique</button><button class="sl-btn alt" id="slPrint" type="button">⇩ Imprimer / PDF</button></div></div>`;
+  let html=`<div class="sl-result-head"><div><span class="sl-badge">${icons[item.kind]||"✦"} &nbsp;${slEsc(label)}</span><h3>${slEsc(c.title||item.title)}</h3><p class="sl-muted">Créé à partir de : ${slEsc(slSelected?.title||"votre cours")} · Vérifiez les notions avec le document original.</p></div><div class="sl-actions">${["quiz","flashcards"].includes(item.kind)?`<button class="sl-btn" id="slMoreContent" type="button">＋ ${item.kind==="quiz"?"12 QCM supplémentaires":"20 flashcards supplémentaires"}</button>`:""}<button class="sl-btn alt" id="slBackHistory" type="button">↶ Historique</button><button class="sl-btn alt" id="slPrint" type="button">⇩ Imprimer / PDF</button></div></div>`;
   if(item.kind==="summary"){
     if(c.introduction)html+=`<div class="sl-intro-card">${slEsc(c.introduction)}</div>`;
     if(c.objectives?.length)html+=`<section class="sl-summary-section"><div class="sl-section-kicker">CIBLES D’APPRENTISSAGE</div><h4>Objectifs d’apprentissage</h4><ul>${c.objectives.map(x=>`<li>${slEsc(x)}</li>`).join("")}</ul></section>`;
@@ -11337,11 +11409,11 @@ function slRenderOutput(item){
       html+=`</section>`;
     });
     if(c.key_points?.length)html+=`<section class="sl-summary-section sl-keypoints"><h4>À retenir absolument</h4><ul>${c.key_points.map(x=>`<li>${slEsc(x)}</li>`).join("")}</ul></section>`;
-    if(c.glossary?.length)html+=`<section class="sl-summary-section"><h4>Glossaire français – arabe</h4><div class="sl-glossary">${c.glossary.map(x=>`<div><b>${slEsc(x.term)}</b><p>${slEsc(x.meaning)}</p><strong dir="rtl">${slEsc(x.arabic)}</strong></div>`).join("")}</div></section>`;
+    if(c.glossary?.length)html+=`<section class="sl-summary-section"><h4>Glossaire des notions essentielles</h4><div class="sl-glossary">${c.glossary.map(x=>`<div><b>${slEsc(x.term)}</b><p>${slEsc(x.meaning)}</p></div>`).join("")}</div></section>`;
   }else if(item.kind==="quiz"){
     html+=`<div class="sl-quiz-toolbar"><span>${(c.questions||[]).length} questions</span><span>Une seule bonne réponse par question</span><span id="slQuizProgress">0 / ${(c.questions||[]).length} répondues</span></div><div class="sl-quiz-list">`;
     (c.questions||[]).forEach((q,i)=>html+=`<article class="sl-q" data-sl-q="${i}"><div class="sl-q-top"><span>QUESTION ${String(i+1).padStart(2,"0")}</span><span class="sl-difficulty">${slEsc(q.difficulty||"Révision")}</span></div><b>${slEsc(q.question)}</b><div class="sl-options">${(q.options||[]).map((o,j)=>`<label><input type="radio" name="slq${i}" value="${j}"><span class="sl-option-letter">${String.fromCharCode(65+j)}</span><span>${slEsc(o)}</span></label>`).join("")}</div><div class="sl-q-feedback"></div><input type="hidden" class="sl-q-answer" value="${Number(q.answer_index)}"><input type="hidden" class="sl-q-explain" value="${slEsc(q.explanation||"")}"></article>`);
-    html+=`</div><div class="sl-quiz-submit"><button class="sl-btn" id="slCheckQuiz" type="button">Corriger mes réponses</button><div id="slQuizScore" aria-live="polite"></div></div>`;
+    html+=`</div><div class="sl-quiz-submit"><button class="sl-btn" id="slCheckQuiz" type="button">Valider et corriger</button><div id="slQuizScore" aria-live="polite"><span class="sl-score-hint">Répondez aux questions, puis lancez la correction pour obtenir votre score.</span></div></div>`;
   }else if(item.kind==="flashcards"){
     const cards=c.cards||[];slFlashIndex=Math.min(slFlashIndex,Math.max(0,cards.length-1));
     const card=cards[slFlashIndex];
@@ -11354,6 +11426,7 @@ function slRenderOutput(item){
   if(c.limitations)html+=`<div class="sl-note">Limites du document : ${slEsc(c.limitations)}</div>`;
   box.innerHTML=html;
   box.querySelector("#slBackHistory")?.addEventListener("click",slLoadOutputs);
+  box.querySelector("#slMoreContent")?.addEventListener("click",()=>slGenerate(item.kind,true));
   box.querySelector("#slPrint")?.addEventListener("click",()=>window.print());
   box.querySelector("#slCheckQuiz")?.addEventListener("click",slGradeQuiz);
   box.querySelectorAll('.sl-options input').forEach(input=>input.addEventListener("change",slUpdateQuizProgress));
@@ -11364,27 +11437,39 @@ function slUpdateQuizProgress(){
   const el=document.getElementById("slQuizProgress");if(el)el.textContent=`${answered} / ${total} répondues`;
 }
 function slGradeQuiz(){
-  const questions=[...document.querySelectorAll(".sl-q")];let score=0,answered=0;
+  const questions=[...document.querySelectorAll(".sl-q")];
+  if(!questions.length)return;
+  const alreadyGraded=document.getElementById("slCheckQuiz")?.dataset.graded==="true";
+  if(alreadyGraded){
+    questions.forEach(q=>{q.classList.remove("is-correct","is-wrong");q.querySelectorAll('input[type="radio"]').forEach(i=>{i.checked=false;i.disabled=false;});q.querySelector(".sl-q-feedback").innerHTML="";});
+    const scoreBox=document.getElementById("slQuizScore");if(scoreBox)scoreBox.innerHTML='<span class="sl-score-hint">Nouvelle tentative : répondez aux questions, puis validez.</span>';
+    const btn=document.getElementById("slCheckQuiz");if(btn){btn.textContent="Valider et corriger";btn.dataset.graded="false";}
+    slUpdateQuizProgress();return;
+  }
+  let score=0,answered=0;
   questions.forEach(q=>{
     const ans=Number(q.querySelector(".sl-q-answer").value);
-    const picked=q.querySelector("input[type=radio]:checked");
+    const picked=q.querySelector('input[type="radio"]:checked');
     const fb=q.querySelector(".sl-q-feedback");
     const ok=!!picked&&Number(picked.value)===ans;
     if(picked)answered++;
     if(ok)score++;
     q.classList.toggle("is-correct",ok);q.classList.toggle("is-wrong",!ok);
+    q.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled=true);
     fb.innerHTML=`<strong class="${ok?"sl-correct":"sl-wrong"}">${ok?"Bonne réponse":picked?"Réponse incorrecte":"Question non répondue"}</strong><p>${slEsc(q.querySelector(".sl-q-explain").value)}</p><p class="sl-answer-reveal">Bonne réponse : ${slEsc(q.querySelectorAll(".sl-options label")[ans]?.innerText||"")}</p>`;
   });
+  const total=questions.length,percent=Math.round(score/Math.max(1,total)*100),wrong=answered-score,unanswered=total-answered;
   const scoreBox=document.getElementById("slQuizScore");
-  if(scoreBox)scoreBox.innerHTML=`<strong>${score} / ${questions.length}</strong><span>${Math.round(score/Math.max(1,questions.length)*100)} % · ${answered} réponse(s) donnée(s)</span>`;
-  const btn=document.getElementById("slCheckQuiz");if(btn)btn.textContent="Correction affichée";
+  if(scoreBox)scoreBox.innerHTML=`<div class="sl-score-result"><div class="sl-score-ring" style="--score:${percent}%"><div><strong>${percent}%</strong><small>RÉUSSITE</small></div></div><div class="sl-score-details"><strong>${score} / ${total} bonnes réponses</strong><span class="sl-score-good">${score} correcte(s)</span><span class="sl-score-bad">${wrong} incorrecte(s)</span><span class="sl-score-neutral">${unanswered} sans réponse</span></div></div><p class="sl-score-message">${percent>=85?"Excellent travail ! Vous maîtrisez très bien cette série.":percent>=70?"Bon résultat. Revoyez les explications pour consolider vos acquis.":percent>=50?"Résultat moyen : reprenez les notions associées aux erreurs, puis réessayez.":"Continuez votre révision : consultez les corrections et relancez une nouvelle tentative."}</p>`;
+  const btn=document.getElementById("slCheckQuiz");if(btn){btn.textContent="↻ Recommencer le QCM";btn.dataset.graded="true";}
+  const progress=document.getElementById("slQuizProgress");if(progress)progress.textContent=`Correction terminée · ${answered}/${total} réponses données`;
 }
 
 function slOutputAction(e){const b=e.target.closest("button");if(!b)return;if(b.id==="slFlipCard"){slFlashRevealed=!slFlashRevealed;slRenderOutput(slOutput);}else if(b.id==="slNextCard"){const n=slOutput?.content?.cards?.length||1;slFlashIndex=slFlashIndex>=n-1?0:slFlashIndex+1;slFlashRevealed=false;slRenderOutput(slOutput);}else if(b.id==="slPrevCard"){slFlashIndex=Math.max(0,slFlashIndex-1);slFlashRevealed=false;slRenderOutput(slOutput);}}
 async function slLoadChat(){const box=document.getElementById("slChat");if(!box||!slSelected)return;const {data,error}=await db.from("study_lab_chat_messages").select("role,content,created_at").eq("document_id",slSelected.id).order("created_at",{ascending:true}).limit(80);if(error){box.innerHTML='<div class="sl-empty">Impossible de charger la conversation.</div>';return;}slChat=data||[];slRenderChat();}
 function slRenderChat(){const box=document.getElementById("slChat");if(!box)return;if(!slChat.length){box.innerHTML='<div class="sl-empty">Bonjour ! Posez-moi une question sur le cours sélectionné.</div>';return;}box.innerHTML=slChat.map(m=>`<div class="sl-chat-msg ${m.role}">${slEsc(m.content)}</div>`).join("");box.scrollTop=box.scrollHeight;}
 async function slSendChat(e){e.preventDefault();const input=document.getElementById("slChatInput"),text=input.value.trim();if(!text||!slSelected||slBusy)return;input.value="";slBusy=true;const {error:saveUserErr}=await db.from("study_lab_chat_messages").insert({document_id:slSelected.id,user_id:currentUser.id,role:"user",content:text});if(saveUserErr){slSetStatus(saveUserErr.message,true);slBusy=false;return;}slChat.push({role:"user",content:text});slRenderChat();const placeholder={role:"assistant",content:"Réflexion en cours…"};slChat.push(placeholder);slRenderChat();
-  try{const history=slChat.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.content}));const context=slSelected.extracted_text.slice(0,22000);const prompt=`Tu es un tuteur ISPITS. Réponds en français et explique en arabe quand cela aide. Réponds d'abord à partir du cours ci-dessous, cite les numéros de page seulement s'ils sont visibles dans le texte. Ne fabrique pas de faits. Si le cours ne contient pas la réponse, dis-le explicitement.\nCOURS: ${slSelected.title}\n${context}\n\nQuestion de l'étudiant: ${text}`;const {data,error}=await db.functions.invoke("chat",{body:{messages:[...history,{role:"user",content:prompt}]}});if(error)throw error;if(data?.error)throw new Error(data.error);const answer=data.reply||"Je n'ai pas pu formuler de réponse.";placeholder.content=answer;await db.from("study_lab_chat_messages").insert({document_id:slSelected.id,user_id:currentUser.id,role:"assistant",content:answer.slice(0,12000)});
+  try{const history=slChat.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.content}));const context=slSelected.extracted_text.slice(0,22000);const prompt=`Tu es un tuteur ISPITS. Réponds exclusivement en français par défaut. Si l’étudiant demande explicitement une explication ou une traduction en arabe/darija, réponds dans la langue demandée. Réponds d’abord à partir du cours ci-dessous, cite les numéros de page seulement s’ils sont visibles dans le texte. Ne fabrique pas de faits. Si le cours ne contient pas la réponse, dis-le explicitement.\nCOURS: ${slSelected.title}\n${context}\n\nQuestion de l'étudiant: ${text}`;const {data,error}=await db.functions.invoke("chat",{body:{messages:[...history,{role:"user",content:prompt}]}});if(error)throw error;if(data?.error)throw new Error(data.error);const answer=data.reply||"Je n'ai pas pu formuler de réponse.";placeholder.content=answer;await db.from("study_lab_chat_messages").insert({document_id:slSelected.id,user_id:currentUser.id,role:"assistant",content:answer.slice(0,12000)});
   }catch(err){placeholder.content="Erreur : "+(err.message||"réessayez dans un instant.");}finally{slBusy=false;slRenderChat();}}
 
 initializeApp();
