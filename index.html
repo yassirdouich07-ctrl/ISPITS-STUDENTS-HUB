@@ -11343,16 +11343,21 @@ function slValidateGenerated(kind,value){
   if(kind==="mindmap"&&value.branches.some(b=>!b||typeof b.title!=="string"||!Array.isArray(b.children)))throw new Error("La structure de la carte mentale est incomplète.");
   return value;
 }
+function slAwaitTimeout(promise,ms,message){
+  let timer;
+  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]).finally(()=>clearTimeout(timer));
+}
 async function slParseOrRepair(raw,kind,docTitle){
   try{return slValidateGenerated(kind,slParseJson(raw));}
   catch(firstError){
     console.warn("Study Lab: JSON invalide, tentative de réparation automatique.",firstError);
     const repairPrompt=`Tu es un réparateur de JSON. Le texte ci-dessous est une réponse générée pour l'outil ${kind} du cours « ${docTitle} ». Corrige UNIQUEMENT la syntaxe JSON : guillemets, virgules, crochets, accolades et caractères de nouvelle ligne dans les chaînes. Ne résume pas, ne supprime pas de cartes/questions et ne change pas le sens. Retourne un seul objet JSON valide, sans Markdown, sans commentaire et sans texte avant ou après. Si une chaîne contient des guillemets, échappe-les. Texte à réparer :\n${String(raw||"").slice(0,30000)}`;
-    const {data,error}=await db.functions.invoke("study-lab",{body:{prompt:repairPrompt}});
+    const result=await slAwaitTimeout(db.functions.invoke("study-lab",{body:{prompt:repairPrompt}}),24000,"La réparation automatique du résultat a dépassé le délai. Réessayez.");
+    const {data,error}=result;
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
     try{return slValidateGenerated(kind,slParseJson(data.reply||""));}
-    catch(secondError){throw new Error("La réponse de l’IA reste invalide après la tentative de réparation. Réessayez ; le document original est toujours enregistré. ("+secondError.message+")");}
+    catch(secondError){throw new Error("La réponse de l’IA reste invalide après la tentative de réparation. Réessayez ; le document original est toujours enregistré. ("+secondError.message+");");}
   }
 }
 function slOpenTool(kind){
@@ -11371,24 +11376,47 @@ function slBackToHome(){const home=document.getElementById("slHomeView"),work=do
 async function slGenerate(kind,additional=false){
   if(!slSelected){slSetStatus("Sélectionnez d'abord un cours.",true);return;}
   if(kind==="chat"){document.getElementById("slChatInput")?.focus();return;}
-  if(slBusy)return;slBusy=true;const title=slKinds.find(x=>x.id===kind)?.title||kind;const out=document.getElementById("slOutput");
-  document.getElementById("slOutputTitle").textContent=title;document.getElementById("slOutputSub").textContent=(additional?"Nouvelle série · ":"Génération à partir de : ")+slSelected.title;
-  out.innerHTML='<div class="sl-empty">Génération en cours… Merci de patienter.</div>';
+  if(slBusy)return;
+  slBusy=true;
+  const title=slKinds.find(x=>x.id===kind)?.title||kind;
+  const out=document.getElementById("slOutput");
+  const selectedAtStart=slSelected;
+  const renderError=(message)=>{
+    if(!out)return;
+    out.innerHTML=`<div class="sl-empty sl-generation-error"><strong>La génération n'a pas abouti.</strong><br>${slEsc(message)}<br><br>Votre document reste enregistré. Vous pouvez réessayer sans le téléverser de nouveau.<br><br><button class="sl-btn" id="slRetryGeneration" type="button">↻ Réessayer</button></div>`;
+    document.getElementById("slRetryGeneration")?.addEventListener("click",()=>slGenerate(kind,additional),{once:true});
+  };
+  const titleEl=document.getElementById("slOutputTitle"),subEl=document.getElementById("slOutputSub");
+  if(titleEl)titleEl.textContent=title;
+  if(subEl)subEl.textContent=(additional?"Nouvelle série · ":"Génération à partir de : ")+selectedAtStart.title;
+  if(out)out.innerHTML='<div class="sl-empty"><strong>Génération en cours…</strong><br>Analyse du cours et préparation du contenu. Cette opération peut prendre quelques secondes.</div>';
   document.querySelectorAll(".sl-tool").forEach(b=>b.disabled=true);
   try{
-    let generationPrompt=slPrompt(kind,slSelected,additional);
+    let generationPrompt=slPrompt(kind,selectedAtStart,additional);
     if(additional&&(kind==="quiz"||kind==="flashcards")){
-      const prior=await db.from("study_lab_outputs").select("content").eq("document_id",slSelected.id).eq("kind",kind).order("created_at",{ascending:false}).limit(6);
-      const previous=(prior.data||[]).flatMap(row=>kind==="quiz"?(row.content?.questions||[]).map(q=>q.question):(row.content?.cards||[]).map(c=>c.front)).slice(0,100);
+      const priorResult=await slAwaitTimeout(db.from("study_lab_outputs").select("content").eq("document_id",selectedAtStart.id).eq("kind",kind).order("created_at",{ascending:false}).limit(6),10000,"Le chargement de l'historique a pris trop de temps. Vérifiez votre connexion puis réessayez.");
+      if(priorResult.error)throw priorResult.error;
+      const previous=(priorResult.data||[]).flatMap(row=>kind==="quiz"?(row.content?.questions||[]).map(q=>q.question):(row.content?.cards||[]).map(c=>c.front)).slice(0,100);
       if(previous.length)generationPrompt+="\n\nCONTENUS DÉJÀ GÉNÉRÉS À NE PAS REPRODUIRE (crée des questions/cartes réellement nouvelles) :\n"+previous.map((x,i)=>(i+1)+". "+x).join("\n");
     }
-    const {data,error}=await db.functions.invoke("study-lab",{body:{prompt:generationPrompt}});
-    if(error)throw error;if(data?.error)throw new Error(data.error);
-    const content=await slParseOrRepair(data.reply||"",kind,slSelected.title);
-    const {data:saved,error:saveErr}=await db.from("study_lab_outputs").insert({document_id:slSelected.id,user_id:currentUser.id,kind,title:content.title||title,content}).select("id,kind,title,content,created_at").single();
-    if(saveErr)throw saveErr;slOutput=saved;slRenderOutput(saved);
-  }catch(err){console.error("Study Lab generation:",err);out.innerHTML=`<div class="sl-empty">La génération n'a pas abouti : ${slEsc(err.message||"Erreur inconnue")}<br><br>Votre document reste enregistré. Vous pouvez relancer la génération sans le téléverser de nouveau.</div>`;}
-  finally{slBusy=false;document.querySelectorAll(".sl-tool").forEach(b=>b.disabled=!slSelected);}
+    const result=await slAwaitTimeout(db.functions.invoke("study-lab",{body:{prompt:generationPrompt}}),47000,"Le service IA n'a pas répondu dans le délai prévu. Le serveur a peut-être atteint sa limite temporaire. Réessayez dans quelques instants.");
+    const {data,error}=result;
+    if(error)throw new Error(error.message||"Erreur de communication avec le service IA.");
+    if(data?.error)throw new Error(data.error);
+    if(!data?.reply)throw new Error("Le fournisseur IA a répondu sans contenu. Réessayez.");
+    const content=await slParseOrRepair(data.reply,kind,selectedAtStart.title);
+    if(slSelected?.id!==selectedAtStart.id)throw new Error("Le cours sélectionné a changé pendant la génération. Ouvrez à nouveau l'outil.");
+    const saveResult=await slAwaitTimeout(db.from("study_lab_outputs").insert({document_id:selectedAtStart.id,user_id:currentUser.id,kind,title:content.title||title,content}).select("id,kind,title,content,created_at").single(),12000,"Le contenu a été généré, mais son enregistrement a dépassé le délai. Réessayez.");
+    const {data:saved,error:saveErr}=saveResult;
+    if(saveErr)throw saveErr;
+    slOutput=saved;slRenderOutput(saved);
+  }catch(err){
+    console.error("Study Lab generation:",err);
+    renderError(err?.message||"Erreur inconnue. Vérifiez la connexion et réessayez.");
+  }finally{
+    slBusy=false;
+    document.querySelectorAll(".sl-tool").forEach(b=>b.disabled=!slSelected);
+  }
 }
 async function slLoadOutputs(){if(!slSelected)return;const out=document.getElementById("slOutput");if(!out)return;const {data,error}=await db.from("study_lab_outputs").select("id,kind,title,content,created_at").eq("document_id",slSelected.id).order("created_at",{ascending:false}).limit(30);if(error){out.textContent="Impossible de charger l'historique.";return;}if(!data?.length){out.innerHTML='<div class="sl-empty">Aucun contenu généré pour ce cours.</div>';return;}out.innerHTML=`<div class="sl-history-heading"><h3>Historique des générations</h3><p>Retrouvez vos productions précédentes pour ce cours.</p></div>`+data.map(x=>`<button class="sl-tool" data-sl-history="${x.id}" type="button" style="width:100%;min-height:0;margin:5px 0"><strong>${slEsc(x.title)}</strong><small>${slEsc(x.kind)} · ${slFormatDate(x.created_at)}</small></button>`).join("");out.querySelectorAll("[data-sl-history]").forEach(b=>b.addEventListener("click",()=>{const item=data.find(x=>x.id===b.dataset.slHistory);if(item){slOutput=item;slRenderOutput(item);}}));}
 function slRenderOutput(item){
