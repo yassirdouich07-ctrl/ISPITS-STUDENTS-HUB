@@ -672,12 +672,23 @@ a.list-row{text-decoration:none}
 }
 .ai-messages .ai-chat-body{margin:auto 0;padding:10px 0}
 .ai-msg{
-  max-width:85%;padding:10px 13px;border-radius:14px;
-  font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;
+  max-width:92%;padding:13px 16px;border-radius:14px;
+  font-size:14px;line-height:1.8;white-space:normal;overflow-wrap:anywhere;
 }
-.ai-msg.user{align-self:flex-end;background:var(--navy);color:white;border-bottom-right-radius:4px}
-.ai-msg.assistant{align-self:flex-start;background:#f1f5f8;color:var(--text);border-bottom-left-radius:4px}
+.ai-msg.user{align-self:flex-end;background:var(--navy);color:white;border-bottom-right-radius:4px;white-space:pre-wrap}
+.ai-msg.assistant{align-self:flex-start;background:#f7f9fb;color:var(--text);border:1px solid #e7edf2;border-bottom-left-radius:4px}
+.ai-msg.assistant .ai-md p{margin:0 0 11px}
+.ai-msg.assistant .ai-md p:last-child{margin-bottom:0}
+.ai-msg.assistant .ai-md h1,.ai-msg.assistant .ai-md h2,.ai-msg.assistant .ai-md h3{color:var(--navy);line-height:1.35;margin:17px 0 8px;font-weight:800}
+.ai-msg.assistant .ai-md h1{font-size:19px}.ai-msg.assistant .ai-md h2{font-size:17px}.ai-msg.assistant .ai-md h3{font-size:15px}
+.ai-msg.assistant .ai-md ul,.ai-msg.assistant .ai-md ol{margin:7px 0 13px;padding-left:23px}
+.ai-msg.assistant .ai-md li{margin:4px 0;padding-left:2px}
+.ai-msg.assistant .ai-md strong{font-weight:800;color:#173b5c}
+.ai-msg.assistant .ai-md blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--teal);background:#edf5f6;border-radius:0 8px 8px 0}
+.ai-msg.assistant .ai-md code{font-family:ui-monospace,monospace;background:#e9eef3;padding:2px 5px;border-radius:4px;font-size:.92em}
+.ai-msg.assistant .ai-md pre{white-space:pre-wrap;background:#172b3d;color:#f4f7fa;padding:12px;border-radius:9px;overflow:auto}
 .ai-msg.typing{color:var(--muted);font-style:italic}
+@media(min-width:900px){.ai-messages{padding:24px 30px;gap:14px}.ai-msg{max-width:88%;font-size:14px}}
 
 /* TOAST */
 .toast{
@@ -10051,24 +10062,67 @@ function aiWelcomeHTML() {
   </div>`;
 }
 
+function aiAppendInline(parent, raw) {
+  // Rendu Markdown sûr : aucun HTML fourni par le modèle n'est exécuté.
+  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+  let last = 0, match;
+  while ((match = re.exec(raw)) !== null) {
+    if (match.index > last) parent.appendChild(document.createTextNode(raw.slice(last, match.index)));
+    const token = match[0];
+    const el = document.createElement(token.startsWith('**') ? 'strong' : token.startsWith('`') ? 'code' : 'em');
+    el.textContent = token.startsWith('**') ? token.slice(2, -2) : token.slice(1, -1);
+    parent.appendChild(el); last = re.lastIndex;
+  }
+  if (last < raw.length) parent.appendChild(document.createTextNode(raw.slice(last)));
+}
+
+function aiRenderMarkdown(container, source) {
+  const root = document.createElement('div'); root.className = 'ai-md';
+  const lines = String(source || '').replace(/\r/g, '').split('\n');
+  let paragraph = [], list = null, listType = '', quote = [], code = false, codeLines = [];
+  const flushP = () => { if (!paragraph.length) return; const el=document.createElement('p'); aiAppendInline(el, paragraph.join(' ')); root.appendChild(el); paragraph=[]; };
+  const flushList = () => { if (!list) return; root.appendChild(list); list=null; listType=''; };
+  const flushQuote = () => { if (!quote.length) return; const el=document.createElement('blockquote'); quote.forEach(t=>{const p=document.createElement('p');aiAppendInline(p,t);el.appendChild(p);});root.appendChild(el);quote=[]; };
+  for (const original of lines) {
+    const line = original.trim();
+    if (line.startsWith('```')) { flushP(); flushList(); flushQuote(); if (code) { const pre=document.createElement('pre');pre.textContent=codeLines.join('\n');root.appendChild(pre);codeLines=[];code=false; } else code=true; continue; }
+    if (code) { codeLines.push(original); continue; }
+    if (!line) { flushP(); flushList(); flushQuote(); continue; }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) { flushP();flushList();flushQuote();const h=document.createElement('h'+heading[1].length);aiAppendInline(h,heading[2]);root.appendChild(h);continue; }
+    if (/^[-*_]{3,}$/.test(line)) { flushP();flushList();flushQuote();root.appendChild(document.createElement('hr'));continue; }
+    if (line.startsWith('>')) { flushP();flushList();quote.push(line.replace(/^>\s?/,''));continue; }
+    const bullet = line.match(/^(?:[-*+]\s+|□\s*|☐\s*)(.+)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+    if (bullet || numbered) {
+      flushP();flushQuote();const type=numbered?'ol':'ul';
+      if (!list || listType!==type) { flushList();list=document.createElement(type);listType=type; }
+      const li=document.createElement('li');aiAppendInline(li,(bullet||numbered)[1]);list.appendChild(li);continue;
+    }
+    flushList();flushQuote();paragraph.push(line);
+  }
+  flushP();flushList();flushQuote();
+  if (codeLines.length) { const pre=document.createElement('pre');pre.textContent=codeLines.join('\n');root.appendChild(pre); }
+  container.appendChild(root);
+}
+
 function aiRender() {
   const box = document.getElementById("aiMessages");
   if (!box) return;
   if (!aiMessages.length && !aiBusy) {
     box.innerHTML = aiWelcomeHTML();
-    box.querySelectorAll("[data-ai]").forEach(btn =>
-      btn.addEventListener("click", () => aiSend(btn.dataset.ai)));
+    box.querySelectorAll("[data-ai]").forEach(btn => btn.addEventListener("click", () => aiSend(btn.dataset.ai)));
     return;
   }
   box.innerHTML = "";
   const add = (role, text, extra = "") => {
-    const d = document.createElement("div");
-    d.className = "ai-msg " + role + extra;
-    d.textContent = text;
+    const d = document.createElement("div"); d.className = "ai-msg " + role + extra;
+    if (role === 'assistant' && !extra.includes('typing')) aiRenderMarkdown(d, text);
+    else d.textContent = text;
     box.appendChild(d);
   };
   aiMessages.forEach(m => add(m.role, m.content, m.error ? " error" : ""));
-  if (aiBusy) add("assistant", "Réflexion en cours…", " typing");
+  if (aiBusy) add("assistant", "Je prépare une réponse claire…", " typing");
   box.scrollTop = box.scrollHeight;
 }
 
