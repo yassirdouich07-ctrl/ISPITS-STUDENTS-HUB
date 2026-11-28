@@ -2338,6 +2338,57 @@ body{overflow-x:hidden}
 
 </style>
 
+
+<style id="desktop-workspace-and-sidebar-fix-v1">
+/* Desktop AI Study Lab: keep the workspace header and result panel in one full-width column. */
+@media (min-width: 761px) {
+  body .sl-work {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    max-width: 1180px !important;
+    margin-inline: auto;
+    align-items: start;
+  }
+  body .sl-work > .sl-work-top,
+  body .sl-work > .sl-panel {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  body .sl-work .sl-output {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
+  }
+  body .sl-work .sl-result-head,
+  body .sl-work .sl-panel-head {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+}
+/* Sidebar message card belongs after the navigation, not as a sticky overlay over menu items. */
+@media (min-width: 761px) {
+  body .sidebar {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-gutter: stable;
+  }
+  body .sidebar .side-bottom {
+    position: static !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    margin: 18px 0 4px !important;
+    z-index: auto !important;
+    box-shadow: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
