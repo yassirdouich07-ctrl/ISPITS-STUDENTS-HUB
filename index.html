@@ -1656,6 +1656,25 @@ body{background:radial-gradient(800px 480px at 95% -8%,#14b8a62b,transparent 60%
 .hero-chips [data-open]:focus-visible,#topLogo:focus-visible{outline:2px solid #5eead4;outline-offset:3px}
 #topLogo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
+
+/* ===== REFONTE BIBLIOTHEQUE FICHES : navigation par spécialité ===== */
+.sf-library-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.sf-library-head h2{margin:0;color:var(--navy);font:700 19px 'Outfit',sans-serif}
+.sf-library-head p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.sf-domain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.sf-domain{position:relative;display:flex;align-items:center;gap:13px;text-align:left;min-height:100px;padding:16px;border:1px solid var(--border);border-radius:16px;background:#fff;color:var(--navy);cursor:pointer;box-shadow:0 4px 14px #0b1f3a08;transition:transform .18s,border-color .18s,box-shadow .18s}
+.sf-domain:hover{transform:translateY(-2px);border-color:#8bcfc8;box-shadow:0 10px 22px #0b1f3a12}
+.sf-domain-ico{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--teal-soft);color:var(--teal);font-size:21px}
+.sf-domain-copy{min-width:0;flex:1}.sf-domain-copy strong{display:block;font-size:14px;line-height:1.3}.sf-domain-copy small{display:block;margin-top:5px;color:var(--muted);font-size:11.5px}
+.sf-domain-count{position:absolute;right:12px;top:10px;color:var(--muted);font-size:11px;font-weight:800}
+.sf-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;padding:10px 12px;border-radius:12px;background:#f4f8fa;color:var(--muted);font-size:12px}
+.sf-breadcrumb button{border:0;background:none;padding:0;color:var(--teal);font-weight:800;cursor:pointer}
+.sf-subcat{margin:18px 0 8px;padding:12px 14px;border:1px solid var(--border);border-radius:13px;background:#f8fbfc;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--navy);font-size:13px;font-weight:800}
+.sf-subcat small{color:var(--muted);font-weight:600}
+.sf-empty{padding:28px 16px;text-align:center;border:1px dashed var(--border);border-radius:14px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.sf-domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sf-domain-grid{grid-template-columns:minmax(0,1fr);gap:9px}.sf-domain{min-height:78px;padding:12px}.sf-domain-ico{width:42px;height:42px}}
+
 /* ===== FICHES TECHNIQUES — bibliothèque évolutive ===== */
 .sf-sum{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;margin:0 0 14px;border:1px solid var(--border);border-radius:16px;background:#fff}
 .sf-sum-t{flex:1;min-width:180px}
@@ -8386,47 +8405,98 @@ function renderStages(ficheId = null) {
   if (fiche) siPage(inner, fiche, footer); else siList(inner, footer);
 }
 
+function siDomain(cat) {
+  const c = String(cat || "");
+  if (c.includes("·")) return c.split("·")[0].trim();
+  const x = norm(c);
+  if (x.includes("sage-femme")) return "Santé maternelle";
+  if (x.includes("anesthesie")) return "Anesthésie";
+  if (x.includes("cardio")) return "Cardiologie";
+  if (x.includes("neuro")) return "Neurologie";
+  if (x.includes("pneumo") || x.includes("respiratoire")) return "Pneumologie";
+  if (x.includes("pediatr") || x.includes("neonat")) return "Pédiatrie et néonatologie";
+  if (x.includes("urgence")) return "Urgences";
+  if (x.includes("soins intensifs")) return "Soins intensifs";
+  if (x.includes("medicament") || x.includes("therapeutique")) return "Médicaments et thérapeutique";
+  if (x.includes("surveillance")) return "Surveillance clinique";
+  if (x.includes("prelevement") || x.includes("vasculaire") || x.includes("perfusion") || x.includes("transfusion") || x.includes("dispositif") || x.includes("technique")) return "Techniques de soins";
+  if (x.includes("confort") || x.includes("fondamentaux") || x.includes("prevention")) return "Soins infirmiers";
+  return "Soins infirmiers";
+}
+function siDomainIcon(domain) {
+  const d = norm(domain);
+  if (d.includes("cardio")) return "♥";
+  if (d.includes("neuro")) return "◉";
+  if (d.includes("pneumo")) return "♧";
+  if (d.includes("pediatr") || d.includes("neonat")) return "✚";
+  if (d.includes("matern")) return "✿";
+  if (d.includes("anesthesie")) return "✚";
+  if (d.includes("urgence")) return "⚕";
+  if (d.includes("intensif")) return "▣";
+  if (d.includes("medicament")) return "▤";
+  if (d.includes("surveillance")) return "◷";
+  if (d.includes("technique")) return "⚙";
+  return "＋";
+}
+let siLibraryDomain = "";
 function siList(inner, footer) {
   const done = FICHES.map(f => getBest(f.id)).filter(v => v !== null), avg = done.length ? Math.round(done.reduce((x, y) => x + y, 0) / done.length) : null;
   const cats = [...new Set(FICHES.map(f => f.cat))], pubs = [...new Set(FICHES.flatMap(f => f.publics))], nivs = [...new Set(FICHES.slice().sort((x, y) => x.niveau - y.niveau).map(f => f.niveauShort))];
+  const domains = [...new Set(FICHES.map(f => siDomain(f.cat)))].sort((a,b)=>a.localeCompare(b,"fr"));
   const opts = (arr, all, cur) => `<option value="">${all}</option>` + arr.map(x => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
   const gb = getBest("SI-ALL");
   inner.innerHTML = `
     <div class="page-heading">
-      <div class="eyebrow">ESPACE PÉDAGOGIQUE</div>
-      <h1>Stages · Fiches techniques</h1>
-      <p>${FICHES.length} fiches de soins : indications, matériel, déroulement pas à pas, erreurs à éviter, puis un test avec correction.</p>
+      <div class="eyebrow">CENTRE DE RESSOURCES · ISPITS</div>
+      <h1>Bibliothèque des fiches techniques</h1>
+      <p>Explorez les soins par spécialité, retrouvez une technique précise et révisez avec des tests corrigés.</p>
     </div>
     ${note(esc(DISCLAIMER) + "<br>" + esc(SI_NOTE))}
     <div class="sf-sum">
-      <div class="sf-sum-t"><strong>${done.length} / ${FICHES.length} fiches testées${avg !== null ? " · moyenne " + avg + " %" : ""}</strong><span>${gb !== null ? "Test général : meilleur score " + gb + " %" : "Mélangez toutes les fiches dans un seul test de 20 questions."}</span></div>
+      <div class="sf-sum-t"><strong>${done.length} / ${FICHES.length} fiches déjà évaluées${avg !== null ? " · moyenne " + avg + " %" : ""}</strong><span>${gb !== null ? "Test général : meilleur score " + gb + " %" : "Un test général de 20 questions est disponible."}</span></div>
       <button class="primary-btn" type="button" id="sfAll">Test général</button>
     </div>
     <div class="sf-filters">
-      <input type="search" id="sfQ" placeholder="Rechercher une fiche…" value="${esc(siFilter.q)}" autocomplete="off">
-      <select id="sfCat" aria-label="Catégorie">${opts(cats, "Toutes les catégories", siFilter.cat)}</select>
+      <input type="search" id="sfQ" placeholder="Rechercher une technique, un soin…" value="${esc(siFilter.q)}" autocomplete="off">
+      <select id="sfCat" aria-label="Sous-catégorie">${opts(cats, "Toutes les sous-catégories", siFilter.cat)}</select>
       <select id="sfNiv" aria-label="Niveau">${opts(nivs, "Tous les niveaux", siFilter.niv)}</select>
       <select id="sfPub" aria-label="Public cible">${opts(pubs, "Tous les publics", siFilter.pub)}</select>
     </div>
     <div class="sf-count" id="sfCount"></div>
-    <div id="sfGrid"></div>
+    <div id="sfBrowse"></div>
     ${footer}`;
-  const grid = inner.querySelector("#sfGrid"), cnt = inner.querySelector("#sfCount");
+  const browse = inner.querySelector("#sfBrowse"), cnt = inner.querySelector("#sfCount");
   const card = f => {
     const b = getBest(f.id), st = FICHE_STYLE[f.id] || ["file", "#14b8a6", "#0ea5e9"];
     return `<button class="fcard" type="button" data-fi="${f.id}" style="--g1:${st[1]};--g2:${st[2]}">
-      <span class="fc-ico">${ico(st[0])}<em class="fc-tag">${esc(f.id.replace("SI-", ""))}</em></span>
+      <span class="fc-ico">${ico(st[0])}<em class="fc-tag">${esc(f.id)}</em></span>
       <span class="fc-body"><span class="fc-title">${esc(f.title)}</span>
         <span class="fc-meta"><span class="fc-chip">${esc(f.niveauShort)}</span><span class="fc-chip">${ico("check")}${f.quiz.length} questions</span></span>
         <span class="fc-score${b !== null ? " has" : ""}">${b !== null ? `<span class="fc-bar"><i style="width:${b}%"></i></span><b>${b}%</b>` : "<small>Pas encore testé</small>"}</span></span>
       <span class="fc-go">↗</span></button>`;
   };
+  const bindCards = () => browse.querySelectorAll("[data-fi]").forEach(b => b.addEventListener("click", () => renderStages(b.dataset.fi)));
   const draw = () => {
     const nq = norm(siFilter.q);
-    const items = FICHES.filter(f => (!nq || norm(f.title + " " + f.keywords).includes(nq)) && (!siFilter.cat || f.cat === siFilter.cat) && (!siFilter.niv || f.niveauShort === siFilter.niv) && (!siFilter.pub || f.publics.includes(siFilter.pub)));
+    const items = FICHES.filter(f => (!nq || norm(f.title + " " + f.keywords + " " + f.cat).includes(nq)) && (!siFilter.cat || f.cat === siFilter.cat) && (!siFilter.niv || f.niveauShort === siFilter.niv) && (!siFilter.pub || f.publics.includes(siFilter.pub)));
     cnt.textContent = items.length + " fiche" + (items.length > 1 ? "s" : "") + " sur " + FICHES.length;
-    grid.innerHTML = items.length ? cats.map(c => { const it = items.filter(f => f.cat === c); return it.length ? `<h3 class="res-head"><span class="lv-dot"></span>${esc(c)} <small>(${it.length})</small></h3><div class="fgrid">${it.map(card).join("")}</div>` : ""; }).join("") : `<p class="search-hint">Aucune fiche ne correspond à ces filtres.</p>`;
-    grid.querySelectorAll("[data-fi]").forEach(b => b.addEventListener("click", () => renderStages(b.dataset.fi)));
+    const filtering = !!(nq || siFilter.cat || siFilter.niv || siFilter.pub);
+    if (filtering) {
+      const groups = [...new Set(items.map(f => siDomain(f.cat)))].sort((a,b)=>a.localeCompare(b,"fr"));
+      browse.innerHTML = `<div class="sf-library-head"><div><h2>Résultats de recherche</h2><p>Les résultats sont regroupés par spécialité.</p></div><button type="button" class="ghost-btn" id="sfClear">Effacer les filtres</button></div>` + (items.length ? groups.map(d=>`<h3 class="res-head"><span class="lv-dot"></span>${esc(d)} <small>(${items.filter(f=>siDomain(f.cat)===d).length})</small></h3><div class="fgrid">${items.filter(f=>siDomain(f.cat)===d).map(card).join("")}</div>`).join("") : `<div class="sf-empty">Aucune fiche ne correspond à votre recherche. Essayez un autre mot-clé ou retirez un filtre.</div>`);
+      browse.querySelector("#sfClear")?.addEventListener("click",()=>{siFilter={q:"",cat:"",niv:"",pub:""};siLibraryDomain="";inner.querySelector("#sfQ").value="";["sfCat","sfNiv","sfPub"].forEach(id=>inner.querySelector("#"+id).value="");draw();});
+      bindCards(); return;
+    }
+    if (!siLibraryDomain) {
+      browse.innerHTML = `<div class="sf-library-head"><div><h2>Choisir une spécialité</h2><p>Commencez par le domaine de soins qui vous intéresse.</p></div></div><div class="sf-domain-grid">${domains.map(d=>{const n=FICHES.filter(f=>siDomain(f.cat)===d).length;return `<button type="button" class="sf-domain" data-domain="${esc(d)}"><span class="sf-domain-ico">${siDomainIcon(d)}</span><span class="sf-domain-copy"><strong>${esc(d)}</strong><small>Voir les thèmes et les techniques</small></span><span class="sf-domain-count">${n} fiches</span></button>`}).join("")}</div>`;
+      browse.querySelectorAll("[data-domain]").forEach(b=>b.addEventListener("click",()=>{siLibraryDomain=b.dataset.domain;draw();}));
+      return;
+    }
+    const subcats = [...new Set(items.filter(f=>siDomain(f.cat)===siLibraryDomain).map(f=>f.cat))].sort((a,b)=>a.localeCompare(b,"fr"));
+    const domainItems = items.filter(f=>siDomain(f.cat)===siLibraryDomain);
+    browse.innerHTML = `<div class="sf-breadcrumb"><button type="button" id="sfHome">Toutes les spécialités</button><span>›</span><strong>${esc(siLibraryDomain)}</strong></div><div class="sf-library-head"><div><h2>${esc(siLibraryDomain)}</h2><p>${domainItems.length} fiche(s) réparties dans ${subcats.length} thème(s).</p></div></div>` + (domainItems.length ? subcats.map(c=>{const arr=domainItems.filter(f=>f.cat===c);return `<div class="sf-subcat"><span>${esc(c.includes("·")?c.split("·").slice(1).join("·").trim():c)}</span><small>${arr.length} fiche(s)</small></div><div class="fgrid">${arr.map(card).join("")}</div>`}).join("") : `<div class="sf-empty">Aucune fiche dans cette spécialité avec les filtres actuels.</div>`);
+    browse.querySelector("#sfHome")?.addEventListener("click",()=>{siLibraryDomain="";draw();});
+    bindCards();
   };
   inner.querySelector("#sfQ").addEventListener("input", e => { siFilter.q = e.target.value; draw(); });
   [["sfCat", "cat"], ["sfNiv", "niv"], ["sfPub", "pub"]].forEach(([id, k]) => inner.querySelector("#" + id).addEventListener("change", e => { siFilter[k] = e.target.value; draw(); }));
@@ -8435,7 +8505,6 @@ function siList(inner, footer) {
   addBackButton(inner);
   window.scrollTo(0, 0);
 }
-
 function siPage(inner, f, footer) {
   const best = getBest(f.id), list = a => a.length ? `<ul class="sd-ul">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   let k = 0;
