@@ -2526,6 +2526,128 @@ body{overflow-x:hidden}
 .academic-learning-intel-card .learning-due.future{background:#eaf5f2;color:#16705e}
 </style>
 
+<style id="ish-academic-studentlab-design-v11">
+/* V11 DESIGN SYSTEM — shared visual language for Mon espace + AI Study Lab */
+:root{--ish-ink:#17384d;--ish-teal:#16877f;--ish-mint:#eaf7f4;--ish-line:#e3ebef;--ish-muted:#718594;--ish-canvas:#f3f7f9}
+/* Academic workspace */
+#studentSpacePage{max-width:1260px;margin:0 auto;padding:4px 0 34px;color:var(--ish-ink)}
+#studentSpacePage .academic-space-head{position:relative;isolation:isolate;overflow:hidden;min-height:210px;padding:clamp(23px,4vw,38px);margin:0 0 14px;border:0;border-radius:25px;background:radial-gradient(circle at 84% 18%,rgba(86,219,195,.25),transparent 25%),radial-gradient(circle at 70% 110%,rgba(39,127,150,.3),transparent 36%),linear-gradient(120deg,#102d45 0%,#164d60 58%,#147f79 100%);box-shadow:0 16px 38px rgba(15,54,75,.16);color:#fff}
+#studentSpacePage .academic-space-head:after{content:"";position:absolute;z-index:-1;width:250px;height:250px;right:-72px;bottom:-150px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff07}
+#studentSpacePage .academic-eyebrow{color:#a7e8dc;letter-spacing:1.8px;font-size:10px}
+#studentSpacePage .academic-eyebrow-dot{background:#6ce0c6;box-shadow:0 0 0 5px #6ce0c625}
+#studentSpacePage .academic-head-copy h1{color:#fff;font:800 clamp(30px,4.2vw,43px)/1.08 Outfit,sans-serif;letter-spacing:-1.2px;margin:13px 0 9px}
+#studentSpacePage .academic-head-copy>p{color:#d5e9ec;font-size:13px;max-width:600px;line-height:1.7}
+#studentSpacePage .academic-identity{margin-top:22px;padding:9px 13px 9px 9px;width:max-content;max-width:100%;border:1px solid #ffffff28;border-radius:15px;background:#ffffff12;backdrop-filter:blur(8px)}
+#studentSpacePage .academic-avatar{background:linear-gradient(145deg,#b9f2e5,#fff);color:#14566a;box-shadow:0 4px 12px #061f3033}
+#studentSpacePage .academic-identity strong{color:#fff}#studentSpacePage .academic-identity small{color:#c4e0e3}
+#studentSpacePage .academic-head-side{align-items:flex-end}
+#studentSpacePage .academic-private{border:1px solid #ffffff30;background:#ffffff12;color:#e0f5f1;border-radius:30px;padding:8px 11px}
+#studentSpacePage .academic-private i{background:#66dfb8;box-shadow:0 0 0 4px #66dfb822}
+#studentSpacePage .academic-date-label{color:#c7e1e4}
+#studentSpacePage .academic-report-line{display:flex;justify-content:flex-end;margin:0 2px 13px}
+#studentSpacePage .academic-report-btn{border:1px solid #dce8eb;border-radius:11px;background:#fff;color:#31596b;padding:10px 14px;font-weight:800;box-shadow:0 4px 14px #173b5508}
+#studentSpacePage .ish-academic-nav{position:sticky;top:8px;z-index:8;display:flex;gap:7px;overflow-x:auto;padding:8px;margin:0 0 15px;border:1px solid #e3ebef;border-radius:15px;background:#ffffffed;box-shadow:0 8px 22px #173b550b;backdrop-filter:blur(12px);scrollbar-width:none}
+#studentSpacePage .ish-academic-nav::-webkit-scrollbar{display:none}
+#studentSpacePage .ish-academic-nav a{flex:none;text-decoration:none;padding:9px 12px;border-radius:10px;color:#607888;font-size:10px;font-weight:800;white-space:nowrap;transition:.18s}
+#studentSpacePage .ish-academic-nav a:hover{background:#eaf7f4;color:#137d75}
+#studentSpacePage .academic-overview,#studentSpacePage .academic-manual-panel,#studentSpacePage .academic-v2-card{border:1px solid var(--ish-line);border-radius:19px;background:#fff;box-shadow:0 7px 24px rgba(20,57,76,.045);padding:clamp(16px,2.2vw,23px);margin-bottom:14px}
+#studentSpacePage .academic-overview{background:linear-gradient(145deg,#fff 0%,#f8fcfc 100%)}
+#studentSpacePage .academic-overview-top,#studentSpacePage .academic-panel-heading{align-items:center}
+#studentSpacePage .academic-overview h2,#studentSpacePage .academic-panel-heading h2,#studentSpacePage .academic-v2-card h2{font-size:clamp(17px,2vw,20px);letter-spacing:-.25px;color:#193e53}
+#studentSpacePage .academic-overview-top p,#studentSpacePage .academic-panel-heading p,#studentSpacePage .academic-v2-card p{font-size:11px;color:#788d99;max-width:720px}
+#studentSpacePage .sd-kicker{color:#16877f;letter-spacing:1.25px;font-size:9px}
+#studentSpacePage .academic-period,#studentSpacePage .academic-manual-tag{border:1px solid #dcefeb;background:#eff9f6;color:#23776f;border-radius:30px;padding:7px 11px}
+#studentSpacePage .academic-kpis{gap:12px}
+#studentSpacePage .academic-kpi{padding:16px;border:1px solid #e7eef0;border-radius:15px;background:linear-gradient(145deg,#fff,#f9fcfc);transition:transform .18s,box-shadow .18s}
+#studentSpacePage .academic-kpi:hover{transform:translateY(-2px);box-shadow:0 9px 20px #173b5510}
+#studentSpacePage .academic-kpi strong{font-size:26px;color:#173e54}
+#studentSpacePage .academic-kpi small{font-size:10px;color:#708794}
+#studentSpacePage .academic-add-module input,#studentSpacePage .academic-session-form input,#studentSpacePage .academic-assessment-form input,#studentSpacePage .academic-assessment-form select{border-radius:11px;background:#f9fbfc;border-color:#e0e9ed;padding:12px;font-size:12px}
+#studentSpacePage .academic-add-module button,#studentSpacePage .academic-session-form>button,#studentSpacePage .academic-assessment-form button,#studentSpacePage .academic-plan-apply{border-radius:11px;background:linear-gradient(120deg,#173f58,#167f79);box-shadow:0 5px 13px #167f7920;padding:11px 15px;font-size:11px}
+#studentSpacePage .academic-module-row,#studentSpacePage .academic-session-row,#studentSpacePage .academic-assessment-row{border-radius:13px;background:#fbfdfd;border-color:#e8eff1;padding:13px}
+#studentSpacePage .academic-v2-grid{gap:14px;margin-bottom:14px}
+#studentSpacePage .academic-v2-card{margin-bottom:14px}
+#studentSpacePage .progression-panel,#studentSpacePage .readiness-subject,#studentSpacePage .academic-coach-intro{border-radius:14px;border-color:#e5edef;background:#fbfdfd}
+#studentSpacePage .progression-kpi{border-radius:13px;background:linear-gradient(145deg,#fff,#f8fbfc)}
+#studentSpacePage .academic-learning-intel-card{border-color:#cfe7e2;background:linear-gradient(145deg,#f5fbf9 0%,#fff 55%)}
+#studentSpacePage .academic-learning-intel-card .progression-panel{background:#fff}
+#studentSpacePage .academic-coach-card{background:linear-gradient(145deg,#fff,#f8fbff)}
+#studentSpacePage .academic-orchestrator-card{background:linear-gradient(145deg,#f8fbfc,#fff)}
+#studentSpacePage .smart-dashboard{margin-top:16px}
+#studentSpacePage .sd-heading{border-radius:18px}
+#studentSpacePage [id^="academic"]{scroll-margin-top:90px}
+/* V12 — UNIVERSITY PORTAL EXPERIENCE */
+#studentSpacePage .campus-portal-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 4px 15px;margin-bottom:4px}
+#studentSpacePage .campus-brand-lockup{display:flex;align-items:center;gap:10px;min-width:0}
+#studentSpacePage .campus-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#173f58,#16877f);color:#fff;font:900 18px Outfit,sans-serif;box-shadow:0 5px 12px #173f5820}
+#studentSpacePage .campus-brand-lockup strong{display:block;color:#1c4358;font:850 10px/1.2 Outfit,sans-serif;letter-spacing:1.15px}
+#studentSpacePage .campus-brand-lockup small{display:block;margin-top:3px;color:#8496a0;font-size:8px;font-weight:800;letter-spacing:1.2px}
+#studentSpacePage .campus-portal-right{display:flex;align-items:center;gap:8px;color:#78909c;font-size:10px;font-weight:700}
+#studentSpacePage .campus-live-dot{width:7px;height:7px;border-radius:50%;background:#25ad87;box-shadow:0 0 0 4px #25ad871c}
+#studentSpacePage .campus-portal-divider{height:15px;width:1px;background:#dfe8eb;margin:0 3px}
+#studentSpacePage .campus-services{padding:19px 20px 20px;margin:0 0 15px;border:1px solid #e2ebef;border-radius:19px;background:linear-gradient(145deg,#fff,#f9fcfd);box-shadow:0 7px 24px rgba(20,57,76,.035)}
+#studentSpacePage .campus-services-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px}
+#studentSpacePage .campus-services-heading h2{margin:5px 0 3px;color:#193e53;font:800 18px Outfit,sans-serif;letter-spacing:-.35px}
+#studentSpacePage .campus-services-heading p{margin:0;color:#7b909c;font-size:10px}
+#studentSpacePage .campus-services-count{padding:6px 10px;border:1px solid #e2eaed;border-radius:30px;color:#738994;background:#fff;font-size:9px;font-weight:800;white-space:nowrap}
+#studentSpacePage .campus-services-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#studentSpacePage .campus-service-card{display:flex;align-items:center;gap:9px;min-width:0;min-height:76px;padding:11px 10px;border:1px solid #e7eef1;border-radius:13px;background:#fff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#studentSpacePage .campus-service-card:hover{transform:translateY(-2px);border-color:#b7dcd5;box-shadow:0 9px 18px #173f580d}
+#studentSpacePage .campus-service-icon{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;font-size:17px;font-weight:900}
+#studentSpacePage .campus-service-icon.blue{background:#edf3ff;color:#5478c9}#studentSpacePage .campus-service-icon.teal{background:#e8f7f3;color:#16877f}#studentSpacePage .campus-service-icon.amber{background:#fff5e7;color:#c58a37}#studentSpacePage .campus-service-icon.violet{background:#f2efff;color:#7865c5}#studentSpacePage .campus-service-icon.rose{background:#fff0f1;color:#c46b7c}
+#studentSpacePage .campus-service-card>span:nth-child(2){display:block;flex:1;min-width:0}
+#studentSpacePage .campus-service-card strong{display:block;color:#294d61;font-size:10px;font-weight:850;line-height:1.3}
+#studentSpacePage .campus-service-card small{display:block;margin-top:4px;color:#8a9ba4;font-size:8px;line-height:1.4}
+#studentSpacePage .campus-service-card>b{color:#a0b1b8;font-size:13px}
+#studentSpacePage .campus-service-featured{border-color:#d8e9e7;background:linear-gradient(145deg,#f4fbf9,#fff)}
+#studentSpacePage .academic-overview{scroll-margin-top:90px}
+@media(max-width:900px){#studentSpacePage .campus-services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#studentSpacePage .campus-portal-bar{align-items:flex-start;padding:8px 2px 12px}#studentSpacePage .campus-portal-right{font-size:9px;gap:6px}#studentSpacePage .campus-services{padding:15px 13px}#studentSpacePage .campus-services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#studentSpacePage .campus-service-card{min-height:72px;padding:9px 8px;gap:7px}#studentSpacePage .campus-service-icon{width:31px;height:31px;border-radius:9px}#studentSpacePage .campus-service-card small{font-size:7.5px}}
+@media(max-width:390px){#studentSpacePage .campus-portal-right>span:nth-child(2){display:none}#studentSpacePage .campus-services-grid{grid-template-columns:1fr 1fr}}
+
+/* AI Student Lab — same palette, clearer product hierarchy */
+.sl-wrap{max-width:1260px!important;gap:17px!important;padding-bottom:28px}
+.sl-home-view .sl-hero{min-height:225px!important;padding:clamp(24px,4vw,40px)!important;border-radius:25px!important;background:radial-gradient(circle at 84% 15%,rgba(91,226,194,.26),transparent 26%),radial-gradient(circle at 65% 110%,rgba(65,141,173,.25),transparent 36%),linear-gradient(120deg,#102d45 0%,#164d60 58%,#147f79 100%)!important;box-shadow:0 16px 38px rgba(15,54,75,.15)!important}
+.sl-home-view .sl-hero h1{font-size:clamp(31px,4.3vw,44px)!important;letter-spacing:-1.2px!important}
+.sl-home-view .sl-hero p{font-size:13px!important;max-width:700px!important;color:#d9edef!important}
+.sl-home-view .sl-eyebrow{color:#a9e8dc!important;letter-spacing:1.7px!important}
+.sl-home-view .sl-hero-icon{width:90px;height:90px;border-radius:26px;background:#ffffff16;border-color:#ffffff2b;box-shadow:inset 0 0 30px #ffffff0c;font-size:43px}
+.sl-home-view .sl-hero-meta span{background:#ffffff13;border-color:#ffffff2d;color:#e4f6f3}
+.sl-home-view .sl-top-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:15px}
+.sl-home-view .sl-panel,.sl-work>.sl-panel{border:1px solid #e2ebee!important;border-radius:19px!important;background:#fff;box-shadow:0 7px 24px rgba(20,57,76,.045)!important;padding:clamp(16px,2.2vw,23px)!important}
+.sl-home-view .sl-panel-head h2,.sl-home-view .sl-tools-heading h2,.sl-work .sl-panel-head h2{font-size:19px!important;letter-spacing:-.3px;color:#193e53!important}
+.sl-home-view .sl-muted,.sl-work .sl-muted{font-size:11px!important;color:#788d99!important}
+.sl-home-view .sl-badge,.sl-work .sl-badge{border:1px solid #dcefeb;background:#eff9f6;color:#23776f;padding:7px 11px;border-radius:30px}
+.sl-home-view .sl-upload{border:1.5px dashed #b8d9d4!important;border-radius:16px!important;background:linear-gradient(145deg,#f4fbf9,#fbfdfd)!important;padding:22px!important}
+.sl-home-view .sl-upload-icon{width:49px;height:49px;border-radius:15px;background:#e1f4ef;display:grid;place-items:center}
+.sl-home-view .sl-docs{gap:8px}
+.sl-home-view .sl-doc{border:1px solid #e7eef0!important;border-radius:13px!important;background:#fbfdfd!important;padding:12px!important}
+.sl-home-view .sl-tools-panel{background:linear-gradient(145deg,#fff,#f8fbfc)!important}
+.sl-home-view .sl-tools-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sl-home-view .sl-grid{gap:12px!important}
+.sl-home-view .sl-tool{min-height:166px!important;padding:18px!important;border:1px solid #e3ebee!important;border-radius:16px!important;background:linear-gradient(150deg,#fff,#f8fbfc)!important;box-shadow:0 5px 17px rgba(16,43,70,.035)!important}
+.sl-home-view .sl-tool:hover:not(:disabled){border-color:#9ed4ca!important;box-shadow:0 12px 25px rgba(16,80,75,.1)!important}
+.sl-home-view .sl-tool .ico2{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#e4f6f1,#eaf2f9);font-size:24px}
+.sl-home-view .sl-tool strong{font-size:14px;color:#1c465b}
+.sl-home-view .sl-tool small{font-size:11px;color:#7a8d98;line-height:1.55}
+.sl-work{max-width:1260px!important;gap:15px!important}
+.sl-work-top{padding:4px 2px 7px!important}
+.sl-work-top>div{padding:8px 12px;border-left:3px solid #55b8a8;background:#f1f8f7;border-radius:0 10px 10px 0}
+.sl-work-top .sl-eyebrow{color:#16877f!important}
+.sl-work-top strong{color:#1b455a!important;font-size:15px!important}
+.sl-work .sl-chat-panel{background:linear-gradient(145deg,#fff,#f9fcfc)!important}
+.sl-work .sl-chat{background:#f7fafb!important;border-color:#e7eef0!important;border-radius:14px!important}
+.sl-work .sl-chat-msg{border:1px solid #e4ecef;border-radius:14px}
+.sl-work .sl-chat-msg.user{background:#e5f6f1;border-color:#cce9df}
+.sl-note{border:1px solid #f0e4c9;border-left:4px solid #e5a23a!important;border-radius:13px!important;padding:13px 16px!important}
+/* shared interaction polish */
+#studentSpacePage button,.sl-wrap button{transition:transform .16s,box-shadow .16s,border-color .16s}
+#studentSpacePage button:focus-visible,.sl-wrap button:focus-visible,.ish-academic-nav a:focus-visible{outline:3px solid #57b9aa;outline-offset:3px}
+@media(max-width:760px){#studentSpacePage .academic-space-head{min-height:0;padding:22px;border-radius:20px}#studentSpacePage .academic-head-side{align-items:flex-start;flex-direction:column}.ish-academic-nav{top:4px}#studentSpacePage .academic-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-home-view .sl-top-grid{grid-template-columns:1fr}.sl-home-view .sl-hero-icon{width:65px;height:65px;font-size:30px}}
+@media(max-width:600px){#studentSpacePage .academic-space-head{padding:20px;margin-bottom:11px}#studentSpacePage .academic-head-copy h1{font-size:30px}#studentSpacePage .academic-identity{margin-top:16px}#studentSpacePage .academic-overview,#studentSpacePage .academic-manual-panel,#studentSpacePage .academic-v2-card{padding:15px;border-radius:16px}#studentSpacePage .academic-overview-top,#studentSpacePage .academic-panel-heading{align-items:flex-start;flex-direction:column;gap:8px}#studentSpacePage .academic-kpi{padding:12px;border-radius:13px}#studentSpacePage .academic-kpi strong{font-size:22px}#studentSpacePage .academic-report-line{justify-content:stretch}#studentSpacePage .academic-report-btn{width:100%}.sl-home-view .sl-hero{padding:20px!important;min-height:0!important;border-radius:20px!important}.sl-home-view .sl-hero h1{font-size:29px!important}.sl-home-view .sl-hero p{font-size:12px!important}.sl-home-view .sl-hero-icon{width:50px;height:50px;border-radius:15px;font-size:24px}.sl-home-view .sl-tools-heading{align-items:flex-start;flex-direction:column}.sl-home-view .sl-tool{min-height:143px!important;padding:13px!important}.sl-home-view .sl-tool strong{font-size:12px}.sl-home-view .sl-tool small{font-size:10px}.sl-home-view .sl-panel,.sl-work>.sl-panel{padding:14px!important;border-radius:16px!important}}
+@media(max-width:360px){#studentSpacePage .academic-kpis{gap:7px}#studentSpacePage .academic-kpi{padding:10px}.sl-home-view .sl-grid{grid-template-columns:1fr!important}.sl-home-view .sl-tool{min-height:105px!important}}
+</style>
+
 </head>
 
 <body>
@@ -2985,6 +3107,10 @@ body{overflow-x:hidden}
 
         <!-- ESPACE PERSONNEL ETUDIANT -->
         <section id="studentSpacePage" class="hidden" aria-label="Mon espace étudiant">
+          <div class="campus-portal-bar">
+            <div class="campus-brand-lockup"><span class="campus-brand-mark">I</span><span><strong>ISPITS STUDENTS HUB</strong><small>PORTAIL ACADÉMIQUE · ERRACHIDIA</small></span></div>
+            <div class="campus-portal-right"><span class="campus-live-dot"></span><span>Espace étudiant personnel</span><span class="campus-portal-divider"></span><span id="campusPortalDate">—</span></div>
+          </div>
           <div class="academic-space-head">
             <div class="academic-head-copy">
               <div class="academic-eyebrow"><span class="academic-eyebrow-dot"></span> ESPACE ACADÉMIQUE PERSONNEL</div>
@@ -2995,7 +3121,20 @@ body{overflow-x:hidden}
             <div class="academic-head-side"><span class="academic-private"><i></i> Données personnelles</span><div class="academic-date-label" id="academicTodayLabel"></div></div>
           </div>
           <div class="academic-report-line"><button type="button" class="academic-report-btn" id="academicPrintReport">↧ Exporter mon rapport académique</button></div>
-          <section class="academic-overview" aria-label="Synthèse académique">
+          <nav class="ish-academic-nav" aria-label="Navigation dans Mon espace">
+            <a href="#academicOverviewAnchor">Vue d’ensemble</a><a href="#academicModulesAnchor">Mes modules</a><a href="#academicAssessmentsAnchor">Évaluations</a><a href="#academicLearningAnchor">Intelligence d’apprentissage</a><a href="#academicCoachAnchor">Coach IA</a><a href="#academicPlannerAnchor">Planifier mes révisions</a>
+          </nav>
+          <section class="campus-services" aria-label="Accès rapide aux services universitaires">
+            <div class="campus-services-heading"><div><span class="sd-kicker">VOTRE CAMPUS NUMÉRIQUE</span><h2>Services académiques</h2><p>Retrouvez rapidement les espaces essentiels de votre parcours.</p></div><span class="campus-services-count">5 espaces</span></div>
+            <div class="campus-services-grid">
+              <button type="button" class="campus-service-card" data-open="Cours"><span class="campus-service-icon blue">▤</span><span><strong>Mes cours</strong><small>Supports et ressources pédagogiques</small></span><b>↗</b></button>
+              <button type="button" class="campus-service-card" data-open="Stages"><span class="campus-service-icon teal">✚</span><span><strong>Stages</strong><small>Suivi de formation clinique</small></span><b>↗</b></button>
+              <button type="button" class="campus-service-card" data-open="Emploi du temps"><span class="campus-service-icon amber">▦</span><span><strong>Emploi du temps</strong><small>Organisation des activités</small></span><b>↗</b></button>
+              <button type="button" class="campus-service-card campus-service-featured" data-open="AI Study Lab"><span class="campus-service-icon violet">✦</span><span><strong>AI Student Lab</strong><small>Réviser avec vos outils intelligents</small></span><b>↗</b></button>
+              <button type="button" class="campus-service-card" data-open="Espace de partage"><span class="campus-service-icon rose">◎</span><span><strong>Communauté</strong><small>Échanger avec les étudiants</small></span><b>↗</b></button>
+            </div>
+          </section>
+          <section class="academic-overview" id="academicOverviewAnchor" aria-label="Synthèse académique">
             <div class="academic-overview-top"><div><span class="sd-kicker">VUE D’ENSEMBLE</span><h2>Votre progression académique</h2><p>Un aperçu basé sur vos activités réelles et vos mises à jour personnelles.</p></div><span class="academic-period">MON PARCOURS</span></div>
             <div class="academic-kpis">
               <article class="academic-kpi"><span class="academic-kpi-icon teal">↗</span><small>Progression déclarée</small><strong id="academicOverallProgress">—</strong><span id="academicModuleCount">Aucun module suivi</span></article>
@@ -3004,7 +3143,7 @@ body{overflow-x:hidden}
               <article class="academic-kpi"><span class="academic-kpi-icon violet">▤</span><small>Ressources travaillées</small><strong id="academicResourcesCount">—</strong><span>Activités enregistrées automatiquement</span></article>
             </div>
           </section>
-          <section class="academic-manual-panel" aria-label="Suivi académique personnel">
+          <section class="academic-manual-panel" id="academicModulesAnchor" aria-label="Suivi académique personnel">
             <div class="academic-panel-heading"><div><span class="sd-kicker">SUIVI PERSONNALISÉ</span><h2>Mes modules et ma progression</h2><p>Ajoutez vos modules et actualisez votre niveau d’avancement. Ces valeurs sont vos auto-déclarations.</p></div><span class="academic-manual-tag">Automatique + manuel</span></div>
             <form class="academic-add-module" id="academicModuleForm"><input id="academicModuleName" maxlength="90" placeholder="Ex. Pharmacologie générale" required><button type="submit">+ Ajouter un module</button></form>
             <div id="academicModuleList" class="academic-module-list"><div class="sd-empty-small">Aucun module personnel. Ajoutez votre premier module pour suivre votre progression.</div></div>
@@ -3014,7 +3153,7 @@ body{overflow-x:hidden}
             <form class="academic-session-form" id="academicSessionForm"><input id="academicSessionSubject" maxlength="90" placeholder="Module ou activité" required><input id="academicSessionDate" type="date" required><label class="academic-duration">Durée (min)<input id="academicSessionDuration" type="number" min="5" max="1440" step="5" value="60" required></label><button type="submit">Enregistrer</button></form>
             <div id="academicSessionList" class="academic-session-list"><div class="sd-empty-small">Aucune séance enregistrée pour le moment.</div></div>
           </section>
-          <div class="academic-v2-grid">
+          <div class="academic-v2-grid" id="academicAssessmentsAnchor">
             <section class="academic-v2-card" aria-label="Mes évaluations">
               <div class="academic-panel-heading"><div><span class="sd-kicker">RÉSULTATS PERSONNELS</span><h2>Mes évaluations</h2><p>Ajoutez vos résultats de QCM, contrôles ou examens pour suivre leur évolution.</p></div><span class="academic-manual-tag">Saisie personnelle</span></div>
               <form class="academic-assessment-form" id="academicAssessmentForm">
@@ -3059,7 +3198,7 @@ body{overflow-x:hidden}
             <div id="academicReadinessHistory" class="readiness-history"></div>
             <p class="progression-footnote">Le score de préparation est un indicateur pédagogique, pas une prédiction de note ni une garantie de réussite. Les résultats dépendent du nombre, de la diversité et de la qualité des questions enregistrées. Une faible couverture signifie « données insuffisantes », pas « niveau faible ».</p>
           </section>
-          <section class="academic-v2-card academic-learning-intel-card" aria-label="Intelligence personnelle d’apprentissage">
+          <section class="academic-v2-card academic-learning-intel-card" id="academicLearningAnchor" aria-label="Intelligence personnelle d’apprentissage">
             <div class="academic-panel-heading"><div><span class="sd-kicker">PERSONAL LEARNING INTELLIGENCE · V10</span><h2>Mon intelligence d’apprentissage</h2><p>Un système de répétition espacée et d’analyse de vos habitudes pour revoir les bonnes notions au bon moment.</p></div><span class="academic-manual-tag">Apprentissage adaptatif</span></div>
             <div id="academicLearningKpis" class="progression-kpis"><div class="sd-empty-small">Analyse de vos données d’apprentissage…</div></div>
             <div class="progression-grid">
@@ -3069,7 +3208,7 @@ body{overflow-x:hidden}
             <div class="progression-panel progression-recommendations"><div class="progression-panel-title"><strong>Votre prochaine action recommandée</strong><small>Une suggestion fondée sur les révisions arrivées à échéance et vos résultats récents.</small></div><div id="academicLearningNext"><div class="sd-empty-small">Vos recommandations apparaîtront ici.</div></div></div>
             <p class="progression-footnote">La répétition espacée est une aide à l’organisation, pas une mesure médicale ou une preuve de maîtrise. Les intervalles évoluent selon votre auto-évaluation (« difficile », « moyen », « facile »). Les données insuffisantes sont signalées sans inventer de profil d’apprentissage.</p>
           </section>
-          <section class="academic-v2-card academic-coach-card" aria-label="Coach académique intelligent">
+          <section class="academic-v2-card academic-coach-card" id="academicCoachAnchor" aria-label="Coach académique intelligent">
             <div class="academic-panel-heading"><div><span class="sd-kicker">AI ACADEMIC COACH · V6</span><h2>Mon coach académique intelligent</h2><p>Un accompagnement personnalisé fondé sur vos réponses et vos erreurs réellement enregistrées.</p></div><span class="academic-manual-tag">IA</span></div>
             <div class="academic-coach-intro"><span class="academic-coach-icon">✦</span><div><strong>Comprendre · Corriger · S’entraîner</strong><p>Le coach analyse vos difficultés, explique les notions à retravailler et prépare un mini-entraînement ciblé. Les conseils cliniques doivent toujours être vérifiés avec vos cours et vos enseignants.</p></div></div>
             <div class="academic-coach-actions"><button type="button" id="academicCoachRun" class="academic-plan-apply">✦ Lancer mon coaching personnalisé</button><span id="academicCoachStatus" aria-live="polite">Votre historique QCM sera utilisé pour personnaliser la séance.</span></div>
@@ -3086,7 +3225,7 @@ body{overflow-x:hidden}
             <p class="progression-footnote">Fiabilité pédagogique : un niveau de maîtrise n’est affiché qu’avec au moins 5 questions et 2 tentatives sur la notion. Les petits échantillons sont signalés comme préliminaires. Les tendances sont descriptives et ne remplacent pas une évaluation par un enseignant.</p>
           </section>
 
-          <section class="academic-v2-card academic-orchestrator-card" aria-label="Organisateur intelligent des révisions">
+          <section class="academic-v2-card academic-orchestrator-card" id="academicPlannerAnchor" aria-label="Organisateur intelligent des révisions">
             <div class="academic-panel-heading"><div><span class="sd-kicker">INTELLIGENT STUDY ORCHESTRATOR · V8</span><h2>Organiser mes révisions intelligemment</h2><p>Un programme réaliste qui tient compte de votre temps disponible, de votre échéance et des difficultés révélées par vos QCM.</p></div><span class="academic-manual-tag">Plan adaptatif</span></div>
             <div class="orchestrator-form" id="academicOrchestratorForm">
               <label><span>Temps disponible par séance</span><select id="orchestratorMinutes"><option value="20">20 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">1 heure</option><option value="90">1 h 30</option><option value="120">2 heures</option></select></label>
@@ -11525,7 +11664,8 @@ function renderAcademicManualTracking(state,goals=[],done=0){
  const meta=currentUser?.user_metadata||{},name=meta.full_name||currentUser?.email?.split('@')[0]||'Étudiant';
  set('academicStudentName',name);set('academicStudentMeta',[meta.option||meta.filiere,meta.semestre?'Semestre '+String(meta.semestre).replace(/^S/i,''):null,'ISPITS Students Hub'].filter(Boolean).join(' · '));
  set('academicAvatar',String(name).trim().charAt(0).toUpperCase()||'É');
- set('academicTodayLabel',new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()));
+ const todayLabel=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+ set('academicTodayLabel',todayLabel);set('campusPortalDate',new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date()));
  const resources=document.getElementById('academicResourcesCount');if(resources&&resources.textContent==='—')resources.textContent='0';
  const list=document.getElementById('academicModuleList');if(list){list.innerHTML=modules.length?modules.map(m=>`<article class="academic-module-row"><div class="academic-module-main"><strong>${esc(m.name)}</strong><small>Progression déclarée · ${Math.max(0,Math.min(100,Number(m.progress)||0))}%</small><div class="academic-progress-track"><span style="width:${Math.max(0,Math.min(100,Number(m.progress)||0))}%"></span></div></div><div class="academic-module-control"><input type="range" min="0" max="100" step="5" value="${Math.max(0,Math.min(100,Number(m.progress)||0))}" data-academic-progress="${m.id}" aria-label="Progression ${esc(m.name)}"><output>${Math.max(0,Math.min(100,Number(m.progress)||0))}%</output><button type="button" data-academic-delete="${m.id}" aria-label="Supprimer ${esc(m.name)}">×</button></div></article>`).join(''):'<div class="sd-empty-small">Aucun module personnel. Ajoutez votre premier module pour suivre votre progression.</div>';
  list.querySelectorAll('[data-academic-progress]').forEach(input=>input.addEventListener('input',()=>{const st=sdReadState(),m=(st.academicModules||[]).find(x=>x.id===input.dataset.academicProgress);if(!m)return;m.progress=Number(input.value);sdWriteState(st);const out=input.parentElement.querySelector('output');if(out)out.textContent=m.progress+'%';const track=input.closest('.academic-module-row')?.querySelector('.academic-progress-track span');if(track)track.style.width=m.progress+'%';const arr=st.academicModules||[];set('academicOverallProgress',arr.length?Math.round(arr.reduce((a,x)=>a+(Number(x.progress)||0),0)/arr.length)+'%':'—')}));
