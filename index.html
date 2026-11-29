@@ -2648,6 +2648,98 @@ body{overflow-x:hidden}
 @media(max-width:360px){#studentSpacePage .academic-kpis{gap:7px}#studentSpacePage .academic-kpi{padding:10px}.sl-home-view .sl-grid{grid-template-columns:1fr!important}.sl-home-view .sl-tool{min-height:105px!important}}
 </style>
 
+
+<style id="sl-mobile-notebook-overflow-fix-v1">
+/* Keep the AI Study Lab notebook inside the mobile viewport. */
+#slWorkView,
+#slWorkView.sl-work,
+#slWorkView > .sl-work-top,
+#slWorkView > .sl-panel,
+#slWorkView .sl-output,
+#slWorkView .sl-notebook,
+#slWorkView .sl-notebook-main,
+#slWorkView .sl-notebook-sidebar {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#slWorkView.sl-work {
+  width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-self: stretch !important;
+}
+#slWorkView > .sl-panel,
+#slWorkView .sl-output {
+  width: 100% !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#slWorkView .sl-notebook {
+  width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-self: stretch !important;
+  margin-inline: 0 !important;
+}
+#slWorkView .sl-notebook-main,
+#slWorkView .sl-nb-cover,
+#slWorkView .sl-nb-page,
+#slWorkView .sl-nb-footer {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#slWorkView .sl-nb-cover h2,
+#slWorkView .sl-nb-cover p,
+#slWorkView .sl-nb-page h3,
+#slWorkView .sl-nb-page h4,
+#slWorkView .sl-nb-page p,
+#slWorkView .sl-nb-page li,
+#slWorkView .sl-nb-page td,
+#slWorkView .sl-nb-page th,
+#slWorkView .sl-nb-course,
+#slWorkView .sl-notebook-sidebar nav a {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#slWorkView .sl-nb-cover-top,
+#slWorkView .sl-nb-page-head,
+#slWorkView .sl-nb-footer {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#slWorkView .sl-nb-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+#slWorkView .sl-nb-table { width: 100%; }
+@media (max-width: 760px) {
+  html, body { max-width: 100%; }
+  #slWorkView.sl-work,
+  #slWorkView > .sl-panel,
+  #slWorkView .sl-output,
+  #slWorkView .sl-notebook {
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #slWorkView > .sl-panel { padding: 10px !important; }
+  #slWorkView .sl-nb-cover { padding: 18px 16px !important; border-radius: 15px; }
+  #slWorkView .sl-nb-cover h2 { font-size: clamp(21px, 6vw, 29px) !important; line-height: 1.22 !important; }
+  #slWorkView .sl-nb-cover p { font-size: 12px !important; line-height: 1.65 !important; }
+  #slWorkView .sl-nb-cover-top { gap: 7px; font-size: 8px; letter-spacing: .7px; }
+  #slWorkView .sl-nb-cover-kicker { margin-top: 22px; max-width: 100%; font-size: 8px; letter-spacing: 1px; }
+  #slWorkView .sl-nb-page { padding: 17px 14px !important; }
+  #slWorkView .sl-nb-page h3 { font-size: clamp(19px, 5.3vw, 24px) !important; }
+  #slWorkView .sl-nb-glossary { grid-template-columns: minmax(0, 1fr) !important; }
+}
+</style>
+
 </head>
 
 <body>
