@@ -4382,15 +4382,18 @@ async function teacherRenderDashboard(profile) {
 
 async function teacherOpenAdmin() {
   if (!(await annCheckAdmin())) { showToast("Accès réservé à l’administration."); return; }
-  const [{ data: userData, error: userError }, { data: profiles, error: profileError }] = await Promise.all([
+  const [{ data: userData, error: userError }, { data: profiles, error: profileError }, { data: assignments, error: assignmentsError }] = await Promise.all([
     db.functions.invoke("hub-admin-users", { body: { action: "list" } }),
-    db.from("teacher_profiles").select("*").order("requested_at", { ascending: false })
+    db.from("teacher_profiles").select("*").order("requested_at", { ascending: false }),
+    db.from("teacher_assignments").select("id,teacher_id,filiere,semestre,module,created_at").order("created_at", { ascending: false })
   ]);
   if (userError || userData?.error) { showToast("Chargement des comptes impossible : " + (userData?.error || userError?.message || "Erreur")); return; }
   if (profileError) { showToast("Chargement des profils enseignants impossible : " + profileError.message); return; }
+  if (assignmentsError) { showToast("Chargement des affectations impossible : " + assignmentsError.message); return; }
 
   const users = Array.isArray(userData?.users) ? userData.users : [];
   const teacherRows = Array.isArray(profiles) ? profiles : [];
+  const assignmentRows = Array.isArray(assignments) ? assignments : [];
   const teacherById = new Map(teacherRows.map(p => [p.user_id, p]));
   const allRows = users.map(u => {
     const teacher = teacherById.get(u.user_id);
@@ -4423,14 +4426,17 @@ async function teacherOpenAdmin() {
       <h3>Demandes d’accès des enseignants</h3>
       <p class="modal-sub">Examinez les informations professionnelles avant d’autoriser l’accès.</p>
       <div class="teacher-account-list" id="teacherRequestList"></div>
-      <hr><h3>Attribuer un module à un enseignant</h3>
-      <form id="teacherAssignForm" class="teacher-assign-form">
-        <label>Enseignant<select name="teacher_id" required>${approvedTeachers.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
-        <label>Filière<input name="filiere" required placeholder="Ex. IP"></label>
-        <label>Semestre<select name="semestre">${["S1","S2","S3","S4","S5","S6"].map(x=>`<option>${x}</option>`).join("")}</select></label>
-        <label>Module<input name="module" required maxlength="160" placeholder="Nom exact du module"></label>
-        <button type="submit" ${approvedTeachers.length?"":"disabled"}>Attribuer le module</button>
-      </form><div class="teacher-feedback" id="teacherAdminFeedback"></div>
+      <hr><h3>Affectation pédagogique des enseignants</h3>
+      <p class="modal-sub">Choisissez l’enseignant, la filière, le semestre et le module. Les étudiants de cette filière et de ce semestre verront uniquement les ressources publiées pour cette affectation.</p>
+      <form id="teacherAssignForm" class="teacher-assign-form teacher-assign-form-v2">
+        <label>Enseignant<select name="teacher_id" required><option value="">Choisir un enseignant</option>${approvedTeachers.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
+        <label>Filière / classe<select name="filiere" required><option value="">Choisir une filière</option>${FILIERE_GROUPS.map(g=>`<optgroup label="${esc(g.name)}">${g.options.map(o=>`<option value="${esc(o.code)}">${esc(o.code)} — ${esc(o.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+        <label>Semestre<select name="semestre" required>${SEMESTRES.map(x=>`<option value="${x}">${x}</option>`).join("")}</select></label>
+        <label>Matière / module<input name="module" required maxlength="160" placeholder="Ex. Pharmacologie générale"></label>
+        <div class="teacher-assign-help">Exemple : Pharmacologie générale → IP → S3 → Professeur choisi.</div>
+        <button type="submit" ${approvedTeachers.length?"":"disabled"}>＋ Attribuer cette matière</button>
+      </form><div class="teacher-feedback" id="teacherAdminFeedback" aria-live="polite"></div>
+      <div class="teacher-assignment-admin-list"><h3>Affectations actuelles</h3><div id="teacherAssignmentAdminList"></div></div>
     </section>
     <section class="teacher-admin-pane" data-admin-pane="accounts">
       <h3>Annuaire de tous les comptes</h3>
@@ -4451,6 +4457,14 @@ async function teacherOpenAdmin() {
   const accountList = modalBody.querySelector("#teacherAccountList");
   const globalFeedback = modalBody.querySelector("#teacherAdminGlobalFeedback");
   const safeDate = value => value ? new Date(value).toLocaleDateString("fr-FR") : "—";
+  const assignmentAdminList = modalBody.querySelector("#teacherAssignmentAdminList");
+  const renderAssignmentAdminList = () => {
+    assignmentAdminList.innerHTML = assignmentRows.length ? assignmentRows.map(a => {
+      const teacher = teacherById.get(a.teacher_id);
+      return `<article class="teacher-admin-row teacher-assignment-admin-row"><div><strong>${esc(a.module)}</strong><small>${esc(teacher?.full_name || "Enseignant")} · ${esc(teacher?.email || "")} </small><span class="teacher-account-role">${esc(a.filiere)} · ${esc(a.semestre)} · ${esc(FILIERE_NAMES[a.filiere] || a.filiere)}</span></div><div class="teacher-admin-actions"><button type="button" class="danger" data-delete-assignment="${esc(a.id)}" data-assignment-label="${esc(a.module)}">Retirer l’affectation</button></div></article>`;
+    }).join("") : `<p class="teacher-empty">Aucune matière attribuée pour le moment.</p>`;
+  };
+  renderAssignmentAdminList();
 
   studentList.innerHTML = studentRequests.length ? studentRequests.map(r => `<article class="teacher-admin-row teacher-account-row"><div><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email)} · ${esc(r.filiere || "Filière non renseignée")} · ${esc(r.semestre || "Semestre —")}</small><span class="teacher-status pending">Demande étudiant · ${safeDate(r.created_at)}</span></div><div class="teacher-admin-actions"><button type="button" data-student-review="${esc(r.user_id)}" data-status="approved">Accepter</button><button type="button" class="danger" data-student-review="${esc(r.user_id)}" data-status="rejected">Refuser</button></div></article>`).join("") : `<p class="teacher-empty">Aucune demande étudiant en attente.</p>`;
 
@@ -4490,6 +4504,16 @@ async function teacherOpenAdmin() {
     const emailBtn = e.target.closest("[data-edit-email]");
     const passwordBtn = e.target.closest("[data-edit-password]");
     const deleteBtn = e.target.closest("[data-delete-account]");
+    const deleteAssignmentBtn = e.target.closest("[data-delete-assignment]");
+
+    if (deleteAssignmentBtn) {
+      const id = deleteAssignmentBtn.dataset.deleteAssignment, label = deleteAssignmentBtn.dataset.assignmentLabel || "cette affectation";
+      if (!confirm(`Retirer l’affectation « ${label} » ? Attention : les cours, annonces, QCM et les données liées à ces contenus peuvent être supprimés définitivement.`)) return;
+      deleteAssignmentBtn.disabled = true;
+      const { error } = await db.from("teacher_assignments").delete().eq("id", id);
+      if (error) { showToast("Suppression de l’affectation impossible : " + error.message); deleteAssignmentBtn.disabled = false; return; }
+      showToast("Affectation retirée."); teacherOpenAdmin(); return;
+    }
 
     if (studentBtn) {
       const id = studentBtn.dataset.studentReview, next = studentBtn.dataset.status;
@@ -4551,8 +4575,9 @@ async function teacherOpenAdmin() {
     e.preventDefault(); const fd = new FormData(e.currentTarget);
     const { error } = await db.from("teacher_assignments").insert({ teacher_id: fd.get("teacher_id"), filiere: String(fd.get("filiere") || "").trim(), semestre: fd.get("semestre"), module: String(fd.get("module") || "").trim(), created_by: currentUser.id });
     const fb = modalBody.querySelector("#teacherAdminFeedback");
-    if (error) { fb.textContent = error.code === "23505" ? "Cette attribution existe déjà." : "Attribution impossible : " + error.message; return; }
-    fb.textContent = "Module attribué avec succès.";
+    if (error) { fb.textContent = error.code === "23505" ? "Cette attribution existe déjà pour cet enseignant, cette filière, ce semestre et ce module." : "Attribution impossible : " + error.message; return; }
+    fb.textContent = "Matière attribuée avec succès. L’enseignant la verra dans son espace.";
+    teacherOpenAdmin();
   });
 }
 document.getElementById("teacherAdminBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenAdmin();});
@@ -14140,6 +14165,20 @@ body.teacher-mode #appView .profile-text .user-role{color:#0f9189}
  .teacher-admin-v3 .teacher-account-stats strong{font-size:19px}
  .teacher-admin-v3 .teacher-admin-actions{grid-template-columns:1fr 1fr}
 }
+
+/* V6 — Admin teaching assignments: clear desktop grid and compact mobile layout */
+.teacher-assign-form-v2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end;background:#f7fafc;border:1px solid #e6edf2;border-radius:16px;padding:18px;margin:14px 0}
+.teacher-assign-form-v2 label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;color:#14335c;min-width:0}
+.teacher-assign-form-v2 input,.teacher-assign-form-v2 select{width:100%;min-width:0;min-height:44px;border:1px solid #dce6ec;border-radius:10px;padding:10px 12px;background:#fff;color:#18324b;font:inherit}
+.teacher-assign-form-v2 button{min-height:46px;border:0;border-radius:11px;padding:12px 18px;background:linear-gradient(110deg,#14335c,#0f9d94);color:#fff;font-weight:800;cursor:pointer}
+.teacher-assign-help{font-size:12px;color:#718293;align-self:center}
+.teacher-assignment-admin-list{margin-top:20px}
+.teacher-assignment-admin-list>h3{margin-bottom:10px}
+.teacher-assignment-admin-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.teacher-assignment-admin-row>div:first-child{min-width:0}
+.teacher-assignment-admin-row small{display:block;overflow-wrap:anywhere}
+.teacher-assignment-admin-row .teacher-admin-actions{justify-content:flex-end}
+@media(max-width:700px){.teacher-assign-form-v2{grid-template-columns:1fr;padding:13px}.teacher-assign-help{grid-column:auto}.teacher-assignment-admin-row{grid-template-columns:1fr}.teacher-assignment-admin-row .teacher-admin-actions{width:100%}}
 </style>
 </body>
 </html>
