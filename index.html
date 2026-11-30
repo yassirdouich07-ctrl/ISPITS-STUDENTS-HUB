@@ -3070,6 +3070,11 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
 }
 </style>
 
+
+<style id="teacher-account-admin-v2">
+.teacher-account-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.teacher-account-stats article{background:#f5f9fb;border:1px solid #e4edf1;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}.teacher-account-stats strong{font-size:22px;color:#14335c}.teacher-account-stats span{font-size:12px;color:#607487}.teacher-account-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:14px 0}.teacher-account-toolbar input,.teacher-account-toolbar select{min-width:0;width:100%;padding:11px 12px;border:1px solid #dce6ec;border-radius:10px;background:#fff;color:#17324d}.teacher-account-list{display:grid;gap:9px;max-height:48vh;overflow:auto}.teacher-account-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.teacher-account-row>div:first-child{min-width:0}.teacher-account-row small{overflow-wrap:anywhere}.teacher-account-role{display:inline-block;margin:6px 5px 0 0;padding:3px 8px;border-radius:20px;background:#e8f4f4;color:#087f79;font-size:11px;font-weight:800}.teacher-admin-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.teacher-admin-actions button{white-space:nowrap}@media(max-width:620px){.teacher-account-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-account-toolbar{grid-template-columns:1fr}.teacher-account-row{align-items:flex-start;flex-direction:column}.teacher-admin-actions{justify-content:flex-start}.teacher-account-list{max-height:55vh}}
+</style>
+
 </head>
 
 <body>
@@ -3219,12 +3224,7 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
       </form>
 
       <div id="authMessage" class="message" role="status" aria-live="polite"></div>
-      <div class="teacher-entry-note">
-        Vous êtes enseignant ?
-        <a href="?espace=enseignant" id="teacherLoginLink">Accéder à l’espace enseignant</a>
-      </div>
-
-      <div class="auth-note">
+<div class="auth-note">
         Espace pédagogique réservé aux étudiants.<br>
         ISPITS STUDENTS HUB<br>© 2026 Yassir Douich · Tous droits réservés
       </div>
@@ -3266,8 +3266,7 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
         <button class="pm-item" data-action="profile" type="button"><svg class="ico"><use href="#i-user"/></svg>Modifier le profil</button>
         <button class="pm-item" data-action="security" type="button"><svg class="ico"><use href="#i-lock"/></svg>Mot de passe et sécurité</button>
         <button class="pm-item hidden" id="rubBtn" type="button"><svg class="ico"><use href="#i-layers"/></svg>Gérer les rubriques</button>
-        <button class="pm-item" id="teacherSpaceBtn" type="button"><svg class="ico"><use href="#i-book"/></svg>Espace Enseignant</button>
-        <button class="pm-item hidden" id="teacherAdminBtn" type="button"><svg class="ico"><use href="#i-users"/></svg>Demandes enseignants</button>
+        <button class="pm-item hidden" id="teacherAdminBtn" type="button"><svg class="ico"><use href="#i-users"/></svg>Gestion des comptes</button>
         <div class="pm-sep"></div>
         <button class="pm-item danger" id="logoutBtn" type="button"><svg class="ico"><use href="#i-logout"/></svg>Déconnexion</button>
       </div>
@@ -4257,33 +4256,112 @@ async function teacherRenderDashboard(profile) {
 }
 
 async function teacherOpenAdmin() {
-  if(!(await annCheckAdmin())){showToast("Accès réservé à l’administration.");return;}
-  const {data:profiles,error}=await db.from("teacher_profiles").select("*").order("requested_at",{ascending:false});
-  if(error){showToast("Chargement des demandes impossible.");return;}
-  const approved=(profiles||[]).filter(p=>p.status==="approved");
-  const html=`<div class="teacher-admin"><h2>Gestion des enseignants</h2><p class="modal-sub">Validez les demandes puis attribuez les filières, semestres et modules autorisés.</p>
-    <div class="teacher-admin-list">${(profiles||[]).length?(profiles||[]).map(p=>`<article class="teacher-admin-row"><div><strong>${esc(p.full_name)}</strong><small>${esc(p.email)} · ${esc(p.department||"Département non précisé")}</small><span class="teacher-status ${p.status==="approved"?"approved":p.status==="pending"?"pending":"blocked"}">${esc(p.status)}</span>${p.admin_note?`<p>${esc(p.admin_note)}</p>`:""}</div><div class="teacher-admin-actions">${p.status==="pending"?`<button type="button" data-teacher-review="${p.user_id}" data-status="approved">Approuver</button><button type="button" class="danger" data-teacher-review="${p.user_id}" data-status="rejected">Refuser</button>`:p.status==="approved"?`<button type="button" class="danger" data-teacher-review="${p.user_id}" data-status="suspended">Suspendre</button>`:`<button type="button" data-teacher-review="${p.user_id}" data-status="approved">Réactiver</button>`}</div></article>`).join(""):`<p>Aucune demande enseignant.</p>`}</div>
-    <hr><h3>Attribuer un module</h3>
+  if (!(await annCheckAdmin())) { showToast("Accès réservé à l’administration."); return; }
+  const [{ data: userData, error: userError }, { data: profiles, error: profileError }] = await Promise.all([
+    db.functions.invoke("hub-admin-users", { body: { action: "list" } }),
+    db.from("teacher_profiles").select("*").order("requested_at", { ascending: false })
+  ]);
+  if (userError || userData?.error) { showToast("Chargement des comptes impossible : " + (userData?.error || userError?.message || "Erreur")); return; }
+  if (profileError) { showToast("Chargement des profils enseignants impossible : " + profileError.message); return; }
+
+  const users = Array.isArray(userData?.users) ? userData.users : [];
+  const teacherRows = Array.isArray(profiles) ? profiles : [];
+  const teacherById = new Map(teacherRows.map(p => [p.user_id, p]));
+  const allRows = users.map(u => {
+    const teacher = teacherById.get(u.user_id);
+    return { ...u, account_role: u.is_admin ? "admin" : teacher ? "teacher" : "student", teacher_status: teacher?.status || null, teacher_profile: teacher || null };
+  });
+  const approvedTeachers = teacherRows.filter(p => p.status === "approved");
+  const pendingTeachers = teacherRows.filter(p => p.status === "pending").length;
+
+  const html = `<div class="teacher-admin teacher-account-admin">
+    <h2>Gestion des comptes</h2>
+    <p class="modal-sub">Annuaire centralisé des étudiants, enseignants et administrateurs de la plateforme.</p>
+    <div class="teacher-account-stats">
+      <article><strong>${allRows.length}</strong><span>Tous les comptes</span></article>
+      <article><strong>${allRows.filter(x=>x.account_role==='student').length}</strong><span>Étudiants</span></article>
+      <article><strong>${teacherRows.length}</strong><span>Enseignants</span></article>
+      <article><strong>${pendingTeachers}</strong><span>Demandes enseignants</span></article>
+    </div>
+    <div class="teacher-account-toolbar">
+      <input id="teacherAccountSearch" type="search" placeholder="Rechercher un nom ou un e-mail" aria-label="Rechercher un compte">
+      <select id="teacherAccountFilter" aria-label="Filtrer les comptes"><option value="all">Tous les comptes</option><option value="student">Étudiants</option><option value="teacher">Enseignants</option><option value="admin">Administrateurs</option></select>
+    </div>
+    <div class="teacher-account-list" id="teacherAccountList"></div>
+    <hr><h3>Attribuer un module à un enseignant</h3>
     <form id="teacherAssignForm" class="teacher-assign-form">
-      <label>Enseignant<select name="teacher_id" required>${approved.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
+      <label>Enseignant<select name="teacher_id" required>${approvedTeachers.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
       <label>Filière<input name="filiere" required placeholder="Ex. IP"></label>
       <label>Semestre<select name="semestre">${["S1","S2","S3","S4","S5","S6"].map(x=>`<option>${x}</option>`).join("")}</select></label>
       <label>Module<input name="module" required maxlength="160" placeholder="Nom exact du module"></label>
-      <button type="submit" ${approved.length?"":"disabled"}>Attribuer le module</button>
-    </form><div class="teacher-feedback" id="teacherAdminFeedback"></div></div>`;
-  modalBody.innerHTML=html;modalOverlay.classList.remove("hidden");
-  modalBody.querySelectorAll("[data-teacher-review]").forEach(btn=>btn.addEventListener("click",async()=>{
-    const {error}=await db.from("teacher_profiles").update({status:btn.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("user_id",btn.dataset.teacherReview);
-    if(error){showToast("Mise à jour impossible : "+error.message);return;}teacherOpenAdmin();
-  }));
-  modalBody.querySelector("#teacherAssignForm")?.addEventListener("submit",async e=>{
-    e.preventDefault();const fd=new FormData(e.currentTarget);
-    const {error}=await db.from("teacher_assignments").insert({teacher_id:fd.get("teacher_id"),filiere:String(fd.get("filiere")||"").trim(),semestre:fd.get("semestre"),module:String(fd.get("module")||"").trim(),created_by:currentUser.id});
-    const fb=modalBody.querySelector("#teacherAdminFeedback");if(error){fb.textContent=error.code==="23505"?"Cette attribution existe déjà.":"Attribution impossible : "+error.message;return;}fb.textContent="Module attribué avec succès.";
+      <button type="submit" ${approvedTeachers.length?"":"disabled"}>Attribuer le module</button>
+    </form><div class="teacher-feedback" id="teacherAdminFeedback"></div>
+  </div>`;
+  modalBody.innerHTML = html;
+  modalOverlay.classList.remove("hidden");
+
+  const list = modalBody.querySelector("#teacherAccountList");
+  const search = modalBody.querySelector("#teacherAccountSearch");
+  const filter = modalBody.querySelector("#teacherAccountFilter");
+  const statusText = { pending:"En attente", approved:"Actif", rejected:"Refusé", suspended:"Suspendu" };
+  const renderAccounts = () => {
+    const q = search.value.trim().toLowerCase(), role = filter.value;
+    const rows = allRows.filter(r => (role === "all" || r.account_role === role) && (!q || [r.full_name,r.email,r.filiere,r.semestre].join(" ").toLowerCase().includes(q)));
+    list.innerHTML = rows.length ? rows.map(r => {
+      const isTeacher = r.account_role === "teacher", isAdmin = r.account_role === "admin", isSelf = r.user_id === currentUser?.id;
+      const state = isTeacher ? r.teacher_status : r.status;
+      const roleLabel = isAdmin ? "Administrateur" : isTeacher ? "Enseignant" : "Étudiant";
+      let actions = "";
+      if (isTeacher && !isAdmin) {
+        if (state === "pending") actions = `<button type="button" data-teacher-review="${esc(r.user_id)}" data-status="approved">Approuver</button><button type="button" class="danger" data-teacher-review="${esc(r.user_id)}" data-status="rejected">Refuser</button>`;
+        else if (state === "approved") actions = `<button type="button" class="danger" data-teacher-review="${esc(r.user_id)}" data-status="suspended">Suspendre</button>`;
+        else actions = `<button type="button" data-teacher-review="${esc(r.user_id)}" data-status="approved">Réactiver</button>`;
+      } else if (!isAdmin && !isSelf) {
+        if (r.status === "approved") actions = `<button type="button" class="danger" data-user-status="suspended" data-user-id="${esc(r.user_id)}">Bloquer</button>`;
+        else if (r.status === "pending") actions = `<button type="button" data-user-status="approved" data-user-id="${esc(r.user_id)}">Approuver</button><button type="button" class="danger" data-user-status="rejected" data-user-id="${esc(r.user_id)}">Refuser</button>`;
+        else actions = `<button type="button" data-user-status="approved" data-user-id="${esc(r.user_id)}">Réactiver</button>`;
+      }
+      const meta = isTeacher ? (r.teacher_profile?.department || "Département non précisé") : [r.filiere || "Filière non renseignée", r.semestre || "Semestre —"].join(" · ");
+      return `<article class="teacher-admin-row teacher-account-row"><div><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email || "E-mail non renseigné")} · ${esc(meta)}</small><span class="teacher-account-role">${roleLabel}</span> <span class="teacher-status ${state==='approved'?'approved':state==='pending'?'pending':'blocked'}">${esc(statusText[state] || state || "Non défini")}</span></div><div class="teacher-admin-actions">${actions || (isAdmin ? '<span>Compte protégé</span>' : isSelf ? '<span>Votre compte</span>' : '')}</div></article>`;
+    }).join("") : `<p class="teacher-feedback">Aucun compte ne correspond à votre recherche.</p>`;
+  };
+  search.addEventListener("input", renderAccounts);
+  filter.addEventListener("change", renderAccounts);
+  renderAccounts();
+
+  list.addEventListener("click", async e => {
+    const teacherBtn = e.target.closest("[data-teacher-review]");
+    const userBtn = e.target.closest("[data-user-status]");
+    if (teacherBtn) {
+      const next = teacherBtn.dataset.status;
+      if (!confirm("Confirmer la modification de l’accès enseignant ?")) return;
+      teacherBtn.disabled = true;
+      const { error } = await db.from("teacher_profiles").update({ status: next, reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id }).eq("user_id", teacherBtn.dataset.teacherReview);
+      if (error) { showToast("Modification impossible : " + error.message); teacherBtn.disabled = false; return; }
+      showToast("Statut enseignant mis à jour.");
+      teacherOpenAdmin();
+      return;
+    }
+    if (userBtn) {
+      const next = userBtn.dataset.userStatus, id = userBtn.dataset.userId;
+      if (!confirm("Confirmer cette modification du compte ?")) return;
+      userBtn.disabled = true;
+      const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "set_status", user_id: id, status: next } });
+      if (error || data?.error) { showToast("Modification impossible : " + (data?.error || error?.message || "Erreur")); userBtn.disabled = false; return; }
+      showToast("Statut du compte mis à jour.");
+      teacherOpenAdmin();
+    }
+  });
+
+  modalBody.querySelector("#teacherAssignForm")?.addEventListener("submit", async e => {
+    e.preventDefault(); const fd = new FormData(e.currentTarget);
+    const { error } = await db.from("teacher_assignments").insert({ teacher_id: fd.get("teacher_id"), filiere: String(fd.get("filiere") || "").trim(), semestre: fd.get("semestre"), module: String(fd.get("module") || "").trim(), created_by: currentUser.id });
+    const fb = modalBody.querySelector("#teacherAdminFeedback");
+    if (error) { fb.textContent = error.code === "23505" ? "Cette attribution existe déjà." : "Attribution impossible : " + error.message; return; }
+    fb.textContent = "Module attribué avec succès.";
   });
 }
 
-document.getElementById("teacherSpaceBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenPortal();});
 document.getElementById("teacherAdminBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenAdmin();});
 
 function openPage(pageName, arg) {
