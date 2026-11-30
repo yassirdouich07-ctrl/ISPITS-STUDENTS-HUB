@@ -4113,21 +4113,63 @@ let teacherOpenPromise = null;
 async function teacherAppendCourseResources(filiere, semestre, module, viewKey) {
   const el=document.getElementById("browseBody");
   if(!el || el.dataset.k!==viewKey) return;
-  const {data,error}=await db.from("teacher_resources")
-    .select("id,title,description,resource_type,external_url,created_at,teacher_assignments!inner(filiere,semestre,module)")
-    .eq("is_published",true)
-    .eq("teacher_assignments.filiere",filiere)
-    .eq("teacher_assignments.semestre",semestre)
-    .eq("teacher_assignments.module",module)
-    .order("created_at",{ascending:false});
-  if(error){console.warn("Teacher published resources:",error.message);return;}
-  const rows=data||[];
-  if(!rows.length || !el.isConnected || el.dataset.k!==viewKey) return;
+  const {data:assignments,error:assignmentError}=await db.from("teacher_assignments")
+    .select("id").eq("filiere",filiere).eq("semestre",semestre).eq("module",module);
+  if(assignmentError || !assignments?.length) return;
+  const ids=assignments.map(a=>a.id);
+  const [rr,ar,qr]=await Promise.all([
+    db.from("teacher_resources").select("id,title,description,resource_type,external_url,storage_path,created_at,assignment_id")
+      .in("assignment_id",ids).eq("is_published",true).order("created_at",{ascending:false}),
+    db.from("teacher_announcements").select("id,title,body,created_at,assignment_id")
+      .in("assignment_id",ids).eq("is_published",true).order("created_at",{ascending:false}),
+    db.from("teacher_quizzes").select("id,title,instructions,duration_minutes,max_attempts,available_from,available_until,created_at,assignment_id")
+      .in("assignment_id",ids).eq("is_published",true).order("created_at",{ascending:false})
+  ]);
+  if(!el.isConnected || el.dataset.k!==viewKey) return;
+  if(rr.error) console.warn("Teacher resources:",rr.error.message);
+  if(ar.error) console.warn("Teacher announcements:",ar.error.message);
+  if(qr.error) console.warn("Teacher quizzes:",qr.error.message);
+  const resources=rr.data||[], announcements=ar.data||[], quizzes=qr.data||[];
+  if(!resources.length && !announcements.length && !quizzes.length) return;
   const section=document.createElement("section");
-  section.className="teacher-student-resources";
-  section.innerHTML=`<div class="teacher-student-heading"><span>RESSOURCES DE L’ENSEIGNANT</span><h3>Supports pédagogiques publiés</h3><p>Documents et liens partagés par l’enseignant de ce module.</p></div>
-    <div class="teacher-student-list">${rows.map(r=>`<article class="teacher-student-resource"><div><strong>${esc(r.title)}</strong><small>${esc(r.resource_type)} · ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small>${r.description?`<p>${esc(r.description)}</p>`:""}</div><a href="${esc(r.external_url||"#")}" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a></article>`).join("")}</div>`;
+  section.className="teacher-student-resources teacher-student-learning";
+  section.innerHTML=`<div class="teacher-student-heading"><span>ESPACE PÉDAGOGIQUE ENSEIGNANT</span><h3>Ressources, annonces & évaluations</h3><p>Contenu publié par l’enseignant de ce module.</p></div>
+    ${announcements.length?`<div class="teacher-student-block"><h4>📢 Annonces</h4><div class="teacher-student-list">${announcements.map(a=>`<article class="teacher-student-resource teacher-announcement-card"><div><strong>${esc(a.title)}</strong><small>${new Date(a.created_at).toLocaleDateString("fr-FR")}</small><p>${esc(a.body).replace(/\n/g,"<br>")}</p></div></article>`).join("")}</div></div>`:""}
+    ${resources.length?`<div class="teacher-student-block"><h4>📚 Supports de cours</h4><div class="teacher-student-list">${resources.map(r=>`<article class="teacher-student-resource"><div><strong>${esc(r.title)}</strong><small>${esc(r.resource_type)} · ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small>${r.description?`<p>${esc(r.description)}</p>`:""}</div><a href="${r.storage_path?"#":(r.external_url?esc(r.external_url):"#")}" ${r.storage_path?`data-teacher-file="${esc(r.id)}"`:'target="_blank" rel="noopener noreferrer"'}>${r.storage_path?"Télécharger ↓":"Ouvrir ↗"}</a></article>`).join("")}</div></div>`:""}
+    ${quizzes.length?`<div class="teacher-student-block"><h4>✍️ Exercices & QCM</h4><div class="teacher-student-list teacher-student-quizzes">${quizzes.map(q=>`<article class="teacher-student-quiz" data-student-quiz="${q.id}"><div class="teacher-quiz-head"><div><strong>${esc(q.title)}</strong><p>${esc(q.instructions||"")}</p></div><small>${q.duration_minutes} min · ${q.max_attempts} tentative(s)</small></div><div class="teacher-quiz-content" data-quiz-content="${q.id}">Chargement du QCM…</div></article>`).join("")}</div></div>`:""}`;
   el.appendChild(section);
+
+  for(const r of resources.filter(x=>x.storage_path)){
+    const link=section.querySelector(`[data-teacher-file="${r.id}"]`);
+    if(!link) continue;
+    const {data,error}=await db.storage.from("teacher-materials").createSignedUrl(r.storage_path,3600);
+    if(!error && data?.signedUrl){link.href=data.signedUrl;link.target="_blank";link.rel="noopener noreferrer";}
+    else {link.textContent="Fichier indisponible";link.removeAttribute("href");}
+  }
+  for(const q of quizzes) await teacherRenderStudentQuiz(section,q);
+}
+
+async function teacherRenderStudentQuiz(root, quiz){
+  const host=root.querySelector(`[data-quiz-content="${quiz.id}"]`);
+  if(!host) return;
+  const [{data:items,error:itemError},{data:attempts,error:attemptError}]=await Promise.all([
+    db.from("teacher_quiz_questions").select("id,question_text,options,points,position").eq("quiz_id",quiz.id).order("position"),
+    db.from("teacher_quiz_attempts").select("id,score,total_points,submitted_at").eq("quiz_id",quiz.id).eq("student_id",currentUser.id).order("submitted_at",{ascending:false})
+  ]);
+  if(itemError || attemptError){host.textContent="Impossible de charger cette évaluation.";return;}
+  const questions=items||[], tries=attempts||[];
+  if(!questions.length){host.textContent="Cette évaluation ne contient pas encore de questions.";return;}
+  if(tries.length>=quiz.max_attempts){host.innerHTML=`<div class="teacher-quiz-result"><strong>Dernier résultat : ${Number(tries[0].score).toFixed(2)} / ${Number(tries[0].total_points).toFixed(2)}</strong><small>Soumis le ${new Date(tries[0].submitted_at).toLocaleString("fr-FR")}</small></div>`;return;}
+  host.innerHTML=`${tries.length?`<p class="teacher-quiz-previous">Tentative(s) utilisée(s) : ${tries.length}/${quiz.max_attempts}. Dernier score : ${Number(tries[0].score).toFixed(2)}/${Number(tries[0].total_points).toFixed(2)}</p>`:""}
+    <form class="teacher-student-quiz-form" data-submit-quiz="${quiz.id}">${questions.map((item,index)=>`<fieldset class="teacher-student-question"><legend>${index+1}. ${esc(item.question_text)} <small>(${item.points} pt)</small></legend>${(Array.isArray(item.options)?item.options:[]).map((opt,i)=>`<label><input type="radio" name="q_${item.id}" value="${i}" required><span>${esc(String(opt))}</span></label>`).join("")}</fieldset>`).join("")}<button class="teacher-primary" type="submit">Envoyer mes réponses</button><div class="teacher-feedback" aria-live="polite"></div></form>`;
+  host.querySelector("form")?.addEventListener("submit",async e=>{
+    e.preventDefault();const form=e.currentTarget,button=form.querySelector("button"),feedback=form.querySelector(".teacher-feedback");
+    const answers={};for(const item of questions){const selected=form.querySelector(`input[name="q_${item.id}"]:checked`);if(!selected){feedback.textContent="Répondez à toutes les questions avant l’envoi.";return;}answers[item.id]=Number(selected.value);}
+    button.disabled=true;button.textContent="Envoi des réponses…";
+    const {data,error}=await db.from("teacher_quiz_attempts").insert({quiz_id:quiz.id,student_id:currentUser.id,answers}).select("id,score,total_points,submitted_at").single();
+    if(error){feedback.textContent="Envoi impossible : "+error.message;button.disabled=false;button.textContent="Envoyer mes réponses";return;}
+    host.innerHTML=`<div class="teacher-quiz-result"><strong>Résultat : ${Number(data.score).toFixed(2)} / ${Number(data.total_points).toFixed(2)}</strong><small>Votre réponse a été enregistrée avec succès.</small></div>`;
+  });
 }
 
 async function teacherRefreshAdminButton() {
@@ -4212,51 +4254,97 @@ function teacherRenderApplication() {
 }
 
 async function teacherRenderDashboard(profile) {
-  const [ar,rr]=await Promise.all([
+  const [ar,rr,annr,qr,rosterR]=await Promise.all([
     db.from("teacher_assignments").select("id,filiere,semestre,module").eq("teacher_id",currentUser.id).order("filiere").order("semestre").order("module"),
-    db.from("teacher_resources").select("id,assignment_id,title,description,resource_type,external_url,is_published,created_at").eq("teacher_id",currentUser.id).order("created_at",{ascending:false})
+    db.from("teacher_resources").select("id,assignment_id,title,description,resource_type,external_url,storage_path,is_published,created_at").eq("teacher_id",currentUser.id).order("created_at",{ascending:false}),
+    db.from("teacher_announcements").select("id,assignment_id,title,body,is_published,created_at").eq("teacher_id",currentUser.id).order("created_at",{ascending:false}),
+    db.from("teacher_quizzes").select("id,assignment_id,title,is_published,created_at,duration_minutes,max_attempts").eq("teacher_id",currentUser.id).order("created_at",{ascending:false}),
+    db.from("student_access").select("user_id,full_name,email,filiere,semestre").eq("status","approved")
   ]);
-  if(ar.error || rr.error){console.error(ar.error||rr.error);teacherShell("Espace Enseignant","Chargement des données impossible.",`<div class="teacher-panel">Une erreur est survenue lors du chargement. Actualisez la page.</div>`);return;}
-  const assignments=ar.data||[], resources=rr.data||[];
+  if(ar.error || rr.error || annr.error || qr.error){console.error(ar.error||rr.error||annr.error||qr.error);teacherShell("Espace Enseignant","Chargement des données impossible.",`<div class="teacher-panel">Une erreur est survenue lors du chargement. Actualisez la page.</div>`);return;}
+  const assignments=ar.data||[], resources=rr.data||[], announcements=annr.data||[], quizzes=qr.data||[];
+  const cohorts=new Set(assignments.map(a=>`${a.filiere}|||${a.semestre}`));
+  const students=(rosterR.data||[]).filter(s=>cohorts.has(`${s.filiere}|||${s.semestre}`));
+  const assignmentMap=new Map(assignments.map(a=>[a.id,a]));
   const options=assignments.map(a=>`<option value="${a.id}">${esc(a.module)} · ${esc(a.filiere)} · ${esc(a.semestre)}</option>`).join("");
-  const inner=teacherShell("Espace Enseignant","Gérez uniquement les enseignements qui vous sont attribués.",`
-    <div class="teacher-kpis"><div><strong>${assignments.length}</strong><span>Modules attribués</span></div><div><strong>${resources.length}</strong><span>Ressources créées</span></div><div><strong>${resources.filter(x=>x.is_published).length}</strong><span>Ressources publiées</span></div></div>
-    <section class="teacher-panel"><div class="teacher-panel-title"><span>02</span><div><h2>Mes enseignements</h2><p>Les matières sont attribuées par l’administration.</p></div></div>
-      ${assignments.length?`<div class="teacher-assignment-list">${assignments.map(a=>`<div class="teacher-assignment"><strong>${esc(a.module)}</strong><span>${esc(a.filiere)} · ${esc(a.semestre)}</span></div>`).join("")}</div>`:`<p class="teacher-empty">Aucun module ne vous a encore été attribué. L’administration pourra les ajouter depuis la gestion des demandes enseignants.</p>`}
-    </section>
-    <section class="teacher-panel"><div class="teacher-panel-title"><span>03</span><div><h2>Ajouter une ressource pédagogique</h2><p>Première version : publication d’un lien pédagogique sécurisé. Le dépôt de fichiers sera ajouté dans l’étape suivante.</p></div></div>
+  const quizIds=quizzes.map(q=>q.id);
+  let attempts=[];
+  if(quizIds.length){const res=await db.from("teacher_quiz_attempts").select("id,quiz_id,student_id,score,total_points,submitted_at").in("quiz_id",quizIds).order("submitted_at",{ascending:false}).limit(100);if(!res.error)attempts=res.data||[];else console.warn("Quiz results:",res.error.message);}
+  const studentMap=new Map(students.map(s=>[s.user_id,s]));
+  const inner=teacherShell("Espace Enseignant","Votre espace de travail pédagogique : cours, étudiants, annonces et évaluations.",`
+    <div class="teacher-kpis teacher-kpis-five"><div><strong>${assignments.length}</strong><span>Modules attribués</span></div><div><strong>${students.length}</strong><span>Étudiants suivis</span></div><div><strong>${resources.filter(x=>x.is_published).length}</strong><span>Cours publiés</span></div><div><strong>${announcements.filter(x=>x.is_published).length}</strong><span>Annonces actives</span></div><div><strong>${quizzes.length}</strong><span>QCM créés</span></div></div>
+    <nav class="teacher-work-nav"><a href="#teacherCourses">Mes cours</a><a href="#teacherStudents">Mes étudiants</a><a href="#teacherAnnouncements">Annonces</a><a href="#teacherQuizzes">Exercices & QCM</a><a href="#teacherResults">Résultats</a></nav>
+    <section class="teacher-panel" id="teacherCourses"><div class="teacher-panel-title"><span>01</span><div><h2>Mes enseignements</h2><p>Les matières sont attribuées par l’administration. Vous ne pouvez gérer que vos modules.</p></div></div>
+      ${assignments.length?`<div class="teacher-assignment-list">${assignments.map(a=>`<div class="teacher-assignment"><strong>${esc(a.module)}</strong><span>${esc(a.filiere)} · ${esc(a.semestre)}</span></div>`).join("")}</div>`:`<p class="teacher-empty">Aucun module ne vous a encore été attribué. Contactez l’administration pour recevoir vos affectations.</p>`}
+      <div class="teacher-subsection"><h3>Publier un cours ou un support</h3><p>Formats acceptés : PDF, Word, PowerPoint, TXT et images · 20 Mo maximum.</p>
       ${assignments.length?`<form id="teacherResourceForm" class="teacher-resource-form">
         <label>Module<select name="assignment_id" required>${options}</select></label>
-        <label>Titre de la ressource<input name="title" required maxlength="180" placeholder="Ex. Introduction à la pharmacologie"></label>
-        <label>Type<select name="resource_type"><option value="cours">Cours</option><option value="resume">Résumé</option><option value="support">Support pédagogique</option><option value="lien">Lien utile</option><option value="annonce">Annonce pédagogique</option></select></label>
-        <label>Description<textarea name="description" maxlength="2000" rows="3" placeholder="Objectifs, consignes ou contenu…"></textarea></label>
-        <label>Lien URL<input name="external_url" type="url" required placeholder="https://…"></label>
+        <label>Titre du document<input name="title" required maxlength="180" placeholder="Ex. Cours de pharmacologie générale"></label>
+        <label>Type de ressource<select name="resource_type"><option value="cours">Cours</option><option value="resume">Résumé</option><option value="support">Support pédagogique</option><option value="lien">Lien utile</option></select></label>
+        <label>Fichier à déposer<input name="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.webp"></label>
+        <label class="teacher-span-two">Ou lien externe (facultatif)<input name="external_url" type="url" placeholder="https://…"></label>
+        <label class="teacher-span-two">Description<textarea name="description" maxlength="2000" rows="3" placeholder="Objectifs, consignes ou contenu du support…"></textarea></label>
         <label class="teacher-publish-check"><input type="checkbox" name="is_published"> Publier immédiatement pour les étudiants concernés</label>
-        <button class="teacher-primary" type="submit">Enregistrer la ressource</button><div class="teacher-feedback" id="teacherResourceFeedback" aria-live="polite"></div>
-      </form>`:`<p class="teacher-empty">Vous pourrez ajouter des ressources dès qu’un module vous sera attribué.</p>`}
+        <button class="teacher-primary" type="submit">Déposer le support</button><div class="teacher-feedback" id="teacherResourceFeedback" aria-live="polite"></div>
+      </form>`:`<p class="teacher-empty">Vous pourrez déposer des cours dès qu’un module vous sera attribué.</p>`}</div>
+      <div class="teacher-subsection"><h3>Mes supports publiés et brouillons</h3><div class="teacher-resource-list">${resources.length?resources.map(r=>`<article class="teacher-resource-row"><div><strong>${esc(r.title)}</strong><small>${esc(assignmentMap.get(r.assignment_id)?.module||"Module")} · ${esc(r.resource_type)} · ${r.is_published?"Publié":"Brouillon"}</small>${r.description?`<p>${esc(r.description)}</p>`:""}</div><div class="teacher-resource-actions"><button type="button" data-teacher-toggle="${r.id}" data-published="${r.is_published}">${r.is_published?"Dépublier":"Publier"}</button><button type="button" class="danger" data-teacher-delete="${r.id}">Supprimer</button></div></article>`).join(""):`<p class="teacher-empty">Aucun support ajouté.</p>`}</div></div>
     </section>
-    <section class="teacher-panel"><div class="teacher-panel-title"><span>04</span><div><h2>Mes ressources</h2><p>Les ressources publiées sont visibles uniquement par les étudiants du groupe concerné.</p></div></div>
-      <div class="teacher-resource-list">${resources.length?resources.map(r=>`<article class="teacher-resource-row"><div><strong>${esc(r.title)}</strong><small>${esc(r.resource_type)} · ${r.is_published?"Publiée":"Brouillon"} · ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small>${r.description?`<p>${esc(r.description)}</p>`:""}</div><div class="teacher-resource-actions"><button type="button" data-teacher-toggle="${r.id}" data-published="${r.is_published}">${r.is_published?"Dépublier":"Publier"}</button><button type="button" class="danger" data-teacher-delete="${r.id}">Supprimer</button></div></article>`).join(""):`<p class="teacher-empty">Aucune ressource créée pour le moment.</p>`}</div>
+    <section class="teacher-panel" id="teacherStudents"><div class="teacher-panel-title"><span>02</span><div><h2>Mes étudiants</h2><p>Étudiants inscrits dans les filières et semestres de vos modules.</p></div></div>
+      <div class="teacher-roster-toolbar"><strong>${students.length} étudiant(s)</strong><input id="teacherStudentSearch" type="search" placeholder="Rechercher un étudiant…"></div>
+      <div class="teacher-roster">${students.length?students.map(st=>`<article class="teacher-student-row" data-student-search="${esc((st.full_name||"")+" "+(st.email||"")+" "+(st.filiere||"")+" "+(st.semestre||"")).toLowerCase()}"><div class="teacher-student-avatar">${esc((st.full_name||"E").trim().charAt(0).toUpperCase())}</div><div><strong>${esc(st.full_name||"Étudiant")}</strong><small>${esc(st.email||"")}</small><small>${esc(st.filiere||"")} · ${esc(st.semestre||"")}</small></div></article>`).join(""):`<p class="teacher-empty">Aucun étudiant validé dans les groupes de vos modules pour le moment.</p>`}</div>
+    </section>
+    <section class="teacher-panel" id="teacherAnnouncements"><div class="teacher-panel-title"><span>03</span><div><h2>Annonces aux étudiants</h2><p>Publiez des informations ciblées vers un groupe précis.</p></div></div>
+      ${assignments.length?`<form id="teacherAnnouncementForm" class="teacher-resource-form"><label>Module / groupe<select name="assignment_id" required>${options}</select></label><label>Titre de l’annonce<input name="title" required maxlength="180" placeholder="Ex. Changement de salle de cours"></label><label class="teacher-span-two">Message<textarea name="body" rows="4" required maxlength="5000" placeholder="Rédigez votre annonce pour les étudiants…"></textarea></label><label class="teacher-publish-check"><input type="checkbox" name="is_published" checked> Publier maintenant</label><button class="teacher-primary" type="submit">Publier l’annonce</button><div class="teacher-feedback" aria-live="polite"></div></form>`:`<p class="teacher-empty">Aucun module attribué.</p>`}
+      <div class="teacher-resource-list">${announcements.length?announcements.map(a=>`<article class="teacher-resource-row"><div><strong>${esc(a.title)}</strong><small>${esc(assignmentMap.get(a.assignment_id)?.module||"Module")} · ${a.is_published?"Publiée":"Brouillon"} · ${new Date(a.created_at).toLocaleDateString("fr-FR")}</small><p>${esc(a.body)}</p></div><div class="teacher-resource-actions"><button type="button" data-ann-toggle="${a.id}" data-published="${a.is_published}">${a.is_published?"Dépublier":"Publier"}</button><button type="button" class="danger" data-ann-delete="${a.id}">Supprimer</button></div></article>`).join(""):`<p class="teacher-empty">Aucune annonce pour le moment.</p>`}</div>
+    </section>
+    <section class="teacher-panel" id="teacherQuizzes"><div class="teacher-panel-title"><span>04</span><div><h2>Exercices & QCM</h2><p>Créez des QCM corrigés automatiquement et publiez-les aux étudiants de votre groupe.</p></div></div>
+      ${assignments.length?`<form id="teacherQuizForm" class="teacher-resource-form"><label>Module<select name="assignment_id" required>${options}</select></label><label>Titre du QCM<input name="title" required maxlength="180" placeholder="Ex. QCM de pharmacologie"></label><label>Durée (minutes)<input name="duration_minutes" type="number" min="1" max="240" value="20" required></label><label>Nombre de tentatives<input name="max_attempts" type="number" min="1" max="10" value="1" required></label><label class="teacher-span-two">Consignes<textarea name="instructions" rows="2" maxlength="3000" placeholder="Consignes destinées aux étudiants…"></textarea></label><div class="teacher-span-two"><div class="teacher-question-builder-head"><h3>Questions</h3><button type="button" class="teacher-secondary" id="teacherAddQuestion">+ Ajouter une question</button></div><div id="teacherQuestionList"><div class="teacher-question-editor"><div class="teacher-question-editor-title">Question 1</div><label>Énoncé<textarea name="question_text[]" required maxlength="2000" rows="2"></textarea></label><div class="teacher-option-grid">${[0,1,2,3].map(i=>`<label>Proposition ${String.fromCharCode(65+i)}<input name="option_${i}[]" required maxlength="500"></label>`).join("")}</div><label>Bonne réponse<select name="correct_option[]"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Explication (facultatif)<textarea name="explanation[]" rows="2" maxlength="2000"></textarea></label><label>Points<input name="points[]" type="number" min="0.5" max="100" step="0.5" value="1"></label></div></div></div><label class="teacher-publish-check"><input type="checkbox" name="is_published"> Publier le QCM après création</label><button class="teacher-primary" type="submit">Enregistrer le QCM</button><div class="teacher-feedback" aria-live="polite"></div></form>`:`<p class="teacher-empty">Aucun module attribué.</p>`}
+      <div class="teacher-resource-list">${quizzes.length?quizzes.map(q=>`<article class="teacher-resource-row"><div><strong>${esc(q.title)}</strong><small>${esc(assignmentMap.get(q.assignment_id)?.module||"Module")} · ${q.is_published?"Publié":"Brouillon"} · ${q.duration_minutes} min · ${q.max_attempts} tentative(s)</small></div><div class="teacher-resource-actions"><button type="button" data-quiz-toggle="${q.id}" data-published="${q.is_published}">${q.is_published?"Dépublier":"Publier"}</button><button type="button" class="danger" data-quiz-delete="${q.id}">Supprimer</button></div></article>`).join(""):`<p class="teacher-empty">Aucun QCM créé pour le moment.</p>`}</div>
+    </section>
+    <section class="teacher-panel" id="teacherResults"><div class="teacher-panel-title"><span>05</span><div><h2>Résultats des évaluations</h2><p>Suivez les scores des étudiants ayant répondu à vos QCM.</p></div></div>
+      ${attempts.length?`<div class="teacher-results-list">${attempts.map(a=>{const st=studentMap.get(a.student_id);const q=quizzes.find(x=>x.id===a.quiz_id);return `<article class="teacher-result-row"><div><strong>${esc(st?.full_name||"Étudiant")}</strong><small>${esc(q?.title||"QCM")} · ${new Date(a.submitted_at).toLocaleString("fr-FR")}</small></div><b>${Number(a.score).toFixed(2)} / ${Number(a.total_points).toFixed(2)}</b></article>`;}).join("")}</div>`:`<p class="teacher-empty">Aucune tentative enregistrée pour le moment.</p>`}
     </section>`);
-  const form=inner.querySelector("#teacherResourceForm");
-  form?.addEventListener("submit",async e=>{
-    e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),fd=new FormData(f);b.disabled=true;
-    const url=String(fd.get("external_url")||"").trim();
-    try{const parsed=new URL(url);if(!["https:","http:"].includes(parsed.protocol))throw new Error("URL invalide");}catch(_){inner.querySelector("#teacherResourceFeedback").textContent="Veuillez saisir un lien URL valide.";b.disabled=false;return;}
-    const {error}=await db.from("teacher_resources").insert({teacher_id:currentUser.id,assignment_id:fd.get("assignment_id"),title:String(fd.get("title")||"").trim(),description:String(fd.get("description")||"").trim(),resource_type:fd.get("resource_type"),external_url:url,is_published:fd.get("is_published")==="on"});
-    if(error){inner.querySelector("#teacherResourceFeedback").textContent="Enregistrement impossible : "+error.message;b.disabled=false;return;}
+
+  const resourceForm=inner.querySelector("#teacherResourceForm");
+  resourceForm?.addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),fd=new FormData(f),feedback=inner.querySelector("#teacherResourceFeedback");b.disabled=true;b.textContent="Enregistrement…";feedback.textContent="";
+    const assignmentId=String(fd.get("assignment_id")||""),file=f.querySelector('[name="file"]').files[0]||null,url=String(fd.get("external_url")||"").trim();let storagePath=null;
+    if(url){try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))throw new Error();}catch(_){feedback.textContent="Veuillez saisir un lien externe valide.";b.disabled=false;b.textContent="Déposer le support";return;}}
+    if(!file&&!url){feedback.textContent="Choisissez un fichier ou ajoutez un lien externe.";b.disabled=false;b.textContent="Déposer le support";return;}
+    if(file){if(file.size>20*1024*1024){feedback.textContent="Le fichier dépasse la limite de 20 Mo.";b.disabled=false;b.textContent="Déposer le support";return;}
+      const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(-110);storagePath=`${currentUser.id}/${assignmentId}/${crypto.randomUUID()}-${safeName}`;
+      const {error:uploadError}=await db.storage.from("teacher-materials").upload(storagePath,file,{contentType:file.type||"application/octet-stream",upsert:false});
+      if(uploadError){feedback.textContent="Échec du dépôt : "+uploadError.message;b.disabled=false;b.textContent="Déposer le support";return;}
+    }
+    const published=fd.get("is_published")==="on";
+    const {error}=await db.from("teacher_resources").insert({teacher_id:currentUser.id,assignment_id:assignmentId,title:String(fd.get("title")||"").trim(),description:String(fd.get("description")||"").trim(),resource_type:fd.get("resource_type"),external_url:url||null,storage_path:storagePath,is_published:published});
+    if(error){if(storagePath)await db.storage.from("teacher-materials").remove([storagePath]);feedback.textContent="Enregistrement impossible : "+error.message;b.disabled=false;b.textContent="Déposer le support";return;}
+    await teacherRenderDashboard(profile);
+  });
+  inner.querySelectorAll("[data-teacher-toggle]").forEach(btn=>btn.addEventListener("click",async()=>{const next=btn.dataset.published!=="true";const {error}=await db.from("teacher_resources").update({is_published:next,updated_at:new Date().toISOString()}).eq("id",btn.dataset.teacherToggle).eq("teacher_id",currentUser.id);if(error){showToast("Modification impossible : "+error.message);return;}teacherRenderDashboard(profile);}));
+  inner.querySelectorAll("[data-teacher-delete]").forEach(btn=>btn.addEventListener("click",async()=>{if(!confirm("Supprimer définitivement ce support ?"))return;const resource=resources.find(x=>x.id===btn.dataset.teacherDelete);if(resource?.storage_path){const {error:storageError}=await db.storage.from("teacher-materials").remove([resource.storage_path]);if(storageError){showToast("Suppression du fichier impossible : "+storageError.message);return;}}const {error}=await db.from("teacher_resources").delete().eq("id",btn.dataset.teacherDelete).eq("teacher_id",currentUser.id);if(error){showToast("Suppression impossible : "+error.message);return;}teacherRenderDashboard(profile);}));
+  const announcementForm=inner.querySelector("#teacherAnnouncementForm");
+  announcementForm?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),fd=new FormData(f),feedback=f.querySelector(".teacher-feedback");b.disabled=true;const {error}=await db.from("teacher_announcements").insert({teacher_id:currentUser.id,assignment_id:fd.get("assignment_id"),title:String(fd.get("title")||"").trim(),body:String(fd.get("body")||"").trim(),is_published:fd.get("is_published")==="on"});if(error){feedback.textContent="Publication impossible : "+error.message;b.disabled=false;return;}teacherRenderDashboard(profile);});
+  inner.querySelectorAll("[data-ann-toggle]").forEach(btn=>btn.addEventListener("click",async()=>{const {error}=await db.from("teacher_announcements").update({is_published:btn.dataset.published!=="true",updated_at:new Date().toISOString()}).eq("id",btn.dataset.annToggle).eq("teacher_id",currentUser.id);if(error){showToast("Modification impossible : "+error.message);return;}teacherRenderDashboard(profile);}));
+  inner.querySelectorAll("[data-ann-delete]").forEach(btn=>btn.addEventListener("click",async()=>{if(!confirm("Supprimer cette annonce ?"))return;const {error}=await db.from("teacher_announcements").delete().eq("id",btn.dataset.annDelete).eq("teacher_id",currentUser.id);if(error){showToast("Suppression impossible : "+error.message);return;}teacherRenderDashboard(profile);}));
+  const search=inner.querySelector("#teacherStudentSearch");search?.addEventListener("input",()=>{const term=search.value.trim().toLowerCase();inner.querySelectorAll("[data-student-search]").forEach(row=>row.classList.toggle("hidden",!row.dataset.studentSearch.includes(term)));});
+  const quizForm=inner.querySelector("#teacherQuizForm");
+  inner.querySelector("#teacherAddQuestion")?.addEventListener("click",()=>{const list=inner.querySelector("#teacherQuestionList"),n=list.querySelectorAll(".teacher-question-editor").length+1;if(n>30){showToast("Maximum 30 questions par QCM.");return;}const block=document.createElement("div");block.className="teacher-question-editor";block.innerHTML=`<div class="teacher-question-editor-title">Question ${n}<button type="button" class="teacher-remove-question">Retirer</button></div><label>Énoncé<textarea name="question_text[]" required maxlength="2000" rows="2"></textarea></label><div class="teacher-option-grid">${[0,1,2,3].map(i=>`<label>Proposition ${String.fromCharCode(65+i)}<input name="option_${i}[]" required maxlength="500"></label>`).join("")}</div><label>Bonne réponse<select name="correct_option[]"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Explication (facultatif)<textarea name="explanation[]" rows="2" maxlength="2000"></textarea></label><label>Points<input name="points[]" type="number" min="0.5" max="100" step="0.5" value="1"></label>`;list.appendChild(block);});
+  inner.querySelector("#teacherQuestionList")?.addEventListener("click",e=>{const b=e.target.closest(".teacher-remove-question");if(b){b.closest(".teacher-question-editor").remove();inner.querySelectorAll(".teacher-question-editor-title").forEach((x,i)=>{x.childNodes[0].textContent=`Question ${i+1}`;});}});
+  quizForm?.addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type="submit"]'),fd=new FormData(f),feedback=f.querySelector(".teacher-feedback"),blocks=[...f.querySelectorAll(".teacher-question-editor")];if(!blocks.length){feedback.textContent="Ajoutez au moins une question.";return;}b.disabled=true;b.textContent="Création du QCM…";
+    const {data:quiz,error:quizError}=await db.from("teacher_quizzes").insert({teacher_id:currentUser.id,assignment_id:fd.get("assignment_id"),title:String(fd.get("title")||"").trim(),instructions:String(fd.get("instructions")||"").trim(),duration_minutes:Number(fd.get("duration_minutes")||20),max_attempts:Number(fd.get("max_attempts")||1),is_published:false}).select("id").single();
+    if(quizError){feedback.textContent="Création impossible : "+quizError.message;b.disabled=false;b.textContent="Enregistrer le QCM";return;}
+    const items=[],keys=[];
+    for(let i=0;i<blocks.length;i++){const block=blocks[i],q=block.querySelector('[name="question_text[]"]').value.trim(),opts=[0,1,2,3].map(j=>block.querySelector(`[name="option_${j}[]"]`).value.trim()),correct=Number(block.querySelector('[name="correct_option[]"]').value),points=Number(block.querySelector('[name="points[]"]').value||1),explanation=block.querySelector('[name="explanation[]"]').value.trim();if(opts.some(x=>!x)){feedback.textContent=`Complétez les quatre propositions de la question ${i+1}.`;await db.from("teacher_quizzes").delete().eq("id",quiz.id);b.disabled=false;b.textContent="Enregistrer le QCM";return;}items.push({quiz_id:quiz.id,question_text:q,options:opts,points,position:i+1});keys.push({correct_option:correct,explanation});}
+    const {data:createdItems,error:itemError}=await db.from("teacher_quiz_questions").insert(items).select("id");
+    if(itemError){await db.from("teacher_quizzes").delete().eq("id",quiz.id);feedback.textContent="Enregistrement des questions impossible : "+itemError.message;b.disabled=false;b.textContent="Enregistrer le QCM";return;}
+    const keyRows=createdItems.map((it,i)=>({question_id:it.id,...keys[i]}));const {error:keyError}=await db.from("teacher_quiz_answer_keys").insert(keyRows);
+    if(keyError){await db.from("teacher_quizzes").delete().eq("id",quiz.id);feedback.textContent="Enregistrement du corrigé impossible : "+keyError.message;b.disabled=false;b.textContent="Enregistrer le QCM";return;}
+    if(fd.get("is_published")==="on"){const {error:pubError}=await db.from("teacher_quizzes").update({is_published:true,updated_at:new Date().toISOString()}).eq("id",quiz.id);if(pubError){feedback.textContent="QCM enregistré en brouillon. Publication impossible : "+pubError.message;b.disabled=false;b.textContent="Enregistrer le QCM";teacherRenderDashboard(profile);return;}}
     teacherRenderDashboard(profile);
   });
-  inner.querySelectorAll("[data-teacher-toggle]").forEach(btn=>btn.addEventListener("click",async()=>{
-    const next=btn.dataset.published!=="true";
-    const {error}=await db.from("teacher_resources").update({is_published:next,updated_at:new Date().toISOString()}).eq("id",btn.dataset.teacherToggle).eq("teacher_id",currentUser.id);
-    if(error){showToast("Modification impossible : "+error.message);return;} teacherRenderDashboard(profile);
-  }));
-  inner.querySelectorAll("[data-teacher-delete]").forEach(btn=>btn.addEventListener("click",async()=>{
-    if(!confirm("Supprimer cette ressource ?"))return;
-    const {error}=await db.from("teacher_resources").delete().eq("id",btn.dataset.teacherDelete).eq("teacher_id",currentUser.id);
-    if(error){showToast("Suppression impossible : "+error.message);return;} teacherRenderDashboard(profile);
-  }));
+  inner.querySelectorAll("[data-quiz-toggle]").forEach(btn=>btn.addEventListener("click",async()=>{const {error}=await db.from("teacher_quizzes").update({is_published:btn.dataset.published!=="true",updated_at:new Date().toISOString()}).eq("id",btn.dataset.quizToggle).eq("teacher_id",currentUser.id);if(error){showToast("Modification impossible : "+error.message);return;}teacherRenderDashboard(profile);}));
+  inner.querySelectorAll("[data-quiz-delete]").forEach(btn=>btn.addEventListener("click",async()=>{if(!confirm("Supprimer ce QCM et toutes ses tentatives ?"))return;const {error}=await db.from("teacher_quizzes").delete().eq("id",btn.dataset.quizDelete).eq("teacher_id",currentUser.id);if(error){showToast("Suppression impossible : "+error.message);return;}teacherRenderDashboard(profile);}));
 }
 
 async function teacherOpenAdmin() {
@@ -13930,6 +14018,38 @@ initializeApp();
 .teacher-student-resource small,.teacher-student-resource p{color:#82919e;font-size:11px;margin:0}
 .teacher-student-resource a{flex:none;text-decoration:none;background:#e5f6f2;color:#087e78;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:900}
 @media(max-width:600px){.teacher-student-resource{align-items:flex-start;flex-direction:column}.teacher-student-resource a{width:100%;text-align:center}}
+
+
+/* Espace enseignant V4 — gestion pédagogique réelle */
+.teacher-kpis-five{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}
+.teacher-work-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px;padding:9px;background:#eef7f7;border:1px solid #dfeded;border-radius:14px}
+.teacher-work-nav a{color:#176b70;text-decoration:none;font-size:12px;font-weight:850;padding:9px 12px;border-radius:9px;background:#fff}
+.teacher-subsection{margin-top:20px;padding-top:18px;border-top:1px solid #e8eff2}
+.teacher-subsection h3,.teacher-question-builder-head h3{margin:0 0 5px;color:#173b5b;font-size:16px}
+.teacher-subsection>p{margin:0 0 12px;color:#81909e;font-size:12px}
+.teacher-span-two{grid-column:1/-1}
+.teacher-roster-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#28475f}
+.teacher-roster-toolbar input{max-width:340px}
+.teacher-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.teacher-student-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #e4edf0;border-radius:12px;min-width:0}
+.teacher-student-avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#e6f7f4;color:#078b83;font-weight:900}
+.teacher-student-row>div:last-child{min-width:0;display:grid;gap:3px}
+.teacher-student-row strong{color:#14335c;font-size:13px}.teacher-student-row small{color:#81909e;font-size:11px;overflow-wrap:anywhere}
+.teacher-question-builder-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.teacher-secondary,.teacher-remove-question{border:1px solid #d9e7e9;background:#f2faf9;color:#147f78;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer}
+.teacher-question-editor{border:1px solid #e2ebef;background:#f9fcfd;border-radius:13px;padding:14px;margin:10px 0;display:grid;gap:10px}
+.teacher-question-editor-title{display:flex;align-items:center;justify-content:space-between;color:#14335c;font-weight:900;font-size:13px}
+.teacher-question-editor label{display:flex;flex-direction:column;gap:5px}
+.teacher-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.teacher-results-list{display:grid;gap:8px}.teacher-result-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e3edf0;border-radius:11px}.teacher-result-row>div{display:grid;gap:4px}.teacher-result-row strong{color:#14335c;font-size:13px}.teacher-result-row small{color:#81909e;font-size:11px}.teacher-result-row b{white-space:nowrap;color:#078b83;font-size:14px}
+.teacher-student-block{margin-top:18px}.teacher-student-block h4{margin:0 0 10px;color:#153c5a;font-size:14px}
+.teacher-announcement-card{background:#fffdf6;border-color:#f0e7c9}
+.teacher-student-quiz{border:1px solid #dce9ed;border-radius:13px;padding:14px;background:#fff}
+.teacher-quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.teacher-quiz-head>div{min-width:0}.teacher-quiz-head strong{color:#14335c}.teacher-quiz-head p{margin:5px 0 0;color:#778899;font-size:12px;white-space:pre-wrap}.teacher-quiz-head>small{flex:none;color:#0f8f88;font-weight:800;font-size:11px}
+.teacher-student-question{border:0;border-top:1px solid #e8eff2;padding:12px 0;margin:8px 0 0;min-width:0}.teacher-student-question legend{font-weight:800;color:#23445e;font-size:13px;white-space:normal}.teacher-student-question legend small{color:#8493a1}.teacher-student-question label{display:flex;flex-direction:row;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid #e5edf0;border-radius:9px;margin-top:7px;color:#40556a;font-size:12px;font-weight:500}.teacher-student-question input{width:auto;flex:none;margin-top:2px}.teacher-quiz-result{padding:13px;background:#eaf8f3;border:1px solid #ccebe0;border-radius:11px;color:#176b52;display:grid;gap:5px}.teacher-quiz-result small,.teacher-quiz-previous{font-size:11px;color:#648477}.teacher-quiz-previous{margin:0 0 8px}
+@media(max-width:850px){.teacher-kpis-five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.teacher-kpis-five{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-roster{grid-template-columns:1fr}.teacher-work-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-work-nav a{text-align:center}.teacher-roster-toolbar{align-items:stretch;flex-direction:column}.teacher-roster-toolbar input{max-width:none}.teacher-option-grid{grid-template-columns:1fr}.teacher-quiz-head{flex-direction:column}.teacher-result-row{align-items:flex-start}.teacher-result-row b{font-size:12px}.teacher-question-builder-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:380px){.teacher-kpis-five{grid-template-columns:1fr 1fr}.teacher-panel{padding:13px}.teacher-work-nav{gap:5px;padding:7px}.teacher-work-nav a{font-size:11px;padding:8px 5px}}
 
 </style>
 </body>
