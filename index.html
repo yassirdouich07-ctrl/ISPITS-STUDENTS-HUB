@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
 <title>ISPITS Students Hub</title>
-<!-- V20: restored original visual design; retains V17 responsive stability and V18 admin tools. -->
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2136,24 +2135,6 @@ body{overflow-x:hidden}
 .slib-ai-modal{z-index:10001}.slib-ai-box{width:min(820px,100%)}.slib-ai-loading{display:grid;justify-items:center;gap:10px;padding:40px 15px;color:#25465d;text-align:center}.slib-ai-loading p{max-width:460px;color:#778997;font-size:12px;line-height:1.7}.slib-ai-source{display:flex;flex-wrap:wrap;gap:6px 14px;padding:11px 13px;border:1px solid #dcebe8;border-radius:9px;background:#f5fbf9;color:#597180;font-size:11px}.slib-ai-source a{color:#087f78;font-weight:800;text-decoration:none}.slib-ai-answer{max-height:58vh;overflow:auto;margin-top:14px;padding:18px;border:1px solid #e2eaf0;border-radius:12px;background:#fbfcfd;color:#294457;font-size:13px;line-height:1.85;white-space:normal}.slib-ai-answer strong{color:#153b55}.slib-ai-disclaimer{margin-top:12px;padding:12px 14px;border-left:3px solid #d4a44a;border-radius:7px;background:#fffaf0;color:#806532;font-size:10px;line-height:1.7}.slib-ai-box .slib-modal-actions{margin-top:14px}
 @media(max-width:620px){.slib-ai-answer{max-height:55vh;padding:13px;font-size:12px}.slib-ai-source{font-size:10px}}
 
-
-/* VALIDATION MANUELLE DES COMPTES */
-.access-admin-wrap{display:grid;gap:16px}
-.access-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.access-kpi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}
-.access-kpi strong{display:block;font:800 25px Outfit,sans-serif;color:var(--navy)}
-.access-kpi span{font-size:12px;color:var(--muted)}
-.access-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.access-toolbar input,.access-toolbar select{min-height:43px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:#fff;color:var(--navy);font:inherit}
-.access-toolbar input{flex:1;min-width:180px}
-.access-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin:10px 0}
-.access-person{min-width:0;flex:1}.access-person strong{display:block;color:var(--navy);font-size:14px;overflow-wrap:anywhere}.access-person small{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}
-.access-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.access-actions button{border:1px solid var(--border);border-radius:9px;padding:9px 11px;background:#fff;color:var(--navy);font-size:12px;font-weight:800}
-.access-actions .approve{background:#e9f8f0;border-color:#c5ead4;color:#18734d}.access-actions .reject{background:#fff1f0;border-color:#f2d0ce;color:#a83232}
-.access-state{display:inline-flex;margin-top:7px;padding:5px 9px;border-radius:20px;background:#fff5df;color:#946c1d;font-size:10px;font-weight:800}
-.access-state.approved{background:#e9f8f0;color:#18734d}.access-state.rejected,.access-state.suspended{background:#fff1f0;color:#a83232}
-@media(max-width:650px){.access-kpis{grid-template-columns:1fr 1fr}.access-row{align-items:flex-start;flex-direction:column}.access-actions{justify-content:flex-start}.access-actions button{flex:1}}
 </style>
 
 <style id="ish-instagram-profile-refresh">
@@ -2903,258 +2884,188 @@ body{overflow-x:hidden}
 <style id="ish-v15-remediation-verified">
 .sc-verified{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1877f2;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle;box-shadow:0 0 0 2px #fff}.sc-adm.sc-verified{font-size:0;padding:0}.sc-adm.sc-verified:before{content:"✓";font-size:10px}.sc-remediation-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:13px 0;border-bottom:1px solid #e9eff3}.sc-remediation-row:last-child{border-bottom:0}.sc-remediation-copy{min-width:0;flex:1}.sc-remediation-copy strong{display:block;color:var(--navy);font-size:13px}.sc-remediation-copy small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:4px}.sc-remediation-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}.sc-remediation-pill{display:inline-flex;border-radius:99px;padding:3px 8px;background:#f0f4f7;color:#536575;font-size:10px;font-weight:800}.sc-remediation-pill.todo{background:#fff1e8;color:#a64b14}.sc-remediation-pill.progress{background:#eaf3ff;color:#245fa8}.sc-remediation-pill.mastered{background:#e8f7ef;color:#187447}.sc-remediation-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.sc-remediation-actions button{border:1px solid #dbe5eb;background:#fff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;color:#29465a;cursor:pointer}.sc-remediation-actions button.primary{background:#e9f6f4;border-color:#b9e3dc;color:#08776f}@media(max-width:600px){.sc-remediation-row{flex-direction:column}.sc-remediation-actions button{min-height:36px}}
 </style>
-<style id="ish-v17-responsive-stability">
 
-/* ===== V17 RESPONSIVE STABILITY PATCH: PHONE / TABLET / DESKTOP ===== */
-html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:84px}
-body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
-*,*::before,*::after{min-width:0}
-img,video,canvas,iframe,svg{max-width:100%}
-button,input,select,textarea{max-width:100%}
-.main-content,.content-inner,.layout,.dashboard,.page-heading,.resource-panel{min-width:0;max-width:100%}
-.main-content{flex:1 1 0;overflow-wrap:anywhere}
-.content-inner{width:100%}
-/* Long titles, URLs and user-generated content must not widen the layout. */
-.main-content :where(h1,h2,h3,h4,p,small,strong,span,a,li,label){overflow-wrap:anywhere}
-.main-content :where(pre,code){max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
-.main-content :where(.table-wrap,.table-responsive,.table-container,.table-scroll,.overflow-x-auto){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.main-content table{max-width:100%;border-collapse:collapse}
-/* Desktop: stable sidebar and content proportions. */
-@media(min-width:1101px){
-  .sidebar{width:260px;flex:0 0 260px}
-  .main-content{padding-left:clamp(24px,3vw,56px);padding-right:clamp(24px,3vw,56px)}
-}
-/* Small laptops and tablets: reclaim horizontal room for the actual page. */
-@media(min-width:761px) and (max-width:1100px){
-  .layout{align-items:flex-start}
-  .sidebar{width:218px;flex:0 0 218px;margin:12px 0 12px 12px;padding:16px 10px;top:80px;max-height:calc(100vh - 92px);border-radius:18px}
-  .nav-item{gap:8px;padding:10px 9px;font-size:12px}
-  .main-content{padding:24px 18px}
-  .welcome-row{align-items:flex-start}
-  .ai-layout{grid-template-columns:minmax(0,1fr) 230px}
-  .at-pro-layout{grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr)}
-}
-/* Phones: remove desktop sticky/floating sidebar geometry completely. */
-@media(max-width:760px){
-  html,body{min-width:320px}
-  .topbar{width:100%;min-width:0;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));gap:7px}
-  .topbar-left{min-width:0;flex:1 1 auto}
-  .topbar .logo{min-width:0;max-width:calc(100vw - 145px)}
-  .topbar .logo-title{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .topbar-right{min-width:0;flex:none}
-  .mobile-menu-btn{flex:none;min-width:40px;min-height:40px}
-  .profile-wrap{flex:none}
-  .profile-menu{right:0;max-width:calc(100vw - 20px);max-height:calc(100dvh - 90px);overflow:auto}
-  .layout{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);width:100%}
-  .sidebar,.sidebar.open{width:100%;flex:none;margin:0;position:relative;top:auto;align-self:stretch;max-height:none;overflow:visible;border-radius:0 0 16px 16px;padding:12px 14px;box-shadow:0 8px 20px #0b1f3a18}
-  .sidebar{display:none}
-  .sidebar.open{display:flex}
-  .side-label{margin:8px 0 8px}
-  .nav-item{min-height:42px;margin-bottom:3px;transform:none!important}
-  .main-content{width:100%;padding:18px 14px calc(92px + env(safe-area-inset-bottom,0px));}
-  .content-inner{width:100%;max-width:100%}
-  .welcome-row{align-items:flex-start;flex-direction:column;gap:8px}
-  .welcome-row h1{max-width:100%;font-size:clamp(21px,6vw,27px);line-height:1.2}
-  .hero-banner{align-items:flex-start;min-width:0;gap:12px}
-  .hero-banner h2{font-size:clamp(18px,5vw,23px);line-height:1.25}
-  .hero-banner p{font-size:13px}
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ai-layout,.sl-work,.sl-top-grid{grid-template-columns:minmax(0,1fr)}
-  .resource-panel,.ai-chat,.ai-side-info{min-width:0}
-  .modal-overlay{align-items:flex-start;overflow-y:auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
-  .modal{width:100%;max-width:520px;max-height:calc(100dvh - 24px);margin:auto;overflow:auto}
-  .at-pro-layout{grid-template-columns:minmax(0,1fr)}
-  .at-pro-view{height:min(68dvh,520px);min-height:340px}
-  .at-pro-side{grid-template-columns:minmax(0,1fr)}
-  .academic-focus-timer{grid-template-columns:minmax(0,1fr)}
-  .sim-view{max-width:100%}
-}
-@media(max-width:520px){
-  .main-content{padding-left:12px;padding-right:12px}
-  .stats-grid,.modules-grid{grid-template-columns:minmax(0,1fr)}
-  #homePage .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #homePage .modules-grid{grid-template-columns:minmax(0,1fr)}
-  .hero-banner{padding:18px 16px;border-radius:18px}
-  .resource-panel{padding:14px}
-  .section-title{align-items:flex-start}
-  .page-heading h1{font-size:clamp(22px,7vw,28px);line-height:1.2}
-  .ai-chat-header{padding:13px}
-  .ai-composer{padding:10px;gap:7px}
-  .ai-composer input{font-size:16px}
-  .sl-doc{align-items:flex-start;flex-wrap:wrap}
-  .sl-doc-main{flex-basis:calc(100% - 12px)}
-  .sl-doc>.sl-btn{flex:1 1 auto}
-  .exam-editor-grid,.exam-editor-options{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:360px){
-  .topbar .logo-symbol{width:32px;height:32px}
-  .topbar .logo-title{font-size:11px}
-  .mobile-menu-btn{padding:6px 8px;min-width:36px}
-  .main-content{padding-left:10px;padding-right:10px}
-  .stats-grid,#homePage .stats-grid{grid-template-columns:minmax(0,1fr)}
-  .sl-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media(hover:none){
-  .module-card:hover,.choice-card:hover,.list-row:hover,.nav-item:hover{transform:none;box-shadow:none}
-  button,.nav-item,.module-card,.choice-card{-webkit-tap-highlight-color:transparent}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+<style id="ish-v22-responsive-layout-unification">
+/*
+ V22 — layout-only responsive correction.
+ Preserve the existing visual identity, palette, components, and functionality.
+ This layer normalizes geometry and prevents mobile/desktop layout collisions.
+*/
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
+#appView{width:100%;max-width:100%;min-width:0}
+#appView>.topbar{width:100%;max-width:100%;min-width:0}
+#appView>.layout{width:100%;max-width:100%;min-width:0}
+#appView .main-content{min-width:0;max-width:100%}
+#appView .content-inner{width:100%;min-width:0;max-width:100%}
+
+/* Desktop and laptop: keep the existing horizontal workspace. */
+@media (min-width:761px){
+  #appView>.topbar{
+    min-height:68px;height:68px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding-inline:clamp(18px,2.2vw,30px);
+  }
+  #appView .topbar-left{flex:1 1 auto;min-width:0}
+  #appView .topbar-right{flex:0 0 auto;min-width:0}
+  #appView .logo{min-width:0;max-width:100%}
+  #appView .layout{display:flex;align-items:flex-start}
+  #appView .sidebar{
+    flex:0 0 clamp(232px,20vw,260px);
+    width:clamp(232px,20vw,260px);
+    min-width:0;max-width:260px;
+    position:sticky;top:88px;align-self:flex-start;
+    height:calc(100vh - 104px);height:calc(100dvh - 104px);
+    max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);
+    overflow-x:hidden;overflow-y:auto;
+  }
+  #appView .main-content{
+    flex:1 1 0;width:auto;
+    min-width:0;padding:clamp(22px,2.5vw,36px) clamp(18px,3vw,44px);
+  }
 }
 
-</style>
-
-<style id="ish-v18-admin-directory-responsive">
-/* V18 — Administration annuaire + responsive proportions */
-.access-kpis-v2{grid-template-columns:repeat(4,minmax(0,1fr))}
-.access-create-card{overflow:hidden;border:1px solid #dce8ed;border-radius:17px;background:#fff;box-shadow:0 10px 28px rgba(11,31,58,.06)}
-.access-create-card>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;cursor:pointer;list-style:none;color:var(--navy)}
-.access-create-card>summary::-webkit-details-marker{display:none}
-.access-create-card>summary b{display:block;font-size:14px}.access-create-card>summary small{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:500}
-.access-create-chevron{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--teal-soft);color:var(--teal);font-size:20px;transition:transform .2s}
-.access-create-card[open] .access-create-chevron{transform:rotate(180deg)}
-.access-create-form{padding:0 20px 20px;border-top:1px solid #edf1f4}
-.access-create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
-.access-create-grid label{display:grid;gap:6px;min-width:0;color:#405469;font-size:12px;font-weight:700}
-.access-create-grid input,.access-create-grid select{width:100%;min-width:0;height:44px;border:1px solid #dce5eb;border-radius:10px;padding:0 11px;background:#fbfdfe;color:var(--navy);font:inherit;font-size:14px}
-.access-create-grid input:focus,.access-create-grid select:focus{outline:3px solid #14b8a626;border-color:var(--teal)}
-.access-create-note{margin:13px 0;color:#718292;font-size:11px;line-height:1.65}
-.access-create-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#adminCreateStatus{font-size:12px;line-height:1.5}#adminCreateStatus.error{color:#b42318}#adminCreateStatus.success{color:#18734d}
-.access-create-submit{min-height:42px;border:0;border-radius:11px;padding:0 18px;background:linear-gradient(135deg,#0d9488,#14b8a6);color:white;font-weight:800;font-size:12px;cursor:pointer}
-.access-create-submit:disabled{opacity:.6;cursor:wait}
-.access-directory-panel{padding:20px!important}
-.access-directory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.access-directory-head h2{margin:0;color:var(--navy);font:700 17px Outfit,sans-serif}.access-directory-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
-.access-toolbar-v2 input{flex:1 1 260px;min-width:0;height:44px;font-size:14px}.access-toolbar-v2 select{flex:0 1 210px;min-width:0;height:44px;font-size:13px}
-.access-result-meta{margin:13px 0 7px;color:#718292;font-size:11px}
-.access-list-v2{display:grid;gap:9px}
-.access-row-v2{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:13px;margin:0;padding:14px;border-radius:13px}
-.access-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#dff7f2,#e8efff);color:#087f78;font:800 16px Outfit,sans-serif}
-.access-person-v2{min-width:0}.access-person-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.access-person-title strong{font-size:13px}
-.access-email{display:block;margin-top:3px;color:#64788a;font-size:11px;overflow-wrap:anywhere}
-.access-role,.access-origin{display:inline-flex;align-items:center;border-radius:30px;padding:3px 7px;background:#edf4f8;color:#4d6579;font-size:9px;font-weight:800}
-.access-role.admin{background:#eeeaff;color:#6650b5}.access-origin{background:#f4f5f7;color:#788391}
-.access-meta-line{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:7px;color:#82909d;font-size:10px}
-.access-state-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}.access-state-line .access-state{margin:0}
-.access-actions-v2{min-width:92px}.access-actions-v2 button{min-height:36px;padding:7px 11px;font-size:11px}
-.access-action-block{border-color:#f0c9c5!important;background:#fff4f2!important;color:#ae3c35!important}
-.access-protected{color:#8a98a6;font-size:10px;font-weight:700}
-@media(min-width:761px) and (max-width:1100px){.access-kpis-v2{grid-template-columns:repeat(2,minmax(0,1fr))}.access-row-v2{grid-template-columns:38px minmax(0,1fr)}.access-actions-v2{grid-column:2;justify-content:flex-start}}
-@media(max-width:760px){.access-create-grid input,.access-create-grid select,.access-toolbar-v2 input,.access-toolbar-v2 select{font-size:16px}.access-kpis-v2{grid-template-columns:repeat(2,minmax(0,1fr))}.access-row-v2{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}.access-avatar{width:36px;height:36px}.access-actions-v2{grid-column:2;justify-content:flex-start}.access-directory-head{align-items:flex-start}.access-directory-panel{padding:14px!important}}
-@media(max-width:520px){.access-create-grid{grid-template-columns:minmax(0,1fr)}.access-create-form{padding:0 14px 15px}.access-create-card>summary{padding:14px}.access-toolbar-v2{display:grid;grid-template-columns:minmax(0,1fr)}.access-toolbar-v2 input,.access-toolbar-v2 select{width:100%;flex:auto}.access-directory-head{flex-direction:column}.access-directory-head button{width:100%!important;min-height:40px}.access-meta-line{gap:5px 9px}.access-create-footer{align-items:stretch}.access-create-submit{width:100%}}
-@media(max-width:360px){.access-kpis-v2{grid-template-columns:minmax(0,1fr)}.access-row-v2{grid-template-columns:30px minmax(0,1fr);padding:10px}.access-avatar{width:30px;height:30px;border-radius:10px}}
-</style>
-
-
-<style id="ish-v21-mobile-layout-only">
-/* V21: mobile-only layout corrections. Original desktop layout, colors and components remain unchanged. */
+/* Tablet and phone: stack content and keep the existing sidebar drawer design. */
 @media (max-width:760px){
-  html, body, #appView { width:100%; max-width:100%; overflow-x:hidden; }
-  .topbar{
-    width:100%; height:64px; min-height:64px;
-    display:flex; align-items:center; justify-content:space-between;
-    gap:8px; padding:0 10px;
-    box-sizing:border-box;
+  html,body{overflow-x:hidden}
+  #appView{width:100%;min-width:0}
+  #appView>.topbar{
+    position:sticky;top:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    width:100%;height:64px;min-height:64px;
+    gap:clamp(5px,1.5vw,10px);
+    padding:0 clamp(9px,2.6vw,15px);
   }
-  .topbar-left{
-    display:flex; align-items:center; gap:8px;
-    flex:1 1 0; min-width:0; overflow:hidden;
+  #appView .topbar-left{
+    display:flex;align-items:center;gap:8px;
+    flex:1 1 auto;min-width:0;overflow:hidden;
   }
-  .mobile-menu-btn{
-    display:grid; place-items:center; flex:0 0 38px;
-    width:38px; min-width:38px; height:38px; min-height:38px;
-    padding:0; line-height:1; font-size:18px;
-  }
-  .topbar .logo{
-    display:flex; align-items:center; gap:7px;
-    flex:1 1 auto; min-width:0; max-width:none; overflow:hidden;
-  }
-  .topbar .logo-symbol{width:32px;height:32px;flex:0 0 32px}
-  .topbar .logo-title{
-    display:block; min-width:0; max-width:100%;
-    font-size:clamp(10px,2.9vw,12px); line-height:1.15;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  }
-  .topbar .logo-sub{display:none}
-  .topbar-right{
-    display:flex; align-items:center; justify-content:flex-end;
-    flex:0 0 auto; min-width:0; gap:6px;
-  }
-  .bell-btn{
-    width:36px;height:36px;flex:0 0 36px;
-    border-radius:11px;
-  }
-  .profile-wrap{flex:0 0 auto;min-width:0}
-  .profile-btn{
+  #appView .mobile-menu-btn{
     display:flex;align-items:center;justify-content:center;
-    min-width:36px;min-height:36px;padding:2px;gap:0;
+    flex:0 0 38px;width:38px;height:38px;min-width:38px;
+    padding:0;line-height:1;
   }
-  .profile-btn .avatar{width:34px;height:34px;border-radius:10px}
-  .profile-text,.profile-btn .chev{display:none!important}
-  .profile-menu{
-    position:absolute;right:0;left:auto;
+  #appView .logo{
+    display:flex;align-items:center;gap:7px;
+    flex:1 1 auto;min-width:0;max-width:100%;overflow:hidden;
+  }
+  #appView .logo-symbol{flex:0 0 34px;width:34px;height:34px}
+  #appView .logo>div{min-width:0;overflow:hidden}
+  #appView .logo-title{
+    display:block;max-width:100%;min-width:0;
+    font-size:clamp(10px,2.8vw,12px);
+    line-height:1.2;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  #appView .logo-sub{display:none}
+  #appView .topbar-right{
+    display:flex;align-items:center;justify-content:flex-end;
+    flex:0 0 auto;min-width:0;gap:7px;
+  }
+  #appView .bell-btn{
+    flex:0 0 36px;width:36px;height:36px;min-width:36px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #appView .profile-wrap{flex:0 0 auto;min-width:0;position:relative}
+  #appView .profile-btn{
+    display:flex;align-items:center;justify-content:center;
+    gap:0;min-width:38px;min-height:38px;padding:3px;
+  }
+  #appView .profile-text{display:none}
+  #appView .profile-btn .avatar{flex:0 0 34px;width:34px;height:34px}
+  #appView .profile-btn .chev{display:none}
+  #appView .profile-menu{
+    position:absolute;top:calc(100% + 8px);right:0;left:auto;
     width:min(290px,calc(100vw - 20px));
     max-width:calc(100vw - 20px);
-    max-height:calc(100dvh - 82px);
-    overflow-y:auto;z-index:90;
+    max-height:calc(100dvh - 82px);overflow:auto;z-index:100;
   }
 
-  /* Keep the existing sidebar appearance, only correct its mobile geometry. */
-  body .sidebar{
-    display:flex!important; position:fixed!important;
-    left:0!important; top:0!important; bottom:0!important;
-    width:min(84vw,340px)!important; max-width:calc(100vw - 44px)!important;
-    height:100vh; height:100dvh; max-height:100dvh;
-    margin:0!important; padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px))!important;
-    box-sizing:border-box; overflow-x:hidden!important; overflow-y:auto!important;
-    overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
-    border:0!important; border-radius:0 20px 20px 0!important;
-    z-index:70!important;
-    transform:translateX(-105%); visibility:hidden;
+  #appView>.layout{
+    display:flex;flex-direction:column;align-items:stretch;
+    width:100%;min-width:0;min-height:calc(100dvh - 64px);
   }
-  body .sidebar.open{
-    transform:translateX(0)!important; visibility:visible!important;
+  #appView .sidebar{
+    display:flex!important;flex-direction:column;
+    position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+    width:min(82vw,310px)!important;max-width:calc(100vw - 48px)!important;
+    height:100vh;height:100dvh;max-height:100dvh;
+    margin:0!important;padding:22px 16px calc(20px + env(safe-area-inset-bottom,0px))!important;
+    border-radius:0 24px 24px 0;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    z-index:70!important;visibility:hidden;
+    transform:translateX(-105%);
   }
-  .sidebar .side-label{flex:0 0 auto;margin:8px 0 12px}
-  .sidebar .nav-item{
-    width:100%; min-width:0; min-height:46px;
-    flex:0 0 auto; margin:0 0 5px; box-sizing:border-box;
-    white-space:normal; overflow-wrap:anywhere;
+  #appView .sidebar.open{
+    display:flex!important;visibility:visible!important;
+    transform:translateX(0)!important;
   }
-  .sidebar .nav-item .nav-icon{flex:0 0 38px}
-  .sidebar .nav-item .sl-nav-tag,
-  .sidebar .nav-item .badge{flex:0 0 auto}
+  #appView .sidebar .nav-item{
+    display:flex;align-items:center;width:100%;min-width:0;
+    min-height:46px;flex:0 0 auto;white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  #appView .sidebar .nav-icon{flex:0 0 38px}
+  #appView .main-content{
+    display:block;flex:1 1 auto;width:100%;max-width:100%;min-width:0;
+    padding:clamp(16px,4vw,23px) clamp(11px,3.5vw,16px)
+      calc(90px + env(safe-area-inset-bottom,0px));
+  }
+  #appView .content-inner,#appView #homePage,
+  #appView #pageContent{width:100%;max-width:100%;min-width:0}
+  #appView .welcome-row{
+    display:flex;flex-wrap:wrap;align-items:flex-start;
+    gap:12px;width:100%;min-width:0;
+  }
+  #appView .welcome-row>div{min-width:0;max-width:100%}
+  #appView .welcome-row h1{font-size:clamp(20px,5vw,26px);line-height:1.3;overflow-wrap:anywhere}
+  #appView .welcome-row p{max-width:100%;overflow-wrap:anywhere}
+  #appView .date-card{max-width:100%;min-width:0}
+  #appView .home-search{display:flex;flex-wrap:nowrap;width:100%;min-width:0;max-width:100%}
+  #appView .home-search input{flex:1 1 0;width:1%;min-width:0}
+  #appView .home-search button{flex:0 0 auto;max-width:38%;white-space:nowrap}
+  #appView .stats-grid,#appView .modules-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;max-width:100%;min-width:0;
+  }
+  #appView .stats-grid>* ,#appView .modules-grid>*{min-width:0;max-width:100%}
+  #appView .hero-banner{width:100%;max-width:100%;min-width:0}
+  #appView .hero-copy{min-width:0;max-width:100%}
+  #appView .hero-banner h2,#appView .hero-banner p{overflow-wrap:anywhere}
+  #appView .modal-overlay{width:100%;max-width:100%;padding:12px}
+  #appView .modal{
+    width:100%;max-width:min(560px,100%);min-width:0;
+    max-height:calc(100dvh - 24px);overflow:auto;
+  }
+  #appView table{max-width:100%}
+  #appView .table-wrap,#appView .table-responsive{
+    width:100%;max-width:100%;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  #appView input,#appView select,#appView textarea{max-width:100%;min-width:0}
+  #appView img,#appView video,#appView iframe{max-width:100%}
   .side-overlay{z-index:65}
-  body.menu-open{overflow:hidden!important;touch-action:none}
-
-  .layout{display:flex;flex-direction:column;width:100%;min-width:0;min-height:calc(100dvh - 64px)}
-  .main-content{
-    display:block; width:100%; min-width:0; max-width:100%;
-    padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px));
-    box-sizing:border-box;
-  }
-  .content-inner,#pageContent,#homePage{width:100%;min-width:0;max-width:100%}
-  .content-inner *{min-width:0}
-  .welcome-row,.section-title,.page-heading{min-width:0;max-width:100%}
-  .welcome-row h1,.page-heading h1,.hero-banner h2{overflow-wrap:anywhere}
-  .stats-grid,.modules-grid,.ai-layout,.sl-work,.sl-top-grid{min-width:0;max-width:100%}
-  .stats-grid>* ,.modules-grid>* ,.ai-layout>* ,.sl-work>*{min-width:0;max-width:100%}
-  .modal-overlay{box-sizing:border-box;width:100%;max-width:100%;padding:12px}
-  .modal{box-sizing:border-box;width:100%;max-width:520px;min-width:0}
+  body.menu-open{overflow:hidden!important}
 }
-@media (max-width:390px){
-  .topbar{gap:5px;padding-left:8px;padding-right:8px}
-  .topbar-left{gap:5px}
-  .mobile-menu-btn{flex-basis:35px;width:35px;min-width:35px;height:36px;min-height:36px}
-  .topbar .logo{gap:5px}
-  .topbar .logo-symbol{width:29px;height:29px;flex-basis:29px}
-  .topbar .logo-title{font-size:10px}
-  .topbar-right{gap:4px}
-  .bell-btn{width:33px;height:33px;flex-basis:33px}
-  .profile-btn,.profile-btn .avatar{width:33px;height:33px;min-width:33px;min-height:33px}
-  .main-content{padding-left:10px;padding-right:10px}
+@media (max-width:420px){
+  #appView>.topbar{gap:5px;padding-inline:8px}
+  #appView .topbar-left{gap:5px}
+  #appView .mobile-menu-btn{flex-basis:35px;width:35px;min-width:35px;height:36px}
+  #appView .logo{gap:5px}
+  #appView .logo-symbol{flex-basis:30px;width:30px;height:30px}
+  #appView .logo-title{font-size:10px}
+  #appView .topbar-right{gap:4px}
+  #appView .bell-btn{flex-basis:33px;width:33px;min-width:33px;height:33px}
+  #appView .profile-btn{min-width:34px;min-height:34px}
+  #appView .profile-btn .avatar{flex-basis:32px;width:32px;height:32px}
+  #appView .main-content{padding-left:10px;padding-right:10px}
+  #appView .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #appView .modules-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:350px){
+  #appView .stats-grid{grid-template-columns:minmax(0,1fr)}
+  #appView .home-search button{font-size:11px;padding-inline:8px}
 }
 </style>
 
@@ -3241,7 +3152,7 @@ button,input,select,textarea{max-width:100%}
       <span class="visual-badge">✦ PLATEFORME ÉDUCATIVE</span>
       <h1>Votre réussite<br>commence <span>ici.</span></h1>
       <p>
-        Un espace numérique réservé aux étudiants d’ISPITS Errachidia.
+        Un espace numérique pensé pour les étudiants ISPITS.
         Retrouvez vos ressources pédagogiques, organisez vos
         révisions et développez vos compétences.
       </p>
@@ -3287,36 +3198,6 @@ button,input,select,textarea{max-width:100%}
           <label for="fullName">Nom complet</label>
           <input id="fullName" type="text" placeholder="Votre nom complet" autocomplete="name">
         </div>
-        <div class="form-group hidden" id="filiereGroup">
-          <label for="signupFiliere">Filière / Option à ISPITS Errachidia</label>
-          <select id="signupFiliere">
-            <option value="">Choisir votre filière / option</option>
-            <optgroup label="Soins infirmiers">
-              <option value="IP">IP — Infirmier polyvalent</option>
-              <option value="ISM">ISM — Santé mentale</option>
-              <option value="IAR">IAR — Anesthésie réanimation</option>
-              <option value="ISUSI">ISUSI — Urgences et soins intensifs</option>
-              <option value="ISFSC">ISFSC — Santé communautaire</option>
-              <option value="INP">INP — Néonatologie et pédiatrie</option>
-            </optgroup>
-            <optgroup label="Sage-femme"><option value="SF">SF — Sage-femme</option></optgroup>
-            <optgroup label="Techniques de santé">
-              <option value="LABO">LABO — Laboratoire</option><option value="SEN">SEN — Santé et environnement</option>
-              <option value="TRX">TRX — Radiologie</option><option value="DN">DN — Diététique / Nutrition</option>
-              <option value="PP">PP — Préparateur en pharmacie</option><option value="MB">MB — Maintenance biomédicale</option>
-              <option value="SS">SS — Statistiques sanitaires</option>
-            </optgroup>
-            <optgroup label="Rééducation et réhabilitation">
-              <option value="OPR">OPR — Orthoprothésie</option><option value="KIN">KIN — Kinésithérapie</option>
-              <option value="OPH">OPH — Orthophonie</option><option value="OPT">OPT — Orthoptie</option><option value="PSM">PSM — Psychomotricité</option>
-            </optgroup>
-            <optgroup label="Assistance médico-sociale"><option value="AS">AS — Assistant social</option></optgroup>
-          </select>
-        </div>
-        <div class="form-group hidden" id="semestreGroup">
-          <label for="signupSemestre">Semestre actuel</label>
-          <select id="signupSemestre"><option value="">Choisir le semestre</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select>
-        </div>
 
         <div class="form-group">
           <label for="email">Adresse e-mail</label>
@@ -3339,8 +3220,7 @@ button,input,select,textarea{max-width:100%}
       <div id="authMessage" class="message" role="status" aria-live="polite"></div>
 
       <div class="auth-note">
-        Accès exclusivement réservé aux étudiants d’ISPITS Errachidia.<br>
-        Toute nouvelle inscription est soumise à une validation manuelle.<br>
+        Espace pédagogique réservé aux étudiants.<br>
         ISPITS STUDENTS HUB<br>© 2026 Yassir Douich · Tous droits réservés
       </div>
     </div>
@@ -3418,7 +3298,6 @@ button,input,select,textarea{max-width:100%}
       <button class="nav-item" data-page="AI Study Lab" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>AI Study Lab <span class="sl-nav-tag">NEW</span></button>
       <button class="nav-item" data-page="Assistant IA" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>Assistant IA</button>
       <button class="nav-item" data-page="Assistance" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-help"/></svg></span>Assistance</button>
-      <button class="nav-item" id="adminAccessNav" data-page="Gestion des inscriptions" type="button" style="display:none"><span class="nav-icon"><svg class="ico"><use href="#i-user"/></svg></span>Gestion des utilisateurs <span class="badge" id="pendingAccessBadge" style="margin-left:auto">0</span></button>
 
       <div class="side-bottom">
         <strong>Votre espace étudiant</strong>
@@ -3904,8 +3783,6 @@ const authMessage = document.getElementById("authMessage");
 const loginTab = document.getElementById("loginTab");
 const signupTab = document.getElementById("signupTab");
 const nameGroup = document.getElementById("nameGroup");
-const filiereGroup = document.getElementById("filiereGroup");
-const semestreGroup = document.getElementById("semestreGroup");
 const forgotRow = document.getElementById("forgotRow");
 const submitBtn = document.getElementById("submitBtn");
 
@@ -3943,11 +3820,6 @@ function setMode(mode) {
   loginTab.classList.toggle("active", !isSignup);
   signupTab.classList.toggle("active", isSignup);
   nameGroup.classList.toggle("hidden", !isSignup);
-  filiereGroup.classList.toggle("hidden", !isSignup);
-  semestreGroup.classList.toggle("hidden", !isSignup);
-  document.getElementById("fullName").required = isSignup;
-  document.getElementById("signupFiliere").required = isSignup;
-  document.getElementById("signupSemestre").required = isSignup;
   forgotRow.classList.toggle("hidden", isSignup);
 
   document.getElementById("formTitle").textContent =
@@ -3955,7 +3827,7 @@ function setMode(mode) {
 
   document.getElementById("formSubtitle").textContent =
     isSignup
-      ? "Inscription réservée aux étudiants d’ISPITS Errachidia. Chaque compte doit être validé par l’administrateur."
+      ? "Rejoignez votre communauté étudiante."
       : "Connectez-vous à votre espace étudiant pour accéder à vos ressources.";
 
   submitBtn.textContent = isSignup ? "Créer mon compte →" : "Se connecter →";
@@ -4021,17 +3893,6 @@ function showDashboard(user) {
     displayName.trim().charAt(0).toUpperCase();
 
   updateProfileUI(user);
-  const adminAccessNav = document.getElementById("adminAccessNav");
-  if (adminAccessNav) annCheckAdmin().then(async isAdmin => {
-    adminAccessNav.style.display = isAdmin ? "flex" : "none";
-    if (isAdmin) {
-      const badge = document.getElementById("pendingAccessBadge");
-      if (badge) {
-        const { count, error } = await db.from("student_access").select("user_id", { count:"exact", head:true }).eq("status", "pending");
-        badge.textContent = error ? "0" : String(count || 0);
-      }
-    }
-  }).catch(() => { adminAccessNav.style.display = "none"; });
   setGreeting();
   setStats();
 
@@ -4081,43 +3942,6 @@ function showAuth() {
 }
 
 // =====================================
-// VALIDATION ADMINISTRATIVE DES NOUVEAUX COMPTES
-// Les comptes historiques (sans ligne student_access) restent actifs.
-// Tout nouveau compte reçoit automatiquement le statut pending via un trigger Supabase.
-// =====================================
-let authGateUserId = null;
-let authGateBusy = false;
-async function routeAuthenticatedUser(user) {
-  if (!user) return;
-  if (currentUser?.id === user.id && !appView.classList.contains("hidden")) return;
-  if (authGateBusy && authGateUserId === user.id) return;
-  authGateBusy = true;
-  authGateUserId = user.id;
-  try {
-    const { data, error } = await db.from("student_access").select("status").eq("user_id", user.id).maybeSingle();
-    if (error) throw error;
-    if (data && data.status !== "approved") {
-      const statusText = data.status === "rejected" ? "Votre demande d’accès a été refusée. Contactez l’administrateur." :
-        data.status === "suspended" ? "Votre accès à la plateforme est suspendu. Contactez l’administrateur." :
-        "Votre inscription a bien été reçue. Votre compte est en attente de validation manuelle par l’administrateur d’ISPITS Errachidia.";
-      await db.auth.signOut();
-      showAuth();
-      showMessage(statusText, data.status === "rejected" || data.status === "suspended" ? "error" : "info");
-      return;
-    }
-    showDashboard(user);
-  } catch (e) {
-    console.error("Contrôle d’accès étudiant :", e);
-    await db.auth.signOut().catch(() => {});
-    showAuth();
-    showMessage("Impossible de vérifier votre autorisation. Réessayez dans quelques instants.", "error");
-  } finally {
-    authGateBusy = false;
-    authGateUserId = null;
-  }
-}
-
-// =====================================
 // SIGN UP / SIGN IN
 // =====================================
 authForm.addEventListener("submit", async (event) => {
@@ -4127,8 +3951,6 @@ authForm.addEventListener("submit", async (event) => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const fullName = document.getElementById("fullName").value.trim();
-  const filiere = document.getElementById("signupFiliere").value;
-  const semestre = document.getElementById("signupSemestre").value;
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Chargement...";
@@ -4136,14 +3958,13 @@ authForm.addEventListener("submit", async (event) => {
   try {
     if (currentMode === "signup") {
       if (!fullName) throw new Error("Veuillez saisir votre nom complet.");
-      if (!filiere || !semestre) throw new Error("Veuillez choisir votre filière et votre semestre.");
       if (password.length < 6) throw new Error("Le mot de passe doit contenir au moins 6 caractères.");
 
       const { data, error } = await db.auth.signUp({
         email,
         password,
         options: {
-          data: { full_name: fullName, filiere, semestre, institute: "ISPITS Errachidia" },
+          data: { full_name: fullName },
           emailRedirectTo: window.location.origin + window.location.pathname
         }
       });
@@ -4151,17 +3972,18 @@ authForm.addEventListener("submit", async (event) => {
       if (error) throw error;
 
       if (data.session && data.user) {
-        await routeAuthenticatedUser(data.user);
+        showDashboard(data.user);
+        showToast("Votre compte a été créé avec succès.");
       } else {
         showMessage(
-          "Demande d’inscription enregistrée. Confirmez votre adresse e-mail ; votre accès sera activé après validation manuelle par l’administrateur d’ISPITS Errachidia.",
+          "Inscription réussie ! Consultez votre boîte e-mail pour confirmer votre compte.",
           "success"
         );
       }
     } else {
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      await routeAuthenticatedUser(data.user);
+      showDashboard(data.user);
     }
   } catch (error) {
     showMessage(error.message || "Une erreur est survenue.", "error");
@@ -4333,11 +4155,6 @@ function openPage(pageName, arg) {
   if (pageName === "Assistance") {
     renderHelp();
     addBackButton(inner);
-    return;
-  }
-
-  if (pageName === "Gestion des inscriptions") {
-    renderStudentAccessAdmin();
     return;
   }
 
@@ -11738,120 +11555,6 @@ async function annCheckAdmin() {
   return val;
 }
 
-async function renderStudentAccessAdmin() {
-  const inner = document.getElementById("innerPage");
-  if (!(await annCheckAdmin())) { showToast("Accès réservé à l’administration."); showHome(); return; }
-  inner.innerHTML = `
-    <div class="page-heading"><div class="eyebrow">ESPACE ADMINISTRATION</div><h1>Gestion des utilisateurs</h1><p>Consultez tous les comptes de la plateforme, gérez les accès et créez de nouveaux comptes étudiants.</p></div>
-    <div class="access-admin-wrap">
-      <div class="access-kpis access-kpis-v2" id="accessKpis">
-        <div class="access-kpi"><strong>—</strong><span>Total des comptes</span></div>
-        <div class="access-kpi"><strong>—</strong><span>Comptes actifs</span></div>
-        <div class="access-kpi"><strong>—</strong><span>En attente</span></div>
-        <div class="access-kpi"><strong>—</strong><span>Bloqués / refusés</span></div>
-      </div>
-      <details class="access-create-card" id="accessCreateDetails">
-        <summary><span><b>＋ Ajouter un compte étudiant</b><small>Créer directement un accès actif à ISPITS Students Hub</small></span><span class="access-create-chevron">⌄</span></summary>
-        <form id="adminCreateUserForm" class="access-create-form">
-          <div class="access-create-grid">
-            <label>Nom complet<input name="full_name" type="text" autocomplete="name" required minlength="3" placeholder="Nom et prénom"></label>
-            <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required placeholder="etudiant@email.com"></label>
-            <label>Mot de passe initial<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum"></label>
-            <label>Filière / Option<select name="filiere" required><option value="">Choisir la filière</option><option value="IP">IP — Infirmier polyvalent</option><option value="ISM">ISM — Santé mentale</option><option value="IAR">IAR — Anesthésie réanimation</option><option value="ISUSI">ISUSI — Urgences et soins intensifs</option><option value="ISFSC">ISFSC — Santé communautaire</option><option value="INP">INP — Néonatologie et pédiatrie</option><option value="SF">SF — Sage-femme</option><option value="LABO">LABO — Laboratoire</option><option value="SEN">SEN — Santé et environnement</option><option value="TRX">TRX — Radiologie</option><option value="DN">DN — Diététique / Nutrition</option><option value="PP">PP — Préparateur en pharmacie</option><option value="MB">MB — Maintenance biomédicale</option><option value="SS">SS — Statistiques sanitaires</option><option value="OPR">OPR — Orthoprothésie</option><option value="KIN">KIN — Kinésithérapie</option><option value="OPH">OPH — Orthophonie</option><option value="OPT">OPT — Orthoptie</option><option value="PSM">PSM — Psychomotricité</option><option value="AS">AS — Assistant social</option></select></label>
-            <label>Semestre<select name="semestre" required><option value="">Choisir le semestre</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select></label>
-          </div>
-          <p class="access-create-note">Le compte sera créé et activé immédiatement. Communiquez le mot de passe initial à l’étudiant de manière sécurisée.</p>
-          <div class="access-create-footer"><span id="adminCreateStatus" role="status"></span><button type="submit" class="access-create-submit">Créer le compte</button></div>
-        </form>
-      </details>
-      <div class="resource-panel access-directory-panel">
-        <div class="access-directory-head"><div><h2>Annuaire des comptes</h2><p>Les comptes historiques sont également inclus.</p></div><button type="button" class="ghost-btn" id="accessRefresh" style="width:auto;margin:0;padding:0 14px">↻ Actualiser</button></div>
-        <div class="access-toolbar access-toolbar-v2">
-          <input id="accessSearch" type="search" placeholder="Rechercher par nom, e-mail ou filière" aria-label="Rechercher un compte">
-          <select id="accessFilter" aria-label="Filtrer les comptes"><option value="all">Tous les comptes</option><option value="approved">Actifs</option><option value="pending">En attente</option><option value="suspended">Bloqués</option><option value="rejected">Refusés</option><option value="admins">Administrateurs</option></select>
-        </div>
-        <div id="accessResultMeta" class="access-result-meta" aria-live="polite"></div>
-        <div id="accessList" class="access-list-v2" aria-live="polite"><p class="search-hint">Chargement des comptes…</p></div>
-      </div>
-    </div>`;
-
-  const list = inner.querySelector("#accessList"), filter = inner.querySelector("#accessFilter"), search = inner.querySelector("#accessSearch");
-  const resultMeta = inner.querySelector("#accessResultMeta");
-  let records = [];
-  const statusLabel = { pending:"En attente", approved:"Actif", rejected:"Refusé", suspended:"Bloqué" };
-  const render = () => {
-    const f = filter.value, q = search.value.trim().toLowerCase();
-    const rows = records.filter(r => {
-      const matchStatus = f === "all" || (f === "admins" ? r.is_admin : r.status === f);
-      const matchSearch = !q || [r.full_name,r.email,r.filiere,r.semestre].join(" ").toLowerCase().includes(q);
-      return matchStatus && matchSearch;
-    });
-    resultMeta.textContent = `${rows.length} compte(s) affiché(s) sur ${records.length}`;
-    list.innerHTML = rows.length ? rows.map(r => {
-      const isSelf = r.user_id === currentUser?.id;
-      const role = r.is_admin ? `<span class="access-role admin">Administrateur</span>` : `<span class="access-role">Étudiant</span>`;
-      const legacy = r.is_legacy ? `<span class="access-origin">Compte historique</span>` : "";
-      const state = `<span class="access-state ${esc(r.status)}">${statusLabel[r.status] || esc(r.status)}</span>`;
-      let actions = "";
-      if (!r.is_admin && !isSelf) {
-        if (r.status === "approved") actions = `<button type="button" class="access-action-block" data-access-action="suspended" data-access-id="${esc(r.user_id)}">Bloquer</button>`;
-        else if (r.status === "pending") actions = `<button type="button" class="approve" data-access-action="approved" data-access-id="${esc(r.user_id)}">Approuver</button><button type="button" class="reject" data-access-action="rejected" data-access-id="${esc(r.user_id)}">Refuser</button>`;
-        else actions = `<button type="button" class="approve" data-access-action="approved" data-access-id="${esc(r.user_id)}">Réactiver</button>`;
-      }
-      const joined = r.created_at ? new Date(r.created_at).toLocaleDateString("fr-FR") : "—";
-      const last = r.last_sign_in_at ? new Date(r.last_sign_in_at).toLocaleDateString("fr-FR") : "Jamais";
-      return `<article class="access-row access-row-v2"><div class="access-avatar" aria-hidden="true">${esc((r.full_name || r.email || "?").trim().charAt(0).toUpperCase())}</div><div class="access-person access-person-v2"><div class="access-person-title"><strong>${esc(r.full_name || "Nom non renseigné")}</strong>${role}</div><small class="access-email">${esc(r.email || "E-mail non renseigné")}</small><div class="access-meta-line"><span>${esc(r.filiere || "Filière non renseignée")}</span><span>${esc(r.semestre || "Semestre —")}</span><span>Inscrit : ${joined}</span><span>Dernière connexion : ${last}</span><span>${r.email_confirmed ? "E-mail confirmé" : "E-mail non confirmé"}</span></div><div class="access-state-line">${state}${legacy}</div></div><div class="access-actions access-actions-v2">${actions || (r.is_admin ? `<span class="access-protected">Compte protégé</span>` : isSelf ? `<span class="access-protected">Votre compte</span>` : "")}</div></article>`;
-    }).join("") : `<div class="resource-empty" style="min-height:170px"><div class="empty-icon">⌕</div><h3>Aucun compte trouvé</h3><p>Modifiez la recherche ou le filtre sélectionné.</p></div>`;
-  };
-  const load = async () => {
-    list.innerHTML = `<p class="search-hint">Chargement de tous les comptes…</p>`;
-    const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "list" } });
-    if (error || data?.error) {
-      const msg = data?.error || error?.message || "Erreur inconnue";
-      list.innerHTML = `<div class="warn">Impossible de charger l’annuaire : ${esc(msg)}</div>`;
-      resultMeta.textContent = "";
-      return;
-    }
-    records = Array.isArray(data?.users) ? data.users : [];
-    const pending = records.filter(x => x.status === "pending").length;
-    const approved = records.filter(x => x.status === "approved").length;
-    const blocked = records.filter(x => ["rejected","suspended"].includes(x.status)).length;
-    inner.querySelector("#accessKpis").innerHTML = `<div class="access-kpi"><strong>${records.length}</strong><span>Total des comptes</span></div><div class="access-kpi"><strong>${approved}</strong><span>Comptes actifs</span></div><div class="access-kpi"><strong>${pending}</strong><span>En attente</span></div><div class="access-kpi"><strong>${blocked}</strong><span>Bloqués / refusés</span></div>`;
-    const badge = document.getElementById("pendingAccessBadge"); if (badge) badge.textContent = String(pending);
-    render();
-  };
-  filter.addEventListener("change", render);
-  search.addEventListener("input", render);
-  inner.querySelector("#accessRefresh").addEventListener("click", load);
-  list.addEventListener("click", async e => {
-    const b = e.target.closest("[data-access-action]"); if (!b) return;
-    const status = b.dataset.accessAction, id = b.dataset.accessId;
-    const label = status === "approved" ? "réactiver ce compte" : status === "rejected" ? "refuser cette inscription" : "bloquer ce compte";
-    if (!confirm(`Confirmer : ${label} ?`)) return;
-    b.disabled = true;
-    const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action:"set_status", user_id:id, status } });
-    if (error || data?.error) { showToast("Échec : " + (data?.error || error?.message || "Erreur serveur")); b.disabled = false; return; }
-    showToast(status === "approved" ? "Compte activé. L’étudiant peut se connecter." : status === "rejected" ? "Inscription refusée et accès bloqué." : "Compte bloqué : la connexion est désactivée.");
-    await load();
-  });
-  const createForm = inner.querySelector("#adminCreateUserForm");
-  createForm.addEventListener("submit", async e => {
-    e.preventDefault();
-    const submit = createForm.querySelector("button[type=submit]"), statusEl = inner.querySelector("#adminCreateStatus");
-    const fd = new FormData(createForm);
-    const payload = Object.fromEntries(fd.entries());
-    submit.disabled = true; submit.textContent = "Création…"; statusEl.textContent = "";
-    const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action:"create", ...payload } });
-    submit.disabled = false; submit.textContent = "Créer le compte";
-    if (error || data?.error) { statusEl.textContent = data?.error || error?.message || "Création impossible."; statusEl.className = "error"; return; }
-    statusEl.textContent = "Compte créé et activé avec succès."; statusEl.className = "success";
-    createForm.reset();
-    showToast("Le nouveau compte étudiant est prêt.");
-    await load();
-  });
-  await load();
-}
-
 function annSeen() { try { return localStorage.getItem(ANN_SEEN_KEY); } catch (e) { return null; } }
 function annMarkSeen(iso) { try { if (iso) localStorage.setItem(ANN_SEEN_KEY, iso); } catch (e) { /* ignoré */ } }
 
@@ -13258,7 +12961,7 @@ async function initializeApp() {
   }
 
   if (data.session?.user) {
-    await routeAuthenticatedUser(data.session.user);
+    showDashboard(data.session.user);
   } else {
     showAuth();
   }
@@ -13266,8 +12969,8 @@ async function initializeApp() {
 
 db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_IN" && session?.user) {
-    if (currentUser?.id === session.user.id && !appView.classList.contains("hidden")) { currentUser = session.user; return; }
-    setTimeout(() => routeAuthenticatedUser(session.user), 0);
+    if (currentUser?.id === session.user.id) { currentUser = session.user; return; }
+    showDashboard(session.user);
   }
 
   if (event === "SIGNED_OUT") {
