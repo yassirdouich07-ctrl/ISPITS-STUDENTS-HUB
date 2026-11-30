@@ -2902,6 +2902,150 @@ body{overflow-x:hidden}
 <style id="ish-v15-remediation-verified">
 .sc-verified{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1877f2;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle;box-shadow:0 0 0 2px #fff}.sc-adm.sc-verified{font-size:0;padding:0}.sc-adm.sc-verified:before{content:"✓";font-size:10px}.sc-remediation-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:13px 0;border-bottom:1px solid #e9eff3}.sc-remediation-row:last-child{border-bottom:0}.sc-remediation-copy{min-width:0;flex:1}.sc-remediation-copy strong{display:block;color:var(--navy);font-size:13px}.sc-remediation-copy small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:4px}.sc-remediation-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}.sc-remediation-pill{display:inline-flex;border-radius:99px;padding:3px 8px;background:#f0f4f7;color:#536575;font-size:10px;font-weight:800}.sc-remediation-pill.todo{background:#fff1e8;color:#a64b14}.sc-remediation-pill.progress{background:#eaf3ff;color:#245fa8}.sc-remediation-pill.mastered{background:#e8f7ef;color:#187447}.sc-remediation-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.sc-remediation-actions button{border:1px solid #dbe5eb;background:#fff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;color:#29465a;cursor:pointer}.sc-remediation-actions button.primary{background:#e9f6f4;border-color:#b9e3dc;color:#08776f}@media(max-width:600px){.sc-remediation-row{flex-direction:column}.sc-remediation-actions button{min-height:36px}}
 </style>
+<style id="ish-v17-responsive-stability">
+
+/* ===== V17 RESPONSIVE STABILITY PATCH: PHONE / TABLET / DESKTOP ===== */
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:84px}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
+*,*::before,*::after{min-width:0}
+img,video,canvas,iframe,svg{max-width:100%}
+button,input,select,textarea{max-width:100%}
+.main-content,.content-inner,.layout,.dashboard,.page-heading,.resource-panel{min-width:0;max-width:100%}
+.main-content{flex:1 1 0;overflow-wrap:anywhere}
+.content-inner{width:100%}
+/* Long titles, URLs and user-generated content must not widen the layout. */
+.main-content :where(h1,h2,h3,h4,p,small,strong,span,a,li,label){overflow-wrap:anywhere}
+.main-content :where(pre,code){max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.main-content :where(.table-wrap,.table-responsive,.table-container,.table-scroll,.overflow-x-auto){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.main-content table{max-width:100%;border-collapse:collapse}
+/* Desktop: stable sidebar and content proportions. */
+@media(min-width:1101px){
+  .sidebar{width:260px;flex:0 0 260px}
+  .main-content{padding-left:clamp(24px,3vw,56px);padding-right:clamp(24px,3vw,56px)}
+}
+/* Small laptops and tablets: reclaim horizontal room for the actual page. */
+@media(min-width:761px) and (max-width:1100px){
+  .layout{align-items:flex-start}
+  .sidebar{width:218px;flex:0 0 218px;margin:12px 0 12px 12px;padding:16px 10px;top:80px;max-height:calc(100vh - 92px);border-radius:18px}
+  .nav-item{gap:8px;padding:10px 9px;font-size:12px}
+  .main-content{padding:24px 18px}
+  .welcome-row{align-items:flex-start}
+  .ai-layout{grid-template-columns:minmax(0,1fr) 230px}
+  .at-pro-layout{grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr)}
+}
+/* Phones: remove desktop sticky/floating sidebar geometry completely. */
+@media(max-width:760px){
+  html,body{min-width:320px}
+  .topbar{width:100%;min-width:0;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));gap:7px}
+  .topbar-left{min-width:0;flex:1 1 auto}
+  .topbar .logo{min-width:0;max-width:calc(100vw - 145px)}
+  .topbar .logo-title{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar-right{min-width:0;flex:none}
+  .mobile-menu-btn{flex:none;min-width:40px;min-height:40px}
+  .profile-wrap{flex:none}
+  .profile-menu{right:0;max-width:calc(100vw - 20px);max-height:calc(100dvh - 90px);overflow:auto}
+  .layout{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);width:100%}
+  .sidebar,.sidebar.open{width:100%;flex:none;margin:0;position:relative;top:auto;align-self:stretch;max-height:none;overflow:visible;border-radius:0 0 16px 16px;padding:12px 14px;box-shadow:0 8px 20px #0b1f3a18}
+  .sidebar{display:none}
+  .sidebar.open{display:flex}
+  .side-label{margin:8px 0 8px}
+  .nav-item{min-height:42px;margin-bottom:3px;transform:none!important}
+  .main-content{width:100%;padding:18px 14px calc(92px + env(safe-area-inset-bottom,0px));}
+  .content-inner{width:100%;max-width:100%}
+  .welcome-row{align-items:flex-start;flex-direction:column;gap:8px}
+  .welcome-row h1{max-width:100%;font-size:clamp(21px,6vw,27px);line-height:1.2}
+  .hero-banner{align-items:flex-start;min-width:0;gap:12px}
+  .hero-banner h2{font-size:clamp(18px,5vw,23px);line-height:1.25}
+  .hero-banner p{font-size:13px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-layout,.sl-work,.sl-top-grid{grid-template-columns:minmax(0,1fr)}
+  .resource-panel,.ai-chat,.ai-side-info{min-width:0}
+  .modal-overlay{align-items:flex-start;overflow-y:auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
+  .modal{width:100%;max-width:520px;max-height:calc(100dvh - 24px);margin:auto;overflow:auto}
+  .at-pro-layout{grid-template-columns:minmax(0,1fr)}
+  .at-pro-view{height:min(68dvh,520px);min-height:340px}
+  .at-pro-side{grid-template-columns:minmax(0,1fr)}
+  .academic-focus-timer{grid-template-columns:minmax(0,1fr)}
+  .sim-view{max-width:100%}
+}
+@media(max-width:520px){
+  .main-content{padding-left:12px;padding-right:12px}
+  .stats-grid,.modules-grid{grid-template-columns:minmax(0,1fr)}
+  #homePage .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #homePage .modules-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-banner{padding:18px 16px;border-radius:18px}
+  .resource-panel{padding:14px}
+  .section-title{align-items:flex-start}
+  .page-heading h1{font-size:clamp(22px,7vw,28px);line-height:1.2}
+  .ai-chat-header{padding:13px}
+  .ai-composer{padding:10px;gap:7px}
+  .ai-composer input{font-size:16px}
+  .sl-doc{align-items:flex-start;flex-wrap:wrap}
+  .sl-doc-main{flex-basis:calc(100% - 12px)}
+  .sl-doc>.sl-btn{flex:1 1 auto}
+  .exam-editor-grid,.exam-editor-options{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+  .topbar .logo-symbol{width:32px;height:32px}
+  .topbar .logo-title{font-size:11px}
+  .mobile-menu-btn{padding:6px 8px;min-width:36px}
+  .main-content{padding-left:10px;padding-right:10px}
+  .stats-grid,#homePage .stats-grid{grid-template-columns:minmax(0,1fr)}
+  .sl-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(hover:none){
+  .module-card:hover,.choice-card:hover,.list-row:hover,.nav-item:hover{transform:none;box-shadow:none}
+  button,.nav-item,.module-card,.choice-card{-webkit-tap-highlight-color:transparent}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+
+<style id="ish-v18-admin-directory-responsive">
+/* V18 — Administration annuaire + responsive proportions */
+.access-kpis-v2{grid-template-columns:repeat(4,minmax(0,1fr))}
+.access-create-card{overflow:hidden;border:1px solid #dce8ed;border-radius:17px;background:#fff;box-shadow:0 10px 28px rgba(11,31,58,.06)}
+.access-create-card>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;cursor:pointer;list-style:none;color:var(--navy)}
+.access-create-card>summary::-webkit-details-marker{display:none}
+.access-create-card>summary b{display:block;font-size:14px}.access-create-card>summary small{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:500}
+.access-create-chevron{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--teal-soft);color:var(--teal);font-size:20px;transition:transform .2s}
+.access-create-card[open] .access-create-chevron{transform:rotate(180deg)}
+.access-create-form{padding:0 20px 20px;border-top:1px solid #edf1f4}
+.access-create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+.access-create-grid label{display:grid;gap:6px;min-width:0;color:#405469;font-size:12px;font-weight:700}
+.access-create-grid input,.access-create-grid select{width:100%;min-width:0;height:44px;border:1px solid #dce5eb;border-radius:10px;padding:0 11px;background:#fbfdfe;color:var(--navy);font:inherit;font-size:14px}
+.access-create-grid input:focus,.access-create-grid select:focus{outline:3px solid #14b8a626;border-color:var(--teal)}
+.access-create-note{margin:13px 0;color:#718292;font-size:11px;line-height:1.65}
+.access-create-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#adminCreateStatus{font-size:12px;line-height:1.5}#adminCreateStatus.error{color:#b42318}#adminCreateStatus.success{color:#18734d}
+.access-create-submit{min-height:42px;border:0;border-radius:11px;padding:0 18px;background:linear-gradient(135deg,#0d9488,#14b8a6);color:white;font-weight:800;font-size:12px;cursor:pointer}
+.access-create-submit:disabled{opacity:.6;cursor:wait}
+.access-directory-panel{padding:20px!important}
+.access-directory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.access-directory-head h2{margin:0;color:var(--navy);font:700 17px Outfit,sans-serif}.access-directory-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.access-toolbar-v2 input{flex:1 1 260px;min-width:0;height:44px;font-size:14px}.access-toolbar-v2 select{flex:0 1 210px;min-width:0;height:44px;font-size:13px}
+.access-result-meta{margin:13px 0 7px;color:#718292;font-size:11px}
+.access-list-v2{display:grid;gap:9px}
+.access-row-v2{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:13px;margin:0;padding:14px;border-radius:13px}
+.access-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#dff7f2,#e8efff);color:#087f78;font:800 16px Outfit,sans-serif}
+.access-person-v2{min-width:0}.access-person-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.access-person-title strong{font-size:13px}
+.access-email{display:block;margin-top:3px;color:#64788a;font-size:11px;overflow-wrap:anywhere}
+.access-role,.access-origin{display:inline-flex;align-items:center;border-radius:30px;padding:3px 7px;background:#edf4f8;color:#4d6579;font-size:9px;font-weight:800}
+.access-role.admin{background:#eeeaff;color:#6650b5}.access-origin{background:#f4f5f7;color:#788391}
+.access-meta-line{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:7px;color:#82909d;font-size:10px}
+.access-state-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}.access-state-line .access-state{margin:0}
+.access-actions-v2{min-width:92px}.access-actions-v2 button{min-height:36px;padding:7px 11px;font-size:11px}
+.access-action-block{border-color:#f0c9c5!important;background:#fff4f2!important;color:#ae3c35!important}
+.access-protected{color:#8a98a6;font-size:10px;font-weight:700}
+@media(min-width:761px) and (max-width:1100px){.access-kpis-v2{grid-template-columns:repeat(2,minmax(0,1fr))}.access-row-v2{grid-template-columns:38px minmax(0,1fr)}.access-actions-v2{grid-column:2;justify-content:flex-start}}
+@media(max-width:760px){.access-create-grid input,.access-create-grid select,.access-toolbar-v2 input,.access-toolbar-v2 select{font-size:16px}.access-kpis-v2{grid-template-columns:repeat(2,minmax(0,1fr))}.access-row-v2{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}.access-avatar{width:36px;height:36px}.access-actions-v2{grid-column:2;justify-content:flex-start}.access-directory-head{align-items:flex-start}.access-directory-panel{padding:14px!important}}
+@media(max-width:520px){.access-create-grid{grid-template-columns:minmax(0,1fr)}.access-create-form{padding:0 14px 15px}.access-create-card>summary{padding:14px}.access-toolbar-v2{display:grid;grid-template-columns:minmax(0,1fr)}.access-toolbar-v2 input,.access-toolbar-v2 select{width:100%;flex:auto}.access-directory-head{flex-direction:column}.access-directory-head button{width:100%!important;min-height:40px}.access-meta-line{gap:5px 9px}.access-create-footer{align-items:stretch}.access-create-submit{width:100%}}
+@media(max-width:360px){.access-kpis-v2{grid-template-columns:minmax(0,1fr)}.access-row-v2{grid-template-columns:30px minmax(0,1fr);padding:10px}.access-avatar{width:30px;height:30px;border-radius:10px}}
+</style>
+
 </head>
 
 <body>
@@ -3162,7 +3306,7 @@ body{overflow-x:hidden}
       <button class="nav-item" data-page="AI Study Lab" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>AI Study Lab <span class="sl-nav-tag">NEW</span></button>
       <button class="nav-item" data-page="Assistant IA" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>Assistant IA</button>
       <button class="nav-item" data-page="Assistance" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-help"/></svg></span>Assistance</button>
-      <button class="nav-item" id="adminAccessNav" data-page="Gestion des inscriptions" type="button" style="display:none"><span class="nav-icon"><svg class="ico"><use href="#i-user"/></svg></span>Gestion des inscriptions <span class="badge" id="pendingAccessBadge" style="margin-left:auto">0</span></button>
+      <button class="nav-item" id="adminAccessNav" data-page="Gestion des inscriptions" type="button" style="display:none"><span class="nav-icon"><svg class="ico"><use href="#i-user"/></svg></span>Gestion des utilisateurs <span class="badge" id="pendingAccessBadge" style="margin-left:auto">0</span></button>
 
       <div class="side-bottom">
         <strong>Votre espace étudiant</strong>
@@ -3766,7 +3910,16 @@ function showDashboard(user) {
 
   updateProfileUI(user);
   const adminAccessNav = document.getElementById("adminAccessNav");
-  if (adminAccessNav) annCheckAdmin().then(isAdmin => { adminAccessNav.style.display = isAdmin ? "flex" : "none"; }).catch(() => { adminAccessNav.style.display = "none"; });
+  if (adminAccessNav) annCheckAdmin().then(async isAdmin => {
+    adminAccessNav.style.display = isAdmin ? "flex" : "none";
+    if (isAdmin) {
+      const badge = document.getElementById("pendingAccessBadge");
+      if (badge) {
+        const { count, error } = await db.from("student_access").select("user_id", { count:"exact", head:true }).eq("status", "pending");
+        badge.textContent = error ? "0" : String(count || 0);
+      }
+    }
+  }).catch(() => { adminAccessNav.style.display = "none"; });
   setGreeting();
   setStats();
 
@@ -11476,36 +11629,112 @@ async function annCheckAdmin() {
 async function renderStudentAccessAdmin() {
   const inner = document.getElementById("innerPage");
   if (!(await annCheckAdmin())) { showToast("Accès réservé à l’administration."); showHome(); return; }
-  inner.innerHTML = `<div class="page-heading"><div class="eyebrow">ESPACE ADMINISTRATION</div><h1>Gestion des inscriptions</h1><p>Examinez les demandes et activez manuellement les comptes des étudiants d’ISPITS Errachidia.</p></div><div class="access-admin-wrap"><div class="access-kpis" id="accessKpis"><div class="access-kpi"><strong>—</strong><span>En attente</span></div><div class="access-kpi"><strong>—</strong><span>Comptes approuvés</span></div><div class="access-kpi"><strong>—</strong><span>Refusés / suspendus</span></div></div><div class="resource-panel"><div class="access-toolbar"><input id="accessSearch" type="search" placeholder="Rechercher par nom ou e-mail"><select id="accessFilter"><option value="pending">En attente</option><option value="all">Tous les comptes</option><option value="approved">Approuvés</option><option value="rejected">Refusés</option><option value="suspended">Suspendus</option></select><button type="button" class="ghost-btn" id="accessRefresh" style="width:auto;margin:0;padding:0 14px">Actualiser</button></div><div id="accessList" style="margin-top:16px"><p class="search-hint">Chargement des demandes…</p></div></div></div>`;
+  inner.innerHTML = `
+    <div class="page-heading"><div class="eyebrow">ESPACE ADMINISTRATION</div><h1>Gestion des utilisateurs</h1><p>Consultez tous les comptes de la plateforme, gérez les accès et créez de nouveaux comptes étudiants.</p></div>
+    <div class="access-admin-wrap">
+      <div class="access-kpis access-kpis-v2" id="accessKpis">
+        <div class="access-kpi"><strong>—</strong><span>Total des comptes</span></div>
+        <div class="access-kpi"><strong>—</strong><span>Comptes actifs</span></div>
+        <div class="access-kpi"><strong>—</strong><span>En attente</span></div>
+        <div class="access-kpi"><strong>—</strong><span>Bloqués / refusés</span></div>
+      </div>
+      <details class="access-create-card" id="accessCreateDetails">
+        <summary><span><b>＋ Ajouter un compte étudiant</b><small>Créer directement un accès actif à ISPITS Students Hub</small></span><span class="access-create-chevron">⌄</span></summary>
+        <form id="adminCreateUserForm" class="access-create-form">
+          <div class="access-create-grid">
+            <label>Nom complet<input name="full_name" type="text" autocomplete="name" required minlength="3" placeholder="Nom et prénom"></label>
+            <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required placeholder="etudiant@email.com"></label>
+            <label>Mot de passe initial<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum"></label>
+            <label>Filière / Option<select name="filiere" required><option value="">Choisir la filière</option><option value="IP">IP — Infirmier polyvalent</option><option value="ISM">ISM — Santé mentale</option><option value="IAR">IAR — Anesthésie réanimation</option><option value="ISUSI">ISUSI — Urgences et soins intensifs</option><option value="ISFSC">ISFSC — Santé communautaire</option><option value="INP">INP — Néonatologie et pédiatrie</option><option value="SF">SF — Sage-femme</option><option value="LABO">LABO — Laboratoire</option><option value="SEN">SEN — Santé et environnement</option><option value="TRX">TRX — Radiologie</option><option value="DN">DN — Diététique / Nutrition</option><option value="PP">PP — Préparateur en pharmacie</option><option value="MB">MB — Maintenance biomédicale</option><option value="SS">SS — Statistiques sanitaires</option><option value="OPR">OPR — Orthoprothésie</option><option value="KIN">KIN — Kinésithérapie</option><option value="OPH">OPH — Orthophonie</option><option value="OPT">OPT — Orthoptie</option><option value="PSM">PSM — Psychomotricité</option><option value="AS">AS — Assistant social</option></select></label>
+            <label>Semestre<select name="semestre" required><option value="">Choisir le semestre</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select></label>
+          </div>
+          <p class="access-create-note">Le compte sera créé et activé immédiatement. Communiquez le mot de passe initial à l’étudiant de manière sécurisée.</p>
+          <div class="access-create-footer"><span id="adminCreateStatus" role="status"></span><button type="submit" class="access-create-submit">Créer le compte</button></div>
+        </form>
+      </details>
+      <div class="resource-panel access-directory-panel">
+        <div class="access-directory-head"><div><h2>Annuaire des comptes</h2><p>Les comptes historiques sont également inclus.</p></div><button type="button" class="ghost-btn" id="accessRefresh" style="width:auto;margin:0;padding:0 14px">↻ Actualiser</button></div>
+        <div class="access-toolbar access-toolbar-v2">
+          <input id="accessSearch" type="search" placeholder="Rechercher par nom, e-mail ou filière" aria-label="Rechercher un compte">
+          <select id="accessFilter" aria-label="Filtrer les comptes"><option value="all">Tous les comptes</option><option value="approved">Actifs</option><option value="pending">En attente</option><option value="suspended">Bloqués</option><option value="rejected">Refusés</option><option value="admins">Administrateurs</option></select>
+        </div>
+        <div id="accessResultMeta" class="access-result-meta" aria-live="polite"></div>
+        <div id="accessList" class="access-list-v2" aria-live="polite"><p class="search-hint">Chargement des comptes…</p></div>
+      </div>
+    </div>`;
+
   const list = inner.querySelector("#accessList"), filter = inner.querySelector("#accessFilter"), search = inner.querySelector("#accessSearch");
+  const resultMeta = inner.querySelector("#accessResultMeta");
   let records = [];
-  const statusLabel = {pending:"En attente",approved:"Approuvé",rejected:"Refusé",suspended:"Suspendu"};
+  const statusLabel = { pending:"En attente", approved:"Actif", rejected:"Refusé", suspended:"Bloqué" };
   const render = () => {
     const f = filter.value, q = search.value.trim().toLowerCase();
-    const rows = records.filter(r => (f === "all" || r.status === f) && (!q || [r.full_name,r.email,r.filiere,r.semestre].join(" ").toLowerCase().includes(q)));
-    list.innerHTML = rows.length ? rows.map(r => `<article class="access-row"><div class="access-person"><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email || "")}</small><small>${esc(r.filiere || "Option non renseignée")} · ${esc(r.semestre || "Semestre non renseigné")} · Demande du ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small><span class="access-state ${esc(r.status)}">${statusLabel[r.status] || esc(r.status)}</span></div><div class="access-actions">${r.status !== "approved" ? `<button class="approve" type="button" data-access-action="approved" data-access-id="${esc(r.user_id)}">Approuver</button>` : `<button type="button" data-access-action="suspended" data-access-id="${esc(r.user_id)}">Suspendre</button>`}${r.status !== "rejected" ? `<button class="reject" type="button" data-access-action="rejected" data-access-id="${esc(r.user_id)}">Refuser</button>` : `<button type="button" data-access-action="approved" data-access-id="${esc(r.user_id)}">Réactiver</button>`}</div></article>`).join("") : `<div class="resource-empty" style="min-height:160px"><div class="empty-icon">✓</div><h3>Aucun compte dans cette catégorie</h3><p>Les nouvelles demandes apparaîtront ici automatiquement.</p></div>`;
+    const rows = records.filter(r => {
+      const matchStatus = f === "all" || (f === "admins" ? r.is_admin : r.status === f);
+      const matchSearch = !q || [r.full_name,r.email,r.filiere,r.semestre].join(" ").toLowerCase().includes(q);
+      return matchStatus && matchSearch;
+    });
+    resultMeta.textContent = `${rows.length} compte(s) affiché(s) sur ${records.length}`;
+    list.innerHTML = rows.length ? rows.map(r => {
+      const isSelf = r.user_id === currentUser?.id;
+      const role = r.is_admin ? `<span class="access-role admin">Administrateur</span>` : `<span class="access-role">Étudiant</span>`;
+      const legacy = r.is_legacy ? `<span class="access-origin">Compte historique</span>` : "";
+      const state = `<span class="access-state ${esc(r.status)}">${statusLabel[r.status] || esc(r.status)}</span>`;
+      let actions = "";
+      if (!r.is_admin && !isSelf) {
+        if (r.status === "approved") actions = `<button type="button" class="access-action-block" data-access-action="suspended" data-access-id="${esc(r.user_id)}">Bloquer</button>`;
+        else if (r.status === "pending") actions = `<button type="button" class="approve" data-access-action="approved" data-access-id="${esc(r.user_id)}">Approuver</button><button type="button" class="reject" data-access-action="rejected" data-access-id="${esc(r.user_id)}">Refuser</button>`;
+        else actions = `<button type="button" class="approve" data-access-action="approved" data-access-id="${esc(r.user_id)}">Réactiver</button>`;
+      }
+      const joined = r.created_at ? new Date(r.created_at).toLocaleDateString("fr-FR") : "—";
+      const last = r.last_sign_in_at ? new Date(r.last_sign_in_at).toLocaleDateString("fr-FR") : "Jamais";
+      return `<article class="access-row access-row-v2"><div class="access-avatar" aria-hidden="true">${esc((r.full_name || r.email || "?").trim().charAt(0).toUpperCase())}</div><div class="access-person access-person-v2"><div class="access-person-title"><strong>${esc(r.full_name || "Nom non renseigné")}</strong>${role}</div><small class="access-email">${esc(r.email || "E-mail non renseigné")}</small><div class="access-meta-line"><span>${esc(r.filiere || "Filière non renseignée")}</span><span>${esc(r.semestre || "Semestre —")}</span><span>Inscrit : ${joined}</span><span>Dernière connexion : ${last}</span><span>${r.email_confirmed ? "E-mail confirmé" : "E-mail non confirmé"}</span></div><div class="access-state-line">${state}${legacy}</div></div><div class="access-actions access-actions-v2">${actions || (r.is_admin ? `<span class="access-protected">Compte protégé</span>` : isSelf ? `<span class="access-protected">Votre compte</span>` : "")}</div></article>`;
+    }).join("") : `<div class="resource-empty" style="min-height:170px"><div class="empty-icon">⌕</div><h3>Aucun compte trouvé</h3><p>Modifiez la recherche ou le filtre sélectionné.</p></div>`;
   };
   const load = async () => {
-    list.innerHTML = `<p class="search-hint">Chargement…</p>`;
-    const {data,error} = await db.from("student_access").select("user_id,email,full_name,filiere,semestre,status,created_at").order("created_at",{ascending:false});
-    if (error) { list.innerHTML = `<div class="warn">Impossible de charger les demandes : ${esc(error.message)}</div>`; return; }
-    records = data || [];
-    const pending = records.filter(x=>x.status==="pending").length, approved = records.filter(x=>x.status==="approved").length, blocked = records.filter(x=>["rejected","suspended"].includes(x.status)).length;
-    inner.querySelector("#accessKpis").innerHTML = `<div class="access-kpi"><strong>${pending}</strong><span>En attente</span></div><div class="access-kpi"><strong>${approved}</strong><span>Comptes approuvés</span></div><div class="access-kpi"><strong>${blocked}</strong><span>Refusés / suspendus</span></div>`;
+    list.innerHTML = `<p class="search-hint">Chargement de tous les comptes…</p>`;
+    const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "list" } });
+    if (error || data?.error) {
+      const msg = data?.error || error?.message || "Erreur inconnue";
+      list.innerHTML = `<div class="warn">Impossible de charger l’annuaire : ${esc(msg)}</div>`;
+      resultMeta.textContent = "";
+      return;
+    }
+    records = Array.isArray(data?.users) ? data.users : [];
+    const pending = records.filter(x => x.status === "pending").length;
+    const approved = records.filter(x => x.status === "approved").length;
+    const blocked = records.filter(x => ["rejected","suspended"].includes(x.status)).length;
+    inner.querySelector("#accessKpis").innerHTML = `<div class="access-kpi"><strong>${records.length}</strong><span>Total des comptes</span></div><div class="access-kpi"><strong>${approved}</strong><span>Comptes actifs</span></div><div class="access-kpi"><strong>${pending}</strong><span>En attente</span></div><div class="access-kpi"><strong>${blocked}</strong><span>Bloqués / refusés</span></div>`;
     const badge = document.getElementById("pendingAccessBadge"); if (badge) badge.textContent = String(pending);
     render();
   };
-  filter.addEventListener("change",render); search.addEventListener("input",render);
-  inner.querySelector("#accessRefresh").addEventListener("click",load);
-  list.addEventListener("click",async e=>{
-    const b=e.target.closest("[data-access-action]"); if(!b)return;
-    const status=b.dataset.accessAction, id=b.dataset.accessId;
-    const label=status==="approved"?"approuver":status==="rejected"?"refuser":"suspendre";
-    if(!confirm(`Confirmer : ${label} ce compte ?`))return;
-    b.disabled=true;
-    const {error}=await db.from("student_access").update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("user_id",id);
-    if(error){showToast("Échec de la mise à jour : "+error.message);b.disabled=false;return;}
-    showToast(status==="approved"?"Compte approuvé. L’étudiant peut maintenant se connecter.":status==="rejected"?"Demande refusée.":"Compte suspendu.");
+  filter.addEventListener("change", render);
+  search.addEventListener("input", render);
+  inner.querySelector("#accessRefresh").addEventListener("click", load);
+  list.addEventListener("click", async e => {
+    const b = e.target.closest("[data-access-action]"); if (!b) return;
+    const status = b.dataset.accessAction, id = b.dataset.accessId;
+    const label = status === "approved" ? "réactiver ce compte" : status === "rejected" ? "refuser cette inscription" : "bloquer ce compte";
+    if (!confirm(`Confirmer : ${label} ?`)) return;
+    b.disabled = true;
+    const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action:"set_status", user_id:id, status } });
+    if (error || data?.error) { showToast("Échec : " + (data?.error || error?.message || "Erreur serveur")); b.disabled = false; return; }
+    showToast(status === "approved" ? "Compte activé. L’étudiant peut se connecter." : status === "rejected" ? "Inscription refusée et accès bloqué." : "Compte bloqué : la connexion est désactivée.");
+    await load();
+  });
+  const createForm = inner.querySelector("#adminCreateUserForm");
+  createForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const submit = createForm.querySelector("button[type=submit]"), statusEl = inner.querySelector("#adminCreateStatus");
+    const fd = new FormData(createForm);
+    const payload = Object.fromEntries(fd.entries());
+    submit.disabled = true; submit.textContent = "Création…"; statusEl.textContent = "";
+    const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action:"create", ...payload } });
+    submit.disabled = false; submit.textContent = "Créer le compte";
+    if (error || data?.error) { statusEl.textContent = data?.error || error?.message || "Création impossible."; statusEl.className = "error"; return; }
+    statusEl.textContent = "Compte créé et activé avec succès."; statusEl.className = "success";
+    createForm.reset();
+    showToast("Le nouveau compte étudiant est prêt.");
     await load();
   });
   await load();
