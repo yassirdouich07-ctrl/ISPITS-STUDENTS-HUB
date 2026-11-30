@@ -768,6 +768,23 @@ a.list-row{text-decoration:none}
 .sim-soon{opacity:.55;cursor:default}
 .fiche-num .ico{width:20px;height:20px}
 @media(max-width:600px){.sim-view{aspect-ratio:4/3.6}.sim-say{font-size:13px}}
+/* Immersive glove-donning mission UI — scoped to TP Simulation only */
+.sim-missionbar{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:12px 15px;border:1px solid #dce7ec;border-radius:13px;background:linear-gradient(110deg,#102b46,#174e68);color:#fff}
+.sim-missionbar span{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#8ce2d5}
+.sim-missionbar strong{font-family:'Outfit',sans-serif;font-size:15px;letter-spacing:.2px}
+.sim-missionbar small{font-size:9px;letter-spacing:1px;color:#c2d7e2}
+.sim-view{background:linear-gradient(180deg,#cbdce4 0%,#eaf0f2 54%,#c4d0d5 100%);border:1px solid #cbd7de;box-shadow:0 16px 38px rgba(12,35,55,.18);isolation:isolate}
+.sim-view canvas{position:absolute;inset:0;z-index:0}
+.sim-scene-chip{position:absolute;z-index:2;left:12px;bottom:12px;padding:7px 10px;border-radius:20px;background:rgba(8,30,48,.78);color:#d9fff8;font-size:9px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(8px)}
+.sim-dialog{z-index:3;left:12px;right:12px;top:12px;background:rgba(9,31,49,.90);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
+.sim-who{font-size:10px;letter-spacing:1.4px}
+.sim-say{font-size:14px;line-height:1.6}
+.sim-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim-controls .ghost-btn{margin-bottom:10px}
+#simOpts .opt{min-height:54px;border-radius:13px;padding:14px 16px;font-size:13px}
+.sim-hud{position:sticky;top:4px;z-index:4;padding:9px 10px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+@media(max-width:600px){.sim-missionbar{padding:10px 12px}.sim-missionbar strong{font-size:13px}.sim-view{aspect-ratio:1.12/1;min-height:300px}.sim-dialog{left:8px;right:8px;top:8px;padding:9px 11px}.sim-say{font-size:12px}.sim-scene-chip{bottom:8px;left:8px;font-size:8px}.sim-controls{grid-template-columns:1fr}.sim-controls .ghost-btn{margin-bottom:8px}.sim-hud{gap:7px;flex-wrap:wrap}.sim-hud .sim-pat{min-width:65px}}
+
 
 /* ===== THÈME PRO ===== */
 :root{
@@ -2880,8 +2897,7 @@ body{overflow-x:hidden}
 .focus-timer-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.focus-timer-buttons button{min-height:39px;border:0;border-radius:10px;padding:9px 14px;background:#087f83;color:#fff;font-weight:700;cursor:pointer}.focus-timer-buttons button:disabled{opacity:.45;cursor:not-allowed}.focus-timer-buttons .focus-reset{background:#e7eef2;color:#385363}.focus-timer-copy>small{display:block;margin-top:10px;color:#647783;font-size:11px}
 .focus-timer-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;padding:15px;border:1px solid #dce8ec;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(31,67,82,.05)}.focus-timer-clock strong{font-size:clamp(38px,5vw,54px);letter-spacing:-2px;line-height:1.1;color:#123c50;font-variant-numeric:tabular-nums}.focus-timer-clock>span{margin-top:8px;color:#64808a;font-size:10px;font-weight:800;letter-spacing:1.2px}.focus-timer-track{width:100%;height:6px;margin-top:17px;overflow:hidden;border-radius:9px;background:#e8eff1}.focus-timer-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#0d9488,#4d91c7);transition:width .3s}
 @media(max-width:650px){.academic-focus-timer{grid-template-columns:1fr;padding:16px;gap:14px}.focus-timer-clock{min-height:130px}.focus-timer-controls{flex-direction:column}.focus-timer-controls select{width:100%}.focus-timer-buttons button{flex:1}}
-</style>
-
+</style>\n
 <style id="ish-v15-remediation-verified">
 .sc-verified{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1877f2;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle;box-shadow:0 0 0 2px #fff}.sc-adm.sc-verified{font-size:0;padding:0}.sc-adm.sc-verified:before{content:"✓";font-size:10px}.sc-remediation-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:13px 0;border-bottom:1px solid #e9eff3}.sc-remediation-row:last-child{border-bottom:0}.sc-remediation-copy{min-width:0;flex:1}.sc-remediation-copy strong{display:block;color:var(--navy);font-size:13px}.sc-remediation-copy small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:4px}.sc-remediation-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}.sc-remediation-pill{display:inline-flex;border-radius:99px;padding:3px 8px;background:#f0f4f7;color:#536575;font-size:10px;font-weight:800}.sc-remediation-pill.todo{background:#fff1e8;color:#a64b14}.sc-remediation-pill.progress{background:#eaf3ff;color:#245fa8}.sc-remediation-pill.mastered{background:#e8f7ef;color:#187447}.sc-remediation-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.sc-remediation-actions button{border:1px solid #dbe5eb;background:#fff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;color:#29465a;cursor:pointer}.sc-remediation-actions button.primary{background:#e9f6f4;border-color:#b9e3dc;color:#08776f}@media(max-width:600px){.sc-remediation-row{flex-direction:column}.sc-remediation-actions button{min-height:36px}}
 </style>
@@ -10058,6 +10074,52 @@ function createStage(container) {
   qd(world, 0.9, 1.2, tPoster, 3.7, 1.8, -3.97);
   bx(world, 1.5, 1.1, 0.5, 0xcfd8dc, 3.3, 0.55, -3.7); bx(world, 1.4, 0.04, 0.45, 0x9aa7af, 3.3, 1.12, -3.7);
 
+  // Environnement clinique enrichi, dédié à la simulation des gants stériles.
+  // Les éléments restent discrets et ne modifient pas les autres TP.
+  const gantsRoom = Ngrp(); attach(world, gantsRoom); gantsRoom.vis = false;
+  // Armoire murale de stockage stérile, portes et poignées.
+  bx(gantsRoom, 1.42, 0.82, 0.16, 0xe7edf0, -3.55, 2.25, -3.91);
+  bx(gantsRoom, 1.34, 0.72, 0.035, 0xfafcfd, -3.55, 2.25, -3.805);
+  bx(gantsRoom, 0.012, 0.68, 0.018, 0xb8c5cc, -3.55, 2.25, -3.775);
+  [-3.88, -3.22].forEach(x => bx(gantsRoom, 0.025, 0.10, 0.025, 0x8d9ca5, x, 2.25, -3.75));
+  // Étagères et boîtes de consommables.
+  bx(gantsRoom, 1.15, 0.018, 0.25, 0xb8c5cc, -3.55, 2.12, -3.70);
+  [-3.92, -3.62, -3.32].forEach((x,i) => {
+    bx(gantsRoom, 0.22, 0.16, 0.17, i===1 ? 0xe5f4f2 : 0xf4f7fa, x, 2.31, -3.68);
+    bx(gantsRoom, 0.18, 0.025, 0.012, 0x159c94, x, 2.34, -3.575);
+  });
+  // Distributeur mural de SHA et support à gants.
+  bx(gantsRoom, 0.22, 0.34, 0.13, 0xf7fafb, 4.88, 1.58, -0.15);
+  bx(gantsRoom, 0.13, 0.07, 0.04, 0x159c94, 4.80, 1.43, -0.15);
+  bx(gantsRoom, 0.30, 0.20, 0.12, 0xffffff, 4.88, 2.02, 0.42);
+  bx(gantsRoom, 0.22, 0.025, 0.02, 0x159c94, 4.88, 2.02, 0.35);
+  // Prises médicales murales et rail technique derrière le lit.
+  bx(gantsRoom, 1.25, 0.07, 0.07, 0xb5c2c9, -2.50, 1.72, -3.91);
+  [-2.95, -2.50, -2.05].forEach((x,i) => {
+    cy(gantsRoom, 0.055, 0.055, 0.025, i===1 ? 0xe1b84b : 0x159c94, x, 1.72, -3.855, { rot:[Math.PI/2,0,0] }, 16);
+    cy(gantsRoom, 0.022, 0.022, 0.028, 0xe9eef1, x, 1.72, -3.83, { rot:[Math.PI/2,0,0] }, 12);
+  });
+  // Porte de salle avec hublot et poignée.
+  bx(gantsRoom, 1.05, 2.35, 0.10, 0xc7d4da, 4.94, 1.35, 2.65);
+  bx(gantsRoom, 0.86, 2.12, 0.035, 0xeaf0f2, 4.875, 1.35, 2.65);
+  bx(gantsRoom, 0.38, 0.30, 0.025, 0x9bcbd2, 4.875, 1.88, 2.62);
+  cy(gantsRoom, 0.018, 0.018, 0.12, 0x8798a1, 4.79, 1.27, 2.56, {rot:[Math.PI/2,0,0]}, 12);
+  // Rideau d'intimité sur rail, placé près du lit.
+  cy(gantsRoom, 0.018, 0.018, 2.3, 0x9aaab2, -4.05, 2.55, -1.75, {rot:[Math.PI/2,0,0]}, 16);
+  bx(gantsRoom, 0.045, 2.0, 1.35, 0x9cc8d0, -4.05, 1.45, -1.75, {alpha:0.88});
+  [-2.35,-1.85,-1.35].forEach(z => cy(gantsRoom,0.025,0.025,0.08,0x9aaab2,-4.05,2.48,z,{rot:[Math.PI/2,0,0]},12));
+  // Éclairage opératoire et panneaux lumineux au plafond.
+  [[-1.0,0.2],[1.8,-1.8]].forEach(([x,z]) => {
+    bx(gantsRoom, 1.15, 0.045, 0.62, 0xfafcff, x, 3.13, z, {emis:0.95});
+    bx(gantsRoom, 1.05, 0.012, 0.52, 0xd9f2f2, x, 3.095, z, {emis:0.9});
+  });
+  // Signalétique de la salle.
+  const tRoomSign = canvasTex(256, 96, (c,w,h) => {
+    c.fillStyle="#f8fbfc"; c.fillRect(0,0,w,h); c.fillStyle="#12385a"; c.font="bold 25px sans-serif"; c.textAlign="center";
+    c.fillText("SALLE DE SOINS",w/2,38); c.fillStyle="#159c94"; c.font="bold 17px sans-serif"; c.fillText("HYGIÈNE · ASEPSIE",w/2,69);
+  });
+  qd(gantsRoom, 1.05, 0.40, tRoomSign, 0.0, 2.82, -3.965);
+
   // Lit et patient
   bx(world, 1.1, 0.3, 2.2, 0x9fb2bb, -2.5, 0.42, -2.4); bx(world, 1.0, 0.18, 2.0, 0xffffff, -2.5, 0.66, -2.4);
   bx(world, 1.02, 0.1, 1.2, 0x7fcfc6, -2.5, 0.78, -1.95); bx(world, 0.6, 0.12, 0.35, 0xf4f4f4, -2.5, 0.79, -3.15);
@@ -10262,7 +10324,7 @@ function createStage(container) {
     plg.pos[1] = 0; pt.mood = "calm"; if (curMode === "im") sleeveL.vis = true;
   };
   function setPat(on) { patOn = on; pt.vis = on; oldHead.vis = oldBody.vis = !on; gown.vis = true; sleeveL.vis = sleeveR.vis = true; patReset(); }
-  function setMode(m) { curMode = m; setPans(m === "pans"); setPat(m === "ecg" || m === "im"); ecgG.vis = m === "ecg"; }
+  function setMode(m) { curMode = m; gantsRoom.vis = m === "gants"; setPans(m === "pans"); setPat(m === "ecg" || m === "im"); ecgG.vis = m === "ecg"; }
   function patFrame(t) {
     const b = 1 + Math.sin(t * 1.6) * 0.025, pain = pt.mood === "pain";
     pSkin.scl[1] = b; gown.scl[1] = b;
@@ -10766,6 +10828,32 @@ const SIM_IM = { key: "sim_im", mode: "im", restartId: "prepa", title: "Injectio
       verdict: verd("Mzyan bzzaf. Ghadi ndirou injection 7a9i9iya m3ak.", "Wakha, walakin khasek tkoun adwa f l'asepsie w sécurité.", "Ma kafich. Kant'khtar l mrid w nta. 3awed 9ra la fiche.", "Khatir 3la l mrid. N3awdou men lwl.") } } };
 let SIMX = SIM_GANTS;
 const simText = st => Object.assign({}, SIM_TEXT[st], SIMX.text ? SIMX.text[st] : {});
+const SIM_DJ_SPEECH = {
+  intro: "السلام عليكم. اليوم غادي نتدربو على لبس القفازات المعقمة. أنا المؤطر ديالك وغادي نراقب كل خطوة. ركز معايا وخدم بالترتيب، حيث أي تلوث يقدر يضر المريض.",
+  praise: ["مزيان، هكا بغيتك.", "صحيح، كمل.", "برافو عليك، تابع.", "هادي هي الطريقة الصحيحة."],
+  scold: ["لا، وقف شوية وفكر قبل ما تدير.", "رد بالك، هادي غلطة فالتقنية.", "ركز معايا، خاصنا نحافظو على التعقيم."],
+  nudge: ["يالله، المريض كيتسنى. خذ القرار ديالك.", "ركز، شنو هي الخطوة الصحيحة؟", "أنا كنتسناك، خدم بهدوء وبالترتيب."],
+  contam: "القفازات تلوثات وما بقاوش معقمين. خاصنا نعاودو بزوج جديد.",
+  retry: "هاد الاختيار ماشي صحيح. حاول مرة أخرى.",
+  hint: "نعطيك تلميح: ",
+  verdict: ["ممتاز. بينتي أنك فاهم التقنية وقواعد التعقيم.", "مزيان، ولكن خاصك تزيد تدقق فبعض الخطوات.", "النتيجة ما كافياش. راجع التقنية وعاود التدريب.", "كاينين أخطاء خطيرة. خاصك تعاود من البداية قبل التطبيق السريري."],
+  steps: {
+    bijoux:{say:"قبل ما نبداو، شنو غادي تدير فالساعة والخاتم؟",ok:"الحلي والساعة يقدرو يجمعو الميكروبات ويخرقو القفازات. خاصك تحيدهم.",hint:"حيد الساعة والخواتم قبل نظافة اليدين."},
+    mains:{say:"دابا خاصك تنظف يديك. شنو غادي تستعمل؟",ok:"دير فرك اليدين بمحلول كحولي وخليهم ينشفو مزيان قبل اللبس.",hint:"نظافة اليدين ضرورية، والقفازات ما كيعوضوش هاد الخطوة."},
+    verif:{say:"قبل ما تحل علبة القفازات، شنو خاصك تراقب؟",ok:"تأكد من القياس وتاريخ الصلاحية وسلامة الغلاف. إلا كان ممزق أو مبلل ما تستعملوش.",hint:"راقب القياس والصلاحية وسلامة الغلاف."},
+    surface:{say:"فين غادي تحط غلاف القفازات باش تحلو؟",ok:"سطح نقي وجاف وعلى مستوى الخصر، باش يبقى المجال المعقم باين قدامك.",hint:"اختار سطح نقي وجاف وفوق مستوى الخصر."},
+    question:{say:"علاش كنخدمو فوق مستوى الخصر وماشي لتحت؟",ok:"أي حاجة كتكون تحت مستوى الخصر ما كتبقاش فمجال النظر وما نضمنوش بقات معقمة.",hint:"خلي المجال المعقم ديما باين وقدام عينيك."},
+    ouvrir:{say:"حل الغلاف الداخلي. كيفاش غادي تفتح الورق بلا ما تلوثو؟",ok:"شد غير الحواف الخارجية وخلي الوسط المعقم بلا لمس.",hint:"ما تلمسش الوسط المعقم بيديك العاريتين."},
+    gant1:{say:"كيفاش غادي تشد القفاز الأول بيدك اللي مازال عارية؟",ok:"شد القفاز من الجهة الداخلية ديال الحافة المطوية فقط.",hint:"اليد العارية كتلمس غير الوجه الداخلي ديال الحافة المطوية."},
+    enfiler1:{say:"لبس القفاز الأول. شنو خاصك تنتبه ليه؟",ok:"دخل يدك بلا ما تلمس الوجه الخارجي، وخلي الحافة مطوية.",hint:"ما تحلش الحافة المطوية بيدك العارية."},
+    gant2:{say:"دابا القفاز الثاني. كيفاش غادي تشدو باليد اللي ولات لابسة القفاز؟",ok:"دخل صبيعات اليد المعقمة تحت الوجه الخارجي ديال الحافة المطوية.",hint:"اليد المعقمة كتلمس غير السطح الخارجي المعقم ديال القفاز الثاني."},
+    enfiler2:{say:"لبس القفاز الثاني بلا ما تلمس جلدك. كيفاش؟",ok:"دخل يدك بهدوء وخلي القفاز المعقم ما يلمسش الجلد ولا الكم غير المعقم.",hint:"تجنب ملامسة الجلد أو أي سطح غير معقم."},
+    ajuster:{say:"القفازات تلبسو. كيفاش غادي تضبطهم وتعدل الحواف؟",ok:"لمس غير الأسطح المعقمة بالقفازات المعقمة، وما ترجعش تلمس الجلد أو المئزر.",hint:"معقم مع معقم فقط."},
+    dossier:{say:"عطيني ملف المريض بسرعة! واش تقدر تشدو دابا؟",ok:"لا، حيث يديك معقمين والملف ماشي معقم. خلي المؤطر يجيبو أو تسنى حتى تسالي.",hint:"ما تلمس حتى حاجة غير معقمة بالقفازات المعقمة."},
+    position:{say:"وأنت كتسنى، فين خاصك تخلي يديك؟",ok:"خلي يديك قدامك وفوق مستوى الخصر وباينين، وما تلمس والو.",hint:"اليدين المعقمين يبقاو قدامك وفوق مستوى الخصر."},
+    retrait:{say:"سالا الإجراء. كيفاش غادي تحيد القفازات بلا ما تلوث يديك؟",ok:"قلب القفاز الأول من الخارج للداخل، وحيد الثاني بلا ما تلمس الجلد بالسطح الملوث، ورميهم ونظف يديك.",hint:"السطح الملوث خاصو يبقى للداخل أثناء نزع القفازات."}
+  }
+};
 let simStyle = "fr", sim = null, simSeq = 0;
 const SIM_PEN = { normal: 8, critical: 15 };
 const byId = id => document.getElementById(id);
@@ -10773,6 +10861,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function stopSim() {
   SND.stop();
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* voix indisponible */ }
   if (sim) { sim.alive = false; clearInterval(sim.timer); clearInterval(sim.tw); try { sim.stage.stop(); } catch (e) { /* ignoré */ } sim = null; }
 }
 
@@ -10815,6 +10904,7 @@ function renderSimLanding() {
 
 function renderSimBrief() {
   stopSim();
+  if (SIMX.mode === "gants") simStyle = "dj";
   const inner = byId("innerPage");
   inner.innerHTML = `
     <div class="page-heading">
@@ -10859,12 +10949,14 @@ function startSim() {
       <div class="sim-pat" title="Patience de l'encadrant"><span id="simPat"></span></div>
       <button class="ghost-btn sim-hintbtn" type="button" id="simHint">Indice</button>
     </div>
+    <div class="sim-missionbar"><span>MISSION · TP SOINS INFIRMIERS</span><strong>ENFILAGE DES GANTS STÉRILES</strong><small>POINT DE VUE DU SOIGNANT · SALLE DE SOINS</small></div>
     <div class="sim-view" id="simView">
       <div class="sim-flash" id="simFlash"></div>
+      <div class="sim-scene-chip">● SIMULATION 3D ACTIVE</div>
       <div class="sim-dialog"><div class="sim-who" id="simWho">Encadrant</div><div class="sim-say" id="simSay"></div></div>
     </div>
     <div class="sim-panel"><div class="sim-q" id="simQ">Que fais-tu ?</div><div id="simOpts"></div></div>
-    <button class="ghost-btn" type="button" id="simSnd"></button>
+    <div class="sim-controls"><button class="ghost-btn" type="button" id="simSnd"></button><button class="ghost-btn" type="button" id="simVoice"></button></div>
     <button class="ghost-btn" type="button" id="simQuit">Quitter la simulation</button>`;
   const view = byId("simView");
   let stage = null;
@@ -10876,21 +10968,32 @@ function startSim() {
   stage.mode(SIMX.mode);
   const stageAct = stage.act;
   stage.act = name => { SND.act(name); return stageAct.call(stage, name); };
-  sim = { alive: true, idx: 0, mistakes: [], penalty: 0, hints: 0, patience: 100, busy: false, t0: Date.now(), stage, style: simStyle, L: simText(simStyle), tw: null, n1: false, n2: false, hinted: false, restartIdx: SIMX.steps.findIndex(s => s.id === (SIMX.restartId || "ouvrir")) };
+  let voiceEnabled = true;
+  try { voiceEnabled = localStorage.getItem("ish_sim_voice") !== "0"; } catch (e) { /* préférence indisponible */ }
+  sim = { alive: true, idx: 0, mistakes: [], penalty: 0, hints: 0, patience: 100, busy: false, t0: Date.now(), stage, style: simStyle, L: simText(simStyle), tw: null, speechPromise: Promise.resolve(), n1: false, n2: false, hinted: false, voiceEnabled, restartIdx: SIMX.steps.findIndex(s => s.id === (SIMX.restartId || "ouvrir")) };
   byId("simQuit").addEventListener("click", () => { stopSim(); renderSimLanding(); });
   const sndPaint = () => { byId("simSnd").textContent = SND.isOn() ? "🔊 Son : activé" : "🔇 Son : coupé"; };
   sndPaint();
   byId("simSnd").addEventListener("click", () => { SND.toggle(); sndPaint(); });
+  const voicePaint = () => { byId("simVoice").textContent = sim.voiceEnabled ? "🗣️ Voix de l'encadrant : activée" : "🔇 Voix de l'encadrant : coupée"; };
+  voicePaint();
+  byId("simVoice").addEventListener("click", () => {
+    sim.voiceEnabled = !sim.voiceEnabled;
+    try { localStorage.setItem("ish_sim_voice", sim.voiceEnabled ? "1" : "0"); } catch (e) { /* préférence indisponible */ }
+    if (!sim.voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+    voicePaint();
+    if (sim.voiceEnabled) simSay("Encadrant", sim.L.intro, "calm", sim.style === "dj" ? SIM_DJ_SPEECH.intro : sim.L.intro);
+  });
   byId("simHint").addEventListener("click", () => simHint(false));
   sim.timer = setInterval(simTick, 500);
   SND.start();
-  simSay("Encadrant", sim.L.intro, "calm");
+  simSay("Encadrant", sim.L.intro, "calm", sim.style === "dj" ? SIM_DJ_SPEECH.intro : sim.L.intro);
   sim.busy = true;
-  setTimeout(() => { if (sim && sim.alive) { sim.busy = false; simShowStep(); } }, Math.min(sim.L.intro.length * 22, 3600) + 900);
+  Promise.all([sleep(Math.min(sim.L.intro.length * 22, 3600) + 900), sim.speechPromise]).then(() => { if (sim && sim.alive) { sim.busy = false; simShowStep(); } });
   window.scrollTo(0, 0);
 }
 
-function simSay(who, text, mood) {
+function simSay(who, text, mood, spokenText) {
   if (!sim) return;
   const wEl = byId("simWho"), sEl = byId("simSay");
   if (!wEl || !sEl) return;
@@ -10898,6 +11001,20 @@ function simSay(who, text, mood) {
   let i = 0;
   if (who === "Encadrant") sim.stage.talk(Math.min(text.length * 22, 4200));
   if (mood) sim.stage.mood(mood);
+  if (who === "Encadrant" && sim.voiceEnabled && window.speechSynthesis && spokenText) {
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      utterance.lang = sim.style === "dj" ? "ar-MA" : "fr-FR";
+      utterance.rate = sim.style === "dj" ? 0.91 : 0.96;
+      utterance.pitch = 0.94; utterance.volume = 0.92;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const preferred = voices.find(v => sim.style === "dj" && /^ar[-_]?ma/i.test(v.lang)) || voices.find(v => sim.style === "dj" && /^ar/i.test(v.lang)) || voices.find(v => sim.style !== "dj" && /^fr/i.test(v.lang));
+      if (preferred) utterance.voice = preferred;
+      sim.speechPromise = new Promise(resolve => { utterance.onend = resolve; utterance.onerror = resolve; });
+      window.speechSynthesis.speak(utterance);
+    } catch (e) { /* la voix dépend des voix installées sur l'appareil */ }
+  }
   sim.tw = setInterval(() => { i += 2; sEl.textContent = text.slice(0, i); if (i >= text.length) clearInterval(sim.tw); }, 22);
 }
 const simFlash = () => { const f = byId("simFlash"); if (f) { f.classList.add("on"); setTimeout(() => f.classList.remove("on"), 450); } };
@@ -10908,10 +11025,12 @@ function simShowStep() {
   sim.n1 = sim.n2 = sim.hinted = false;
   sim.stage.cam(st.cam);
   byId("simStepLbl").textContent = `Étape ${sim.idx + 1}/${SIMX.steps.length}`;
-  simSay("Encadrant", st.say, "calm");
+  sim.busy = true;
+  simSay("Encadrant", st.say, "calm", sim.style === "dj" ? ((SIM_DJ_SPEECH.steps[st.id] || {}).say || st.say) : st.say);
   const order = shuffle(st.opts.map((_, i) => i));
   byId("simOpts").innerHTML = order.map(i => `<button class="opt" type="button" data-i="${i}">${esc(st.opts[i].t)}</button>`).join("");
   byId("simOpts").querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => simChoose(+b.dataset.i, b)));
+  Promise.all([sleep(Math.min(st.say.length * 22, 2600)), sim.speechPromise]).then(() => { if (sim && sim.alive) sim.busy = false; });
 }
 
 async function simChoose(i, btn) {
@@ -10922,9 +11041,11 @@ async function simChoose(i, btn) {
     btn.classList.add("right");
     SND.ok();
     sim.patience = 100;
-    simSay("Encadrant", pick(L.praise) + " " + st.ok, "happy");
+    const praise = pick(L.praise);
+    const spokenPraise = sim.style === "dj" ? pick(SIM_DJ_SPEECH.praise) + " " + ((SIM_DJ_SPEECH.steps[st.id] || {}).ok || st.ok) : praise + " " + st.ok;
+    simSay("Encadrant", praise + " " + st.ok, "happy", spokenPraise);
     const d = sim.stage.act(st.act || "none");
-    await sleep(Math.max(d, 1000) + 900);
+    await Promise.all([sleep(Math.max(d, 1000) + 900), my.speechPromise]);
     if (sim !== my || !my.alive) return;
     sim.idx++;
     sim.busy = false;
@@ -10938,9 +11059,11 @@ async function simChoose(i, btn) {
   sim.stage.shake(); simFlash();
   if (crit) SND.alarm(); else SND.bad();
   if (o.wrongAct) sim.stage.act(o.wrongAct);
-  simSay("Encadrant", pick(L.scold) + (crit ? " " + L.contam : " " + L.retry), "angry");
+  const scold = pick(L.scold);
+  const spokenWrong = sim.style === "dj" ? pick(SIM_DJ_SPEECH.scold) + " " + (crit ? SIM_DJ_SPEECH.contam : SIM_DJ_SPEECH.retry) : scold + (crit ? " " + L.contam : " " + L.retry);
+  simSay("Encadrant", scold + (crit ? " " + L.contam : " " + L.retry), "angry", spokenWrong);
   if (Math.random() < 0.6) setTimeout(() => { if (sim === my && my.alive && !byId("simWho").dataset.lock) { /* ambiance */ } }, 100);
-  await sleep(crit ? 3400 : 2200);
+  await Promise.all([sleep(crit ? 3400 : 2200), my.speechPromise]);
   if (sim !== my || !my.alive) return;
   if (o.wrongAct) sim.stage.act("inspect");
   if (crit) {
@@ -10961,7 +11084,7 @@ function simHint(auto) {
   const st = SIMX.steps[sim.idx];
   if (!sim.hinted) { sim.hints++; sim.hinted = true; }
   sim.patience = Math.max(sim.patience, 55);
-  simSay("Encadrant", sim.L.hint + " " + st.hint, "impatient");
+  simSay("Encadrant", sim.L.hint + " " + st.hint, "impatient", sim.style === "dj" ? SIM_DJ_SPEECH.hint + ((SIM_DJ_SPEECH.steps[st.id] || {}).hint || st.hint) : sim.L.hint + " " + st.hint);
 }
 
 function simTick() {
@@ -10971,8 +11094,8 @@ function simTick() {
   if (clock) clock.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
   if (!sim.busy) {
     sim.patience -= 1.1;
-    if (sim.patience < 60 && !sim.n1) { sim.n1 = true; simSay("Encadrant", pick(sim.L.nudge), "impatient"); }
-    if (sim.patience < 30 && !sim.n2) { sim.n2 = true; simSay("Encadrant", pick(sim.L.nudge), "angry"); }
+    if (sim.patience < 60 && !sim.n1) { sim.n1 = true; const n = pick(sim.L.nudge); simSay("Encadrant", n, "impatient", sim.style === "dj" ? pick(SIM_DJ_SPEECH.nudge) : n); }
+    if (sim.patience < 30 && !sim.n2) { sim.n2 = true; const n = pick(sim.L.nudge); simSay("Encadrant", n, "angry", sim.style === "dj" ? pick(SIM_DJ_SPEECH.nudge) : n); }
     if (sim.patience <= 0) simHint(true);
   }
   if (pat) { const p = Math.max(0, sim.patience); pat.style.width = p + "%"; pat.style.background = p > 60 ? "#18a36b" : p > 30 ? "#e0a020" : "#d9534f"; }
@@ -11013,6 +11136,10 @@ function simFinish() {
     <button class="ghost-btn" type="button" id="simBack">Retour aux simulations</button>`;
   addBackButton(inner, "Retour aux simulations", renderSimLanding);
   SND.fanfare(pct >= 70);
+  if (s.voiceEnabled && s.style === "dj" && window.speechSynthesis) {
+    const verdictIndex = pct >= 90 ? 0 : pct >= 70 ? 1 : pct >= 50 ? 2 : 3;
+    try { const u = new SpeechSynthesisUtterance(SIM_DJ_SPEECH.verdict[verdictIndex]); u.lang = "ar-MA"; u.rate = 0.92; u.pitch = 0.94; const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []; const v = vs.find(x => /^ar[-_]?ma/i.test(x.lang)) || vs.find(x => /^ar/i.test(x.lang)); if (v) u.voice = v; window.speechSynthesis.speak(u); } catch (e) { /* voix non disponible */ }
+  }
   byId("simRetry").addEventListener("click", renderSimBrief);
   if (SIMX.fiche) byId("simFiche").addEventListener("click", () => { setActiveNav("Stages"); renderStages(SIMX.fiche); }); else byId("simFiche").remove();
   byId("simBack").addEventListener("click", renderSimLanding);
