@@ -9938,10 +9938,13 @@ function makeGL(canvas) {
       vec3 base=uUseTex>.5?texture2D(uTex,vUv).rgb:uColor;
       vec3 n=normalize(vN);
       if(dot(n,uCam-vW)<0.0)n=-n;
-      float d=max(dot(n,normalize(uL)),0.0);
+      vec3 L=normalize(uL); vec3 V=normalize(uCam-vW); vec3 H=normalize(L+V);
+      float d=max(dot(n,L),0.0);
+      float spec=pow(max(dot(n,H),0.0),28.0)*0.13;
       float h=n.y*.5+.5;
-      vec3 amb=mix(vec3(.60,.64,.69),vec3(.98,.99,1.0),h);
-      vec3 col=mix(base*(amb*.76+vec3(d*.40)),base,uEmis);
+      vec3 amb=mix(vec3(.58,.63,.68),vec3(.99,1.0,1.0),h);
+      vec3 lit=base*(amb*.72+vec3(d*.43))+vec3(spec);
+      vec3 col=mix(lit,base,uEmis);
       float f=clamp((length(vW-uCam)-uFogN)/(uFogF-uFogN),0.0,1.0);
       col=mix(col,uFogC,f);
       gl_FragColor=vec4(col,uAlpha);}`;
@@ -10050,7 +10053,7 @@ function createStage(container) {
   const PI = Math.PI;
 
   // Textures
-  const tFloor = canvasTex(512, 430, (c, w, h) => { c.fillStyle = "#cfdbe1"; c.fillRect(0, 0, w, h); c.strokeStyle = "#b9c8d0"; c.lineWidth = 2; for (let i = 0; i <= 12; i++) { c.beginPath(); c.moveTo(i * w / 12, 0); c.lineTo(i * w / 12, h); c.stroke(); } for (let j = 0; j <= 10; j++) { c.beginPath(); c.moveTo(0, j * h / 10); c.lineTo(w, j * h / 10); c.stroke(); } });
+  const tFloor = canvasTex(768, 640, (c, w, h) => { c.fillStyle = "#cbd5da"; c.fillRect(0, 0, w, h); for(let y=0;y<h;y+=64){for(let x=0;x<w;x+=96){c.fillStyle=((x/96+y/64)%2===0)?"#d5dfe3":"#cbd6db";c.fillRect(x+1,y+1,94,62);}} c.strokeStyle="#aebdc5";c.lineWidth=2; for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*w/8,0);c.lineTo(i*w/8,h);c.stroke();} for(let j=0;j<=10;j++){c.beginPath();c.moveTo(0,j*h/10);c.lineTo(w,j*h/10);c.stroke();} c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=1;for(let i=0;i<1800;i++){const x=Math.random()*w,y=Math.random()*h;c.fillStyle=i%2?"rgba(255,255,255,.10)":"rgba(70,90,100,.035)";c.fillRect(x,y,1.5,1.5);}});
   const tSky = canvasTex(128, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#8fc7ee"); g.addColorStop(1, "#eaf6ff"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.arc(40, 70, 18, 0, 7); c.arc(62, 66, 22, 0, 7); c.arc(86, 72, 16, 0, 7); c.fill(); });
   const tClock = canvasTex(128, 128, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.strokeStyle = "#26384b"; c.lineWidth = 6; c.beginPath(); c.arc(64, 64, 56, 0, 7); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 28); c.moveTo(64, 64); c.lineTo(92, 74); c.stroke(); c.strokeStyle = "#d9534f"; c.lineWidth = 2; c.beginPath(); c.moveTo(64, 64); c.lineTo(40, 100); c.stroke(); });
   const tPoster = canvasTex(256, 340, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.fillStyle = "#159c94"; c.fillRect(0, 0, w, 70); c.fillStyle = "#fff"; c.font = "bold 26px sans-serif"; c.textAlign = "center"; c.fillText("HYGIÈNE", w / 2, 32); c.fillText("DES MAINS", w / 2, 60); c.fillStyle = "#26384b"; c.font = "bold 20px sans-serif"; ["Friction", "hydro-alcoolique", "avant chaque soin"].forEach((t, i) => c.fillText(t, w / 2, 120 + i * 30)); c.fillStyle = "#e9f3fb"; c.beginPath(); c.arc(w / 2, 245, 52, 0, 7); c.fill(); c.fillStyle = "#159c94"; c.fillRect(w / 2 - 8, 215, 16, 60); c.fillRect(w / 2 - 30, 237, 60, 16); });
@@ -10060,7 +10063,10 @@ function createStage(container) {
   drawEcg(0);
 
   // Salle
-  qd(world, 12, 10, tFloor, 0, 0.001, -1.5, { rot: [-PI / 2, 0, 0], emis: 0.55 });
+  // Finition murale : panneaux céramiques lavables et joints discrets.
+  const tWall = canvasTex(768, 384, (c,w,h)=>{c.fillStyle="#edf2f3";c.fillRect(0,0,w,h);for(let y=0;y<h;y+=96){for(let x=0;x<w;x+=128){c.fillStyle=((x/128+y/96)%2===0)?"#f4f7f7":"#eaf0f1";c.fillRect(x+1,y+1,126,94);}}c.strokeStyle="#d3dfe2";c.lineWidth=2;for(let x=0;x<=w;x+=128){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}for(let y=0;y<=h;y+=96){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}});
+  qd(world, 11.8, 2.85, tWall, 0, 1.72, -3.986);
+  qd(world, 12, 10, tFloor, 0, 0.001, -1.5, { rot: [-PI / 2, 0, 0], emis: 0.18 });
   bx(world, 12, 3.2, 0.1, 0xeaf2f2, 0, 1.6, -4.05);
   bx(world, 0.1, 3.2, 10, 0xe2edee, -5.05, 1.6, -1.5);
   bx(world, 0.1, 3.2, 10, 0xe2edee, 5.05, 1.6, -1.5);
@@ -10113,6 +10119,35 @@ function createStage(container) {
     bx(gantsRoom, 1.15, 0.045, 0.62, 0xfafcff, x, 3.13, z, {emis:0.95});
     bx(gantsRoom, 1.05, 0.012, 0.52, 0xd9f2f2, x, 3.095, z, {emis:0.9});
   });
+  // Mobilier et dispositifs complémentaires : évier clinique, chariot inox, rails et roulettes.
+  // Évier mural avec robinet col-de-cygne et distributeur de savon.
+  bx(gantsRoom,0.82,0.10,0.48,0xb9c7ce,4.30,0.92,-2.05);
+  bx(gantsRoom,0.70,0.055,0.36,0xe8eef0,4.30,0.99,-2.05);
+  bx(gantsRoom,0.40,0.018,0.20,0x9eafb8,4.30,1.025,-2.05);
+  cy(gantsRoom,0.018,0.018,0.22,0x8799a2,4.30,1.12,-2.16,{rot:[Math.PI/2,0,0]},14);
+  cy(gantsRoom,0.018,0.018,0.11,0x8799a2,4.30,1.22,-2.06,{rot:[0,0,Math.PI/2]},14);
+  bx(gantsRoom,0.18,0.28,0.10,0xf9fbfc,4.82,1.62,-2.05);
+  bx(gantsRoom,0.12,0.045,0.035,0x159c94,4.82,1.48,-1.99);
+  // Chariot de soins inox à deux plateaux, tiroirs et quatre roulettes.
+  bx(gantsRoom,0.92,0.055,0.56,0xb8c5cc,-0.95,0.91,0.65);
+  bx(gantsRoom,0.90,0.045,0.54,0xe9eef0,-0.95,0.48,0.65);
+  [-1.34,-0.56].forEach(x=>[-0.48,0.48].forEach(z=>{cy(gantsRoom,0.035,0.035,0.10,0x7f8f98,x,0.28,0.65+z,{rot:[Math.PI/2,0,0]},12);cy(gantsRoom,0.018,0.018,0.035,0x303c43,x,0.21,0.65+z,{rot:[Math.PI/2,0,0]},12);}));
+  bx(gantsRoom,0.72,0.22,0.045,0xdce5e9,-0.95,0.69,0.37);
+  bx(gantsRoom,0.68,0.018,0.012,0x9eacb3,-0.95,0.69,0.342);
+  [-1.18,-0.72].forEach(x=>bx(gantsRoom,0.10,0.018,0.02,0x84949c,x,0.69,0.31));
+  // Flacons et consommables sur le plateau.
+  cy(gantsRoom,0.055,0.055,0.16,0xf4f7f8,-1.18,1.02,0.55,{alpha:0.96},18);
+  cy(gantsRoom,0.045,0.045,0.045,0x159c94,-1.18,1.12,0.55,{},16);
+  cy(gantsRoom,0.045,0.045,0.13,0xf8fbfc,-0.88,1.00,0.55,{},18);
+  bx(gantsRoom,0.18,0.025,0.12,0xeaf2f5,-0.55,0.96,0.70);
+  // Rail mural, prise électrique et interrupteur d'éclairage.
+  bx(gantsRoom,1.35,0.035,0.055,0x9eacb3,1.75,2.22,-3.91);
+  bx(gantsRoom,0.16,0.12,0.025,0xfafcfd,2.25,1.95,-3.89);
+  bx(gantsRoom,0.045,0.07,0.018,0x159c94,2.25,1.95,-3.86);
+  // Poubelle à pédale et pédale métallique.
+  bx(gantsRoom,0.38,0.48,0.38,0xcbd4d8,2.75,0.30,0.95);
+  bx(gantsRoom,0.40,0.045,0.40,0x8b989e,2.75,0.56,0.95);
+  bx(gantsRoom,0.18,0.025,0.08,0x65747b,2.75,0.08,1.18);
   // Signalétique de la salle.
   const tRoomSign = canvasTex(256, 96, (c,w,h) => {
     c.fillStyle="#f8fbfc"; c.fillRect(0,0,w,h); c.fillStyle="#12385a"; c.font="bold 25px sans-serif"; c.textAlign="center";
@@ -10162,10 +10197,10 @@ function createStage(container) {
   function hand(side) {
     const h = Ngrp(), skin = 0xe0ac84, parts = [];
     const part = n => { parts.push(n); return n; };
-    attach(h, part(Nbox(0.08, 0.022, 0.09, skin)));
-    [-0.027, -0.009, 0.009, 0.027].forEach((x, i) => { const l = [0.052, 0.064, 0.06, 0.05][i]; attach(h, part(place(Ncyl(0.0088, 0.0078, l, skin, { rot: [PI / 2, 0, 0] }, 8), x, 0, -0.045 - l / 2))); });
-    attach(h, part(place(Ncyl(0.0095, 0.0085, 0.05, skin, { rot: [PI / 2, side * 0.6, 0] }, 8), side * 0.05, 0, -0.04)));
-    attach(h, part(place(Ncyl(0.034, 0.034, 0.16, skin, { rot: [PI / 2, 0, 0] }, 12), 0, 0, 0.12)));
+    const palm = Nsph(0.052, skin, { scl:[1.02,0.34,1.12] }); attach(h, part(place(palm,0,0,-0.005)));
+    [-0.027, -0.009, 0.009, 0.027].forEach((x, i) => { const l = [0.052, 0.064, 0.06, 0.05][i]; const finger=place(Ncyl(0.0095,0.0082,l,skin,{rot:[PI/2,0,0]},12),x,0,-0.035-l/2); attach(h,part(finger)); attach(h,part(place(Nsph(0.009,skin,{scl:[1,0.92,1]}),x,0,-0.035-l))); });
+    const thumb=place(Ncyl(0.011,0.009,0.058,skin,{rot:[PI/2,side*0.58,0]},12),side*0.05,0,-0.045); attach(h,part(thumb));
+    attach(h, part(place(Nsph(0.034,skin,{scl:[1,0.85,1.4]}),0,0,0.12)));
     attach(h, place(Ncyl(0.047, 0.05, 0.34, 0xffffff, { rot: [PI / 2, 0, 0] }, 12), 0, 0, 0.37));
     const cuff = attach(h, place(Ncyl(0.043, 0.043, 0.03, 0x6db3dc, { rot: [PI / 2, 0, 0] }, 12), 0, 0, 0.065)); cuff.vis = false;
     return { n: h, parts, cuff, tp: [side * 0.17, -0.27, -0.55], tr: [0.35, -side * 0.12, 0], gloved: false };
@@ -10575,9 +10610,10 @@ const SND = (() => {
       oddTimer = setTimeout(() => {
         if (!live || !on || !ctx) return;
         const t = T(), r = Math.random();
-        if (r < 0.4) { tone(659, t, 0.4, 0.05, "sine", far); tone(880, t + 0.2, 0.55, 0.05, "sine", far); }
-        else if (r < 0.75) { tone(2400, t, 0.07, 0.03, "square", far); tone(2400, t + 0.16, 0.07, 0.03, "square", far); }
-        else { tone(1568, t, 0.8, 0.035, "sine", far); }
+        if (r < 0.28) { tone(659, t, 0.4, 0.035, "sine", far); tone(880, t + 0.2, 0.5, 0.03, "sine", far); }
+        else if (r < 0.52) { tone(2400, t, 0.07, 0.025, "square", far); tone(2400, t + 0.16, 0.07, 0.025, "square", far); }
+        else if (r < 0.78) { hiss(t, 1.8, 0.018, "bandpass", 420, 0.6, 950, far); hiss(t+0.25, 1.3, 0.012, "lowpass", 180, 0.8, 420, far); }
+        else { tone(1568, t, 0.65, 0.025, "sine", far); }
         odd();
       }, 11000 + Math.random() * 13000);
     };
@@ -10733,7 +10769,7 @@ const PANS_TEXT = {
   }
 };
 const SIM_GANTS = { mode: "gants", key: "sim_gants", title: "Enfilage des gants stériles", fiche: "SI-015", steps: SIM_STEPS, memo: SIM_MEMO, text: null,
-  situation: "Mise en situation : un patient doit avoir un sondage vésical. Votre encadrant vous observe." };
+  situation: "Mise en situation : vous préparez un geste aseptique nécessitant des gants stériles. Vous êtes dans une salle de soins hospitalière." };
 const SIM_PANS = { mode: "pans", key: "sim_pans", title: "Pansement stérile", fiche: "SI-012", steps: PANS_STEPS, memo: PANS_MEMO, text: PANS_TEXT,
   situation: "Mise en situation : un patient a une plaie au bras à panser. Votre encadrant vous observe." };
 // ===== SIMULATIONS : ECG et INJECTION INTRAMUSCULAIRE =====
@@ -10861,7 +10897,6 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function stopSim() {
   SND.stop();
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* voix indisponible */ }
   if (sim) { sim.alive = false; clearInterval(sim.timer); clearInterval(sim.tw); try { sim.stage.stop(); } catch (e) { /* ignoré */ } sim = null; }
 }
 
@@ -10873,14 +10908,14 @@ function renderSimLanding() {
     <div class="page-heading">
       <div class="eyebrow">ESPACE PÉDAGOGIQUE</div>
       <h1>TP Simulation</h1>
-      <p>Entraînez-vous aux gestes de soins en conditions proches du réel, avec votre encadrant.</p>
+      <p>Entraînez-vous aux gestes de soins dans un environnement clinique immersif avec ambiance sonore hospitalière.</p>
     </div>
     <h3 class="res-head">Simulations disponibles</h3>
     <div class="list">
       <button class="list-row" type="button" id="simGants">
         <span class="fiche-num">${ico("syringe")}</span>
         <span class="list-main"><span class="list-title">Enfilage des gants stériles</span>
-        <span class="list-sub">Salle de soins en 3D · 14 étapes · encadrant exigeant${b !== null ? " · Meilleur score : " + b + "%" : ""}</span></span>
+        <span class="list-sub">Salle de soins 3D détaillée · 14 étapes · ambiance hospitalière${b !== null ? " · Meilleur score : " + b + "%" : ""}</span></span>
         <span class="list-arrow">›</span></button>
       <div class="list-row sim-soon"><span class="fiche-num">${ico("hospital")}</span><span class="list-main"><span class="list-title">Sondage vésical</span><span class="list-sub">Bientôt disponible</span></span></div>
       <button class="list-row" type="button" id="simPans">
@@ -10904,7 +10939,6 @@ function renderSimLanding() {
 
 function renderSimBrief() {
   stopSim();
-  if (SIMX.mode === "gants") simStyle = "dj";
   const inner = byId("innerPage");
   inner.innerHTML = `
     <div class="page-heading">
@@ -10920,22 +10954,19 @@ function renderSimBrief() {
       <summary>Comment ça marche</summary>
       <div class="help-body">${ul([
         "Vous êtes dans la salle de soins. À chaque étape, choisissez la bonne action.",
-        "L'encadrant vous met la pression : sa <strong>patience</strong> baisse si vous hésitez trop.",
+        "Suivez les consignes affichées et observez attentivement le matériel avant chaque action.",
         "Une faute grave (contamination) vous oblige à reprendre avec une nouvelle paire.",
         "À la fin, vous voyez toutes vos erreurs et votre score."
       ])}</div>
     </details>
-    <div class="seg-label">Style de l'encadrant :</div>
-    <div class="seg" id="simStyleSeg">
-      <button type="button" class="seg-btn" data-st="fr">Français</button>
-      <button type="button" class="seg-btn" data-st="dj">Darija</button>
-    </div>
+    ${SIMX.mode === "gants" ? "" : `<div class="seg-label">Style de l'encadrant :</div><div class="seg" id="simStyleSeg"><button type="button" class="seg-btn" data-st="fr">Français</button><button type="button" class="seg-btn" data-st="dj">Darija</button></div>`}
     <button class="primary-btn" type="button" id="simStart">Commencer la simulation</button>
     <div class="bottom-footer">ISPITS STUDENTS HUB · TP Simulation</div>`;
   addBackButton(inner, "Retour aux simulations", renderSimLanding);
-  const paint = () => inner.querySelectorAll("[data-st]").forEach(b => b.classList.toggle("active", b.dataset.st === simStyle));
-  inner.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => { simStyle = b.dataset.st; paint(); }));
-  paint();
+  if (SIMX.mode !== "gants") {
+    const paint=()=>inner.querySelectorAll("[data-st]").forEach(b=>b.classList.toggle("active",b.dataset.st===simStyle));
+    inner.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{simStyle=b.dataset.st;paint();})); paint();
+  }
   byId("simStart").addEventListener("click", startSim);
   window.scrollTo(0, 0);
 }
@@ -10946,19 +10977,20 @@ function startSim() {
   inner.innerHTML = `
     <div class="sim-hud">
       <span id="simStepLbl">Étape 1/${SIMX.steps.length}</span><span id="simClock">00:00</span>
-      <div class="sim-pat" title="Patience de l'encadrant"><span id="simPat"></span></div>
+      ${SIMX.mode === "gants" ? "" : `<div class="sim-pat" title="Patience de l'encadrant"><span id="simPat"></span></div>`}
       <button class="ghost-btn sim-hintbtn" type="button" id="simHint">Indice</button>
     </div>
-    <div class="sim-missionbar"><span>MISSION · TP SOINS INFIRMIERS</span><strong>ENFILAGE DES GANTS STÉRILES</strong><small>POINT DE VUE DU SOIGNANT · SALLE DE SOINS</small></div>
+    <div class="sim-missionbar"><span>MISSION · TP SOINS INFIRMIERS</span><strong>${esc(SIMX.title.toUpperCase())}</strong><small>POINT DE VUE DU SOIGNANT · SALLE DE SOINS</small></div>
     <div class="sim-view" id="simView">
       <div class="sim-flash" id="simFlash"></div>
-      <div class="sim-scene-chip">● SIMULATION 3D ACTIVE</div>
-      <div class="sim-dialog"><div class="sim-who" id="simWho">Encadrant</div><div class="sim-say" id="simSay"></div></div>
+      <div class="sim-scene-chip">● ENVIRONNEMENT CLINIQUE 3D</div>
+      ${SIMX.mode === "gants" ? "" : `<div class="sim-dialog"><div class="sim-who" id="simWho">Encadrant</div><div class="sim-say" id="simSay"></div></div>`}
     </div>
     <div class="sim-panel"><div class="sim-q" id="simQ">Que fais-tu ?</div><div id="simOpts"></div></div>
-    <div class="sim-controls"><button class="ghost-btn" type="button" id="simSnd"></button><button class="ghost-btn" type="button" id="simVoice"></button></div>
+    <div class="sim-controls"><button class="ghost-btn" type="button" id="simSnd"></button>${SIMX.mode === "gants" ? `<span class="sim-audio-note">Ambiance hospitalière et sons des gestes uniquement</span>` : `<button class="ghost-btn" type="button" id="simVoice"></button>`}</div>
     <button class="ghost-btn" type="button" id="simQuit">Quitter la simulation</button>`;
   const view = byId("simView");
+  inner.classList.toggle("sim-gants-silent", SIMX.mode === "gants");
   let stage = null;
   try { stage = createStage(view); } catch (e) { stage = null; }
   if (!stage) {
@@ -10968,55 +11000,40 @@ function startSim() {
   stage.mode(SIMX.mode);
   const stageAct = stage.act;
   stage.act = name => { SND.act(name); return stageAct.call(stage, name); };
-  let voiceEnabled = true;
-  try { voiceEnabled = localStorage.getItem("ish_sim_voice") !== "0"; } catch (e) { /* préférence indisponible */ }
+  let voiceEnabled = SIMX.mode !== "gants";
+  try { voiceEnabled = SIMX.mode === "gants" ? false : localStorage.getItem("ish_sim_voice") !== "0"; } catch (e) { /* préférence indisponible */ }
   sim = { alive: true, idx: 0, mistakes: [], penalty: 0, hints: 0, patience: 100, busy: false, t0: Date.now(), stage, style: simStyle, L: simText(simStyle), tw: null, speechPromise: Promise.resolve(), n1: false, n2: false, hinted: false, voiceEnabled, restartIdx: SIMX.steps.findIndex(s => s.id === (SIMX.restartId || "ouvrir")) };
   byId("simQuit").addEventListener("click", () => { stopSim(); renderSimLanding(); });
-  const sndPaint = () => { byId("simSnd").textContent = SND.isOn() ? "🔊 Son : activé" : "🔇 Son : coupé"; };
+  const sndPaint = () => { byId("simSnd").textContent = SND.isOn() ? "🔊 Ambiance hospitalière : activée" : "🔇 Ambiance hospitalière : coupée"; };
   sndPaint();
   byId("simSnd").addEventListener("click", () => { SND.toggle(); sndPaint(); });
-  const voicePaint = () => { byId("simVoice").textContent = sim.voiceEnabled ? "🗣️ Voix de l'encadrant : activée" : "🔇 Voix de l'encadrant : coupée"; };
-  voicePaint();
-  byId("simVoice").addEventListener("click", () => {
-    sim.voiceEnabled = !sim.voiceEnabled;
-    try { localStorage.setItem("ish_sim_voice", sim.voiceEnabled ? "1" : "0"); } catch (e) { /* préférence indisponible */ }
-    if (!sim.voiceEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+  if (SIMX.mode !== "gants") {
+    const voicePaint=()=>{const v=byId("simVoice");if(v)v.textContent=sim.voiceEnabled?"🗣️ Voix de l'encadrant : activée":"🔇 Voix de l'encadrant : coupée";};
     voicePaint();
-    if (sim.voiceEnabled) simSay("Encadrant", sim.L.intro, "calm", sim.style === "dj" ? SIM_DJ_SPEECH.intro : sim.L.intro);
-  });
+    byId("simVoice").addEventListener("click",()=>{sim.voiceEnabled=!sim.voiceEnabled;try{localStorage.setItem("ish_sim_voice",sim.voiceEnabled?"1":"0");}catch(e){}if(!sim.voiceEnabled&&window.speechSynthesis)window.speechSynthesis.cancel();voicePaint();});
+  }
   byId("simHint").addEventListener("click", () => simHint(false));
   sim.timer = setInterval(simTick, 500);
   SND.start();
-  simSay("Encadrant", sim.L.intro, "calm", sim.style === "dj" ? SIM_DJ_SPEECH.intro : sim.L.intro);
-  sim.busy = true;
-  Promise.all([sleep(Math.min(sim.L.intro.length * 22, 3600) + 900), sim.speechPromise]).then(() => { if (sim && sim.alive) { sim.busy = false; simShowStep(); } });
+  if (SIMX.mode !== "gants") simSay("Encadrant",sim.L.intro,"calm",sim.style === "dj" ? SIM_DJ_SPEECH.intro : sim.L.intro);
+  sim.busy = false;
+  simShowStep();
   window.scrollTo(0, 0);
 }
 
 function simSay(who, text, mood, spokenText) {
   if (!sim) return;
-  const wEl = byId("simWho"), sEl = byId("simSay");
-  if (!wEl || !sEl) return;
-  wEl.textContent = who; sEl.textContent = ""; clearInterval(sim.tw);
-  let i = 0;
-  if (who === "Encadrant") sim.stage.talk(Math.min(text.length * 22, 4200));
-  if (mood) sim.stage.mood(mood);
-  if (who === "Encadrant" && sim.voiceEnabled && window.speechSynthesis && spokenText) {
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(spokenText);
-      utterance.lang = sim.style === "dj" ? "ar-MA" : "fr-FR";
-      utterance.rate = sim.style === "dj" ? 0.91 : 0.96;
-      utterance.pitch = 0.94; utterance.volume = 0.92;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      const preferred = voices.find(v => sim.style === "dj" && /^ar[-_]?ma/i.test(v.lang)) || voices.find(v => sim.style === "dj" && /^ar/i.test(v.lang)) || voices.find(v => sim.style !== "dj" && /^fr/i.test(v.lang));
-      if (preferred) utterance.voice = preferred;
-      sim.speechPromise = new Promise(resolve => { utterance.onend = resolve; utterance.onerror = resolve; });
-      window.speechSynthesis.speak(utterance);
-    } catch (e) { /* la voix dépend des voix installées sur l'appareil */ }
+  if (SIMX.mode === "gants") {
+    const q = byId("simQ"); if (q && text) q.textContent = text;
+    if (mood) sim.stage.mood(mood);
+    sim.speechPromise = Promise.resolve();
+    return;
   }
-  sim.tw = setInterval(() => { i += 2; sEl.textContent = text.slice(0, i); if (i >= text.length) clearInterval(sim.tw); }, 22);
+  const wEl=byId("simWho"),sEl=byId("simSay");
+  if(wEl&&sEl){wEl.textContent=who;sEl.textContent="";clearInterval(sim.tw);let i=0;if(who==="Encadrant")sim.stage.talk(Math.min(text.length*22,4200));if(mood)sim.stage.mood(mood);sim.tw=setInterval(()=>{i+=2;sEl.textContent=text.slice(0,i);if(i>=text.length)clearInterval(sim.tw);},22);}
+  if(who==="Encadrant"&&sim.voiceEnabled&&window.speechSynthesis&&spokenText){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spokenText);u.lang=sim.style==="dj"?"ar-MA":"fr-FR";u.rate=sim.style==="dj"?.91:.96;u.pitch=.94;u.volume=.92;const vs=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];const v=vs.find(x=>sim.style==="dj"&&/^ar[-_]?ma/i.test(x.lang))||vs.find(x=>sim.style==="dj"&&/^ar/i.test(x.lang))||vs.find(x=>sim.style!=="dj"&&/^fr/i.test(x.lang));if(v)u.voice=v;sim.speechPromise=new Promise(resolve=>{u.onend=resolve;u.onerror=resolve;});window.speechSynthesis.speak(u);}catch(e){}}
 }
+
 const simFlash = () => { const f = byId("simFlash"); if (f) { f.classList.add("on"); setTimeout(() => f.classList.remove("on"), 450); } };
 
 function simShowStep() {
@@ -11026,11 +11043,13 @@ function simShowStep() {
   sim.stage.cam(st.cam);
   byId("simStepLbl").textContent = `Étape ${sim.idx + 1}/${SIMX.steps.length}`;
   sim.busy = true;
-  simSay("Encadrant", st.say, "calm", sim.style === "dj" ? ((SIM_DJ_SPEECH.steps[st.id] || {}).say || st.say) : st.say);
+  if (SIMX.mode === "gants") simSay("Consigne", st.say, "calm");
+  else simSay("Encadrant", st.say, "calm", sim.style === "dj" ? ((SIM_DJ_SPEECH.steps[st.id] || {}).say || st.say) : st.say);
   const order = shuffle(st.opts.map((_, i) => i));
   byId("simOpts").innerHTML = order.map(i => `<button class="opt" type="button" data-i="${i}">${esc(st.opts[i].t)}</button>`).join("");
   byId("simOpts").querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => simChoose(+b.dataset.i, b)));
-  Promise.all([sleep(Math.min(st.say.length * 22, 2600)), sim.speechPromise]).then(() => { if (sim && sim.alive) sim.busy = false; });
+  if (SIMX.mode === "gants") sim.busy = false;
+  else Promise.all([sleep(Math.min(st.say.length * 22, 2600)),sim.speechPromise]).then(()=>{if(sim&&sim.alive)sim.busy=false;});
 }
 
 async function simChoose(i, btn) {
@@ -11041,11 +11060,10 @@ async function simChoose(i, btn) {
     btn.classList.add("right");
     SND.ok();
     sim.patience = 100;
-    const praise = pick(L.praise);
-    const spokenPraise = sim.style === "dj" ? pick(SIM_DJ_SPEECH.praise) + " " + ((SIM_DJ_SPEECH.steps[st.id] || {}).ok || st.ok) : praise + " " + st.ok;
-    simSay("Encadrant", praise + " " + st.ok, "happy", spokenPraise);
+    if (SIMX.mode === "gants") simSay("Retour pédagogique", "Correct. " + st.ok, "happy");
+    else { const praise=pick(L.praise); const spoken=sim.style==="dj"?pick(SIM_DJ_SPEECH.praise)+" "+((SIM_DJ_SPEECH.steps[st.id]||{}).ok||st.ok):praise+" "+st.ok; simSay("Encadrant",praise+" "+st.ok,"happy",spoken); }
     const d = sim.stage.act(st.act || "none");
-    await Promise.all([sleep(Math.max(d, 1000) + 900), my.speechPromise]);
+    await (SIMX.mode === "gants" ? sleep(Math.max(d,850)) : Promise.all([sleep(Math.max(d,1000)+900),my.speechPromise]));
     if (sim !== my || !my.alive) return;
     sim.idx++;
     sim.busy = false;
@@ -11059,11 +11077,9 @@ async function simChoose(i, btn) {
   sim.stage.shake(); simFlash();
   if (crit) SND.alarm(); else SND.bad();
   if (o.wrongAct) sim.stage.act(o.wrongAct);
-  const scold = pick(L.scold);
-  const spokenWrong = sim.style === "dj" ? pick(SIM_DJ_SPEECH.scold) + " " + (crit ? SIM_DJ_SPEECH.contam : SIM_DJ_SPEECH.retry) : scold + (crit ? " " + L.contam : " " + L.retry);
-  simSay("Encadrant", scold + (crit ? " " + L.contam : " " + L.retry), "angry", spokenWrong);
-  if (Math.random() < 0.6) setTimeout(() => { if (sim === my && my.alive && !byId("simWho").dataset.lock) { /* ambiance */ } }, 100);
-  await Promise.all([sleep(crit ? 3400 : 2200), my.speechPromise]);
+  if (SIMX.mode === "gants") simSay("Correction", (crit ? "Contamination : " : "Action incorrecte : ") + (o.err || "Réessayez en respectant les règles d'asepsie."), "angry");
+  else { const scold=pick(L.scold); const spoken=sim.style==="dj"?pick(SIM_DJ_SPEECH.scold)+" "+(crit?SIM_DJ_SPEECH.contam:SIM_DJ_SPEECH.retry):scold+(crit?" "+L.contam:" "+L.retry); simSay("Encadrant",scold+(crit?" "+L.contam:" "+L.retry),"angry",spoken); }
+  await (SIMX.mode === "gants" ? sleep(crit?2600:1800) : Promise.all([sleep(crit?3400:2200),my.speechPromise]));
   if (sim !== my || !my.alive) return;
   if (o.wrongAct) sim.stage.act("inspect");
   if (crit) {
@@ -11084,7 +11100,8 @@ function simHint(auto) {
   const st = SIMX.steps[sim.idx];
   if (!sim.hinted) { sim.hints++; sim.hinted = true; }
   sim.patience = Math.max(sim.patience, 55);
-  simSay("Encadrant", sim.L.hint + " " + st.hint, "impatient", sim.style === "dj" ? SIM_DJ_SPEECH.hint + ((SIM_DJ_SPEECH.steps[st.id] || {}).hint || st.hint) : sim.L.hint + " " + st.hint);
+  if (SIMX.mode === "gants") simSay("Indice", st.hint, "calm");
+  else simSay("Encadrant", sim.L.hint + " " + st.hint, "impatient", sim.style === "dj" ? SIM_DJ_SPEECH.hint + ((SIM_DJ_SPEECH.steps[st.id] || {}).hint || st.hint) : sim.L.hint + " " + st.hint);
 }
 
 function simTick() {
@@ -11092,13 +11109,10 @@ function simTick() {
   const s = Math.floor((Date.now() - sim.t0) / 1000);
   const clock = byId("simClock"), pat = byId("simPat");
   if (clock) clock.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  if (!sim.busy) {
-    sim.patience -= 1.1;
-    if (sim.patience < 60 && !sim.n1) { sim.n1 = true; const n = pick(sim.L.nudge); simSay("Encadrant", n, "impatient", sim.style === "dj" ? pick(SIM_DJ_SPEECH.nudge) : n); }
-    if (sim.patience < 30 && !sim.n2) { sim.n2 = true; const n = pick(sim.L.nudge); simSay("Encadrant", n, "angry", sim.style === "dj" ? pick(SIM_DJ_SPEECH.nudge) : n); }
-    if (sim.patience <= 0) simHint(true);
+  if (SIMX.mode !== "gants") {
+    if (!sim.busy) { sim.patience-=1.1; if(sim.patience<60&&!sim.n1){sim.n1=true;const n=pick(sim.L.nudge);simSay("Encadrant",n,"impatient",sim.style==="dj"?pick(SIM_DJ_SPEECH.nudge):n);} if(sim.patience<30&&!sim.n2){sim.n2=true;const n=pick(sim.L.nudge);simSay("Encadrant",n,"angry",sim.style==="dj"?pick(SIM_DJ_SPEECH.nudge):n);} if(sim.patience<=0)simHint(true); }
+    const pat=byId("simPat"); if(pat){const v=Math.max(0,sim.patience);pat.style.width=v+"%";pat.style.background=v>60?"#18a36b":v>30?"#e0a020":"#d9534f";}
   }
-  if (pat) { const p = Math.max(0, sim.patience); pat.style.width = p + "%"; pat.style.background = p > 60 ? "#18a36b" : p > 30 ? "#e0a020" : "#d9534f"; }
 }
 
 function simFinish() {
@@ -11121,7 +11135,7 @@ function simFinish() {
       </svg>
       <div class="score-line">${mistakes.length} erreur${mistakes.length > 1 ? "s" : ""} · ${hints} indice${hints > 1 ? "s" : ""} · ${mm}</div>
     </div>
-    <div class="sim-verdict"><div class="sim-who">Encadrant</div><div class="sim-say">${esc(L.verdict(pct))}</div></div>
+    <div class="sim-verdict"><div class="sim-who">BILAN DE LA SIMULATION</div><div class="sim-say">${esc(L.verdict(pct))}</div></div>
     ${mistakes.length
       ? `<h3 class="res-head">Vos erreurs (${mistakes.length})</h3>` + mistakes.map(m => `
         <div class="err-card">
@@ -11136,10 +11150,7 @@ function simFinish() {
     <button class="ghost-btn" type="button" id="simBack">Retour aux simulations</button>`;
   addBackButton(inner, "Retour aux simulations", renderSimLanding);
   SND.fanfare(pct >= 70);
-  if (s.voiceEnabled && s.style === "dj" && window.speechSynthesis) {
-    const verdictIndex = pct >= 90 ? 0 : pct >= 70 ? 1 : pct >= 50 ? 2 : 3;
-    try { const u = new SpeechSynthesisUtterance(SIM_DJ_SPEECH.verdict[verdictIndex]); u.lang = "ar-MA"; u.rate = 0.92; u.pitch = 0.94; const vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []; const v = vs.find(x => /^ar[-_]?ma/i.test(x.lang)) || vs.find(x => /^ar/i.test(x.lang)); if (v) u.voice = v; window.speechSynthesis.speak(u); } catch (e) { /* voix non disponible */ }
-  }
+  if (SIMX.mode !== "gants" && s.voiceEnabled && s.style === "dj" && window.speechSynthesis) { const vi=pct>=90?0:pct>=70?1:pct>=50?2:3; try{const u=new SpeechSynthesisUtterance(SIM_DJ_SPEECH.verdict[vi]);u.lang="ar-MA";u.rate=.92;u.pitch=.94;const vs=window.speechSynthesis.getVoices?window.speechSynthesis.getVoices():[];const v=vs.find(x=>/^ar[-_]?ma/i.test(x.lang))||vs.find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;window.speechSynthesis.speak(u);}catch(e){}}
   byId("simRetry").addEventListener("click", renderSimBrief);
   if (SIMX.fiche) byId("simFiche").addEventListener("click", () => { setActiveNav("Stages"); renderStages(SIMX.fiche); }); else byId("simFiche").remove();
   byId("simBack").addEventListener("click", renderSimLanding);
@@ -13523,3 +13534,15 @@ initializeApp();
 
 </body>
 </html>
+
+<style id="sim-v24-realism-audio-only">
+/* V24 — amélioration ciblée de la simulation, sans toucher au reste de la plateforme */
+.sim-gants-silent .sim-dialog{display:none!important}
+.sim-gants-silent .sim-scene-chip{top:12px;bottom:auto;left:12px;background:rgba(12,30,43,.68);border:1px solid rgba(255,255,255,.18);letter-spacing:.8px}
+.sim-gants-silent .sim-view{overflow:hidden;background:#dce5e8;border-radius:16px;box-shadow:0 18px 44px rgba(10,30,48,.22)}
+.sim-gants-silent .sim-view canvas{filter:saturate(.94) contrast(1.035)}
+.sim-gants-silent .sim-controls{display:flex;align-items:center;gap:12px;grid-template-columns:none}
+.sim-gants-silent .sim-audio-note{font-size:12px;color:var(--muted);line-height:1.4}
+.sim-gants-silent .sim-hud{box-shadow:0 5px 18px rgba(14,39,64,.08)}
+@media(max-width:600px){.sim-gants-silent .sim-view{aspect-ratio:1.05/1;min-height:330px}.sim-gants-silent .sim-audio-note{font-size:11px}}
+</style>
