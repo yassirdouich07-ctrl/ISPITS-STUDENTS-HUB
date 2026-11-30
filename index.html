@@ -3913,8 +3913,15 @@ async function showDashboard(user) {
     document.getElementById("roleRetry")?.addEventListener("click", () => showDashboard(user));
     return;
   }
+  // The URL selects the workspace; database approval alone never redirects a student link.
+  // Only an explicitly approved teacher account may enter the teacher workspace.
   const teacherLinkRequested = new URLSearchParams(location.search).get("espace") === "enseignant";
-  currentRole = isAdmin ? "admin" : teacherResult.data ? "teacher" : teacherLinkRequested ? "teacher-applicant" : "student";
+  const teacherApproved = !!teacherResult.data && ["approved", "active"].includes(String(teacherResult.data.status || "").toLowerCase());
+  currentRole = isAdmin
+    ? "admin"
+    : teacherLinkRequested
+      ? (teacherApproved ? "teacher" : "teacher-applicant")
+      : "student";
   document.body.classList.toggle("teacher-mode", currentRole === "teacher" || currentRole === "teacher-applicant");
   const logoSub = document.querySelector("#topLogo .logo-sub");
   if (logoSub) logoSub.textContent = currentRole === "teacher" || currentRole === "teacher-applicant" ? "ESPACE ENSEIGNANT" : currentRole === "admin" ? "ADMINISTRATION" : "ESPACE ÉTUDIANT";
@@ -4583,6 +4590,12 @@ async function teacherOpenAdmin() {
 document.getElementById("teacherAdminBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenAdmin();});
 
 function openPage(pageName, arg) {
+  if (pageName === "Espace Enseignant" && currentRole !== "teacher" && currentRole !== "teacher-applicant") {
+    try { if (currentUser) localStorage.removeItem(routeKey(currentUser)); } catch (e) { /* stockage indisponible */ }
+    showToast("Cet espace réservé aux enseignants. Utilisez votre espace étudiant.");
+    showHome();
+    return;
+  }
   if ((currentRole === "teacher" || currentRole === "teacher-applicant") && pageName !== "Espace Enseignant") { teacherOpenPortal(); return; }
   if (rubBlocked(pageName)) { showToast("Cette rubrique est temporairement indisponible."); pageName = "Accueil"; }
   saveCurrentRoute(pageName, arg);
