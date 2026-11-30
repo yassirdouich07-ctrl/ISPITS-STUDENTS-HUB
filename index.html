@@ -3792,6 +3792,7 @@ const submitBtn = document.getElementById("submitBtn");
 
 let currentMode = "login";
 let currentUser = null;
+let currentRole = "anonymous"; // admin | teacher | student | anonymous
 let toastTimer = null;
 
 // =====================================
@@ -3881,29 +3882,58 @@ function restoreCurrentRoute(user) {
 // =====================================
 // SHOW / HIDE DASHBOARD
 // =====================================
-function showDashboard(user) {
+async function showDashboard(user) {
   if (!user) return;
   currentUser = user;
+  currentRole = "checking";
 
   authView.classList.add("hidden");
   appView.classList.remove("hidden");
 
   const fullName = user.user_metadata?.full_name || "";
-  const displayName = fullName || user.email?.split("@")[0] || "Étudiant";
-
+  const displayName = fullName || user.email?.split("@")[0] || "Utilisateur";
   document.getElementById("userName").textContent = displayName;
   document.getElementById("welcomeName").textContent = displayName;
-  document.getElementById("userAvatar").textContent =
-    displayName.trim().charAt(0).toUpperCase();
-
+  document.getElementById("userAvatar").textContent = displayName.trim().charAt(0).toUpperCase();
   updateProfileUI(user);
-  setGreeting();
-  setStats();
 
-  document.getElementById("todayDate").textContent =
-    new Intl.DateTimeFormat("fr-FR", {
-      weekday:"long", day:"numeric", month:"long", year:"numeric"
-    }).format(new Date());
+  // Resolve the account role from trusted database records before rendering any workspace.
+  const [isAdmin, teacherResult] = await Promise.all([
+    annCheckAdmin(),
+    db.from("teacher_profiles").select("status").eq("user_id", user.id).maybeSingle()
+  ]);
+  if (teacherResult.error) {
+    console.error("Role verification failed:", teacherResult.error);
+    currentRole = "unknown";
+    document.body.classList.remove("teacher-mode");
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("studentSpacePage").classList.add("hidden");
+    document.getElementById("innerPage").classList.remove("hidden");
+    document.getElementById("innerPage").innerHTML = `<div class="teacher-page"><section class="teacher-panel"><h2>Vérification du compte impossible</h2><p>Nous n’avons pas pu vérifier votre rôle. Rechargez la page ou contactez l’administration.</p><button class="teacher-primary" type="button" id="roleRetry">Réessayer</button></section></div>`;
+    document.getElementById("roleRetry")?.addEventListener("click", () => showDashboard(user));
+    return;
+  }
+  const teacherLinkRequested = new URLSearchParams(location.search).get("espace") === "enseignant";
+  currentRole = isAdmin ? "admin" : teacherResult.data ? "teacher" : teacherLinkRequested ? "teacher-applicant" : "student";
+  document.body.classList.toggle("teacher-mode", currentRole === "teacher" || currentRole === "teacher-applicant");
+  const logoSub = document.querySelector("#topLogo .logo-sub");
+  if (logoSub) logoSub.textContent = currentRole === "teacher" || currentRole === "teacher-applicant" ? "ESPACE ENSEIGNANT" : currentRole === "admin" ? "ADMINISTRATION" : "ESPACE ÉTUDIANT";
+  const roleLabel = document.getElementById("userRole");
+  if (roleLabel) roleLabel.textContent = currentRole === "teacher" || currentRole === "teacher-applicant" ? "Espace Enseignant" : currentRole === "admin" ? "Administration" : "Étudiant ISPITS";
+
+  document.getElementById("todayDate").textContent = new Intl.DateTimeFormat("fr-FR", {
+    weekday:"long", day:"numeric", month:"long", year:"numeric"
+  }).format(new Date());
+
+  if (currentRole === "teacher" || currentRole === "teacher-applicant") {
+    // Teacher accounts and applicants never restore student routes or initialize student-only services.
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("studentSpacePage").classList.add("hidden");
+    document.getElementById("sidebar").classList.remove("open");
+    closeProfileMenu();
+    teacherOpenPortal();
+    return;
+  }
 
   restoreCurrentRoute(user);
   refreshAnnBadge();
@@ -3913,9 +3943,6 @@ function showDashboard(user) {
   setTimeout(dailyInfo, 1400);
   ntInit();
   teacherRefreshAdminButton();
-  if (new URLSearchParams(location.search).get("espace") === "enseignant") {
-    setTimeout(() => teacherOpenPortal(), 0);
-  }
 }
 
 // Salutation adaptée à l'heure : Bonjour (jour) / Bonsoir (soir), avec parfois Salam ou Ahlan
@@ -3944,6 +3971,9 @@ function showAuth() {
   delete modalOverlay.dataset.force;
   closeModal();
   currentUser = null;
+  currentRole = "anonymous";
+  document.body.classList.remove("teacher-mode");
+  annAdminCache = { id: null, val: false };
   appView.classList.add("hidden");
   authView.classList.remove("hidden");
   setMode("login");
@@ -4084,6 +4114,7 @@ const moduleIcons = {
 };
 
 function showHome() {
+  if (currentRole === "teacher" || currentRole === "teacher-applicant") { teacherOpenPortal(); return; }
   saveCurrentRoute("Accueil");
   histPush("Accueil");
   stopSim();
@@ -4191,18 +4222,19 @@ function teacherShell(title, subtitle, body) {
         <h1>${esc(title)}</h1><p>${esc(subtitle)}</p>
       </div>
       ${body}
-      <div class="teacher-foot"><button type="button" class="teacher-back" id="teacherBackStudent">← Retour à l’espace étudiant</button></div>
+      <div class="teacher-foot"><span class="teacher-secure-note">Espace réservé aux comptes enseignants validés</span></div>
     </div>`;
-  inner.querySelector("#teacherBackStudent")?.addEventListener("click", () => {
-    const u = new URL(location.href); u.searchParams.delete("espace"); history.replaceState({}, "", u);
-    openPage("Accueil");
-  });
   window.scrollTo(0,0);
   return inner;
 }
 
 async function teacherOpenPortal() {
   if (!currentUser) { showAuth(); return; }
+  if (currentRole !== "teacher" && currentRole !== "teacher-applicant") {
+    if (currentRole === "student") showToast("هذا الفضاء متاح عبر الرابط المخصص للأساتذة فقط.");
+    if (currentRole === "student" || currentRole === "admin") openPage("Accueil");
+    return;
+  }
   if (teacherOpenPromise) return teacherOpenPromise;
   teacherOpenPromise = (async () => {
     const inner = document.getElementById("innerPage");
@@ -4249,7 +4281,7 @@ function teacherRenderApplication() {
     const payload={user_id:currentUser.id,full_name:String(fd.get("full_name")||"").trim(),email:currentUser.email,department:String(fd.get("department")||"").trim()||null,status:"pending"};
     const {error}=await db.from("teacher_profiles").insert(payload);
     if(error){inner.querySelector("#teacherApplyFeedback").textContent=error.code==="23505"?"Une demande existe déjà pour ce compte.": "Impossible d’envoyer la demande : "+error.message; b.disabled=false;b.textContent="Envoyer ma demande";return;}
-    teacherProfileCache=payload; teacherOpenPortal();
+    teacherProfileCache=payload; currentRole="teacher"; document.body.classList.add("teacher-mode"); teacherOpenPortal();
   });
 }
 
@@ -4261,7 +4293,8 @@ async function teacherRenderDashboard(profile) {
     db.from("teacher_quizzes").select("id,assignment_id,title,is_published,created_at,duration_minutes,max_attempts").eq("teacher_id",currentUser.id).order("created_at",{ascending:false}),
     db.from("student_access").select("user_id,full_name,email,filiere,semestre").eq("status","approved")
   ]);
-  if(ar.error || rr.error || annr.error || qr.error){console.error(ar.error||rr.error||annr.error||qr.error);teacherShell("Espace Enseignant","Chargement des données impossible.",`<div class="teacher-panel">Une erreur est survenue lors du chargement. Actualisez la page.</div>`);return;}
+  const loadError = ar.error || rr.error || annr.error || qr.error || rosterR.error;
+  if(loadError){console.error("Teacher dashboard load failed:",loadError);teacherShell("Espace Enseignant","Chargement des données impossible.",`<div class="teacher-panel"><h2>Chargement interrompu</h2><p>Une requête de données a échoué. Vérifiez votre connexion puis réessayez.</p><p class="teacher-error-code">Code technique : ${esc(loadError.code || "inconnu")}</p><button type="button" class="teacher-primary" id="teacherRetryLoad">Réessayer</button></div>`);document.getElementById("teacherRetryLoad")?.addEventListener("click",()=>teacherRenderDashboard(profile));return;}
   const assignments=ar.data||[], resources=rr.data||[], announcements=annr.data||[], quizzes=qr.data||[];
   const cohorts=new Set(assignments.map(a=>`${a.filiere}|||${a.semestre}`));
   const students=(rosterR.data||[]).filter(s=>cohorts.has(`${s.filiere}|||${s.semestre}`));
@@ -4409,6 +4442,7 @@ async function teacherOpenAdmin() {
     </section>
     <div class="teacher-feedback" id="teacherAdminGlobalFeedback" aria-live="polite"></div>
   </div>`;
+  modalOverlay.classList.add("teacher-admin-open");
   modalOverlay.classList.remove("hidden");
 
   const statusText = { pending:"En attente", approved:"Actif", rejected:"Refusé", suspended:"Suspendu" };
@@ -4524,6 +4558,7 @@ async function teacherOpenAdmin() {
 document.getElementById("teacherAdminBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenAdmin();});
 
 function openPage(pageName, arg) {
+  if ((currentRole === "teacher" || currentRole === "teacher-applicant") && pageName !== "Espace Enseignant") { teacherOpenPortal(); return; }
   if (rubBlocked(pageName)) { showToast("Cette rubrique est temporairement indisponible."); pageName = "Accueil"; }
   saveCurrentRoute(pageName, arg);
   pgEnter();
@@ -11804,7 +11839,7 @@ function updateProfileUI(user) {
   $("menuName").textContent = name;
   $("menuEmail").textContent = user.email || "";
   paintAvatar($("userAvatar"), m.avatar_url, name.trim().charAt(0).toUpperCase());
-  $("userRole").textContent = [m.filiere, m.semestre].filter(Boolean).join(" · ") || "Étudiant ISPITS";
+  $("userRole").textContent = currentRole === "teacher" || currentRole === "teacher-applicant" ? "Espace Enseignant" : currentRole === "admin" ? "Administration" : [m.filiere, m.semestre].filter(Boolean).join(" · ") || "Étudiant ISPITS";
 }
 function closeProfileMenu() {
   profileMenu.classList.add("hidden");
@@ -11813,6 +11848,7 @@ function closeProfileMenu() {
 function closeModal() {
   if (modalOverlay.dataset.force === "1") return;
   modalOverlay.classList.add("hidden");
+  modalOverlay.classList.remove("teacher-admin-open");
   modalBody.innerHTML = "";
 }
 profileBtn.addEventListener("click", () => {
@@ -14051,6 +14087,59 @@ initializeApp();
 @media(max-width:650px){.teacher-kpis-five{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-roster{grid-template-columns:1fr}.teacher-work-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-work-nav a{text-align:center}.teacher-roster-toolbar{align-items:stretch;flex-direction:column}.teacher-roster-toolbar input{max-width:none}.teacher-option-grid{grid-template-columns:1fr}.teacher-quiz-head{flex-direction:column}.teacher-result-row{align-items:flex-start}.teacher-result-row b{font-size:12px}.teacher-question-builder-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.teacher-kpis-five{grid-template-columns:1fr 1fr}.teacher-panel{padding:13px}.teacher-work-nav{gap:5px;padding:7px}.teacher-work-nav a{font-size:11px;padding:8px 5px}}
 
+
+
+/* V5: strict workspace separation + full-width admin directory */
+body.teacher-mode #appView .sidebar,
+body.teacher-mode #appView #bnav,
+body.teacher-mode #appView #menuBtn,
+body.teacher-mode #appView .bell-btn,
+body.teacher-mode .side-overlay{display:none!important}
+body.teacher-mode #appView .layout{display:block;min-height:calc(100vh - 72px)}
+body.teacher-mode #appView .main-content{width:100%;max-width:none;min-width:0;padding-top:24px}
+body.teacher-mode #appView .content-inner{width:100%;max-width:none}
+body.teacher-mode #appView .logo-sub{font-size:10px;letter-spacing:1.1px}
+body.teacher-mode #appView .profile-menu .pm-item:not(#logoutBtn),
+body.teacher-mode #appView .profile-menu .pm-sep{display:none!important}
+body.teacher-mode #appView .profile-menu .pm-head{display:block}
+body.teacher-mode #appView .profile-text .user-role{color:#0f9189}
+.teacher-secure-note{font-size:11px;color:#81909e}
+.teacher-error-code{font-size:12px;color:#9b5960;background:#fff5f5;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}
+#modalOverlay.teacher-admin-open{padding:20px;align-items:center}
+#modalOverlay.teacher-admin-open .modal{width:min(1220px,calc(100vw - 40px));max-width:1220px;max-height:calc(100dvh - 40px);padding:30px 34px 34px;overflow:auto;border-radius:20px}
+#modalOverlay.teacher-admin-open .modal-close{position:sticky;float:right;top:0;margin:-12px -14px 0 0;z-index:4}
+.teacher-admin-v3{width:100%;max-width:none}
+.teacher-admin-v3 .teacher-account-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.teacher-admin-v3 .teacher-account-stats article{min-height:86px;justify-content:center;padding:16px}
+.teacher-admin-v3 .teacher-admin-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-bottom:0;padding:0}
+.teacher-admin-v3 .teacher-admin-tabs button{text-align:center;min-height:46px}
+.teacher-admin-v3 .teacher-account-toolbar{grid-template-columns:minmax(0,1fr) 240px}
+.teacher-admin-v3 .teacher-account-list{max-height:55vh;overflow:auto;display:grid;gap:10px}
+.teacher-admin-v3 .teacher-account-row{display:grid;grid-template-columns:minmax(250px,1fr) minmax(390px,500px);align-items:center;gap:20px;padding:16px 18px}
+.teacher-admin-v3 .teacher-account-row>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.teacher-admin-v3 .teacher-admin-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:none;width:100%}
+.teacher-admin-v3 .teacher-admin-actions button{white-space:normal;min-height:40px;line-height:1.25}
+.teacher-admin-v3 .teacher-assign-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){
+ #modalOverlay.teacher-admin-open .modal{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:24px 20px}
+ .teacher-admin-v3 .teacher-account-row{grid-template-columns:minmax(0,1fr)}
+ .teacher-admin-v3 .teacher-admin-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ #modalOverlay.teacher-admin-open{padding:8px;align-items:stretch}
+ #modalOverlay.teacher-admin-open .modal{width:100%;max-width:none;max-height:calc(100dvh - 16px);padding:22px 14px 18px;border-radius:16px}
+ .teacher-admin-v3 .teacher-account-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .teacher-admin-v3 .teacher-admin-tabs{grid-template-columns:1fr;gap:7px}
+ .teacher-admin-v3 .teacher-account-toolbar{grid-template-columns:1fr}
+ .teacher-admin-v3 .teacher-account-row{padding:13px;gap:12px}
+ .teacher-admin-v3 .teacher-admin-actions{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .teacher-admin-v3 .teacher-admin-actions button{font-size:11px;min-width:0}
+}
+@media(max-width:380px){
+ #modalOverlay.teacher-admin-open .modal{padding:20px 11px 15px}
+ .teacher-admin-v3 .teacher-account-stats strong{font-size:19px}
+ .teacher-admin-v3 .teacher-admin-actions{grid-template-columns:1fr 1fr}
+}
 </style>
 </body>
 </html>
