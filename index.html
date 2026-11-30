@@ -3075,6 +3075,10 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
 .teacher-account-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.teacher-account-stats article{background:#f5f9fb;border:1px solid #e4edf1;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}.teacher-account-stats strong{font-size:22px;color:#14335c}.teacher-account-stats span{font-size:12px;color:#607487}.teacher-account-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin:14px 0}.teacher-account-toolbar input,.teacher-account-toolbar select{min-width:0;width:100%;padding:11px 12px;border:1px solid #dce6ec;border-radius:10px;background:#fff;color:#17324d}.teacher-account-list{display:grid;gap:9px;max-height:48vh;overflow:auto}.teacher-account-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.teacher-account-row>div:first-child{min-width:0}.teacher-account-row small{overflow-wrap:anywhere}.teacher-account-role{display:inline-block;margin:6px 5px 0 0;padding:3px 8px;border-radius:20px;background:#e8f4f4;color:#087f79;font-size:11px;font-weight:800}.teacher-admin-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.teacher-admin-actions button{white-space:nowrap}@media(max-width:620px){.teacher-account-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-account-toolbar{grid-template-columns:1fr}.teacher-account-row{align-items:flex-start;flex-direction:column}.teacher-admin-actions{justify-content:flex-start}.teacher-account-list{max-height:55vh}}
 </style>
 
+
+<style id="teacher-admin-v3-management">
+.teacher-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;border-bottom:1px solid #e4edf1;padding-bottom:10px}.teacher-admin-tabs button{border:1px solid #dce7ec;background:#f7fafb;color:#29445b;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}.teacher-admin-tabs button.active{background:#e5f6f3;border-color:#9bd9d0;color:#087f79}.teacher-admin-tabs b{display:inline-flex;min-width:20px;justify-content:center;margin-left:4px;border-radius:20px;background:#fff;padding:1px 6px;font-size:11px}.teacher-admin-pane{display:none}.teacher-admin-pane.active{display:block}.teacher-admin-pane h3{margin:14px 0 6px;color:#14335c}.teacher-admin-v3 .teacher-admin-row{align-items:flex-start}.teacher-admin-v3 .teacher-admin-actions{max-width:420px}.teacher-admin-v3 .teacher-admin-actions button{font-size:12px;padding:8px 10px}.teacher-admin-v3 .teacher-account-list{max-height:52vh;overflow:auto;padding:2px}.teacher-admin-v3 .teacher-account-row small{line-height:1.45}.teacher-admin-v3 .teacher-status{display:inline-flex}.teacher-admin-v3 hr{border:0;border-top:1px solid #e5edf1;margin:18px 0}@media(max-width:620px){.teacher-admin-tabs{display:grid;grid-template-columns:1fr}.teacher-admin-tabs button{text-align:left;width:100%}.teacher-admin-v3 .teacher-admin-actions{max-width:none;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-admin-v3 .teacher-admin-actions button{white-space:normal;min-height:40px}.teacher-admin-v3 .teacher-account-list{max-height:58vh}.teacher-admin-v3 .teacher-admin-row{padding:12px}}
+</style>
 </head>
 
 <body>
@@ -4271,76 +4275,116 @@ async function teacherOpenAdmin() {
     const teacher = teacherById.get(u.user_id);
     return { ...u, account_role: u.is_admin ? "admin" : teacher ? "teacher" : "student", teacher_status: teacher?.status || null, teacher_profile: teacher || null };
   });
+  const studentRequests = allRows.filter(u => !u.is_admin && !u.is_legacy && u.status === "pending");
+  const teacherRequests = teacherRows.filter(p => p.status === "pending");
   const approvedTeachers = teacherRows.filter(p => p.status === "approved");
-  const pendingTeachers = teacherRows.filter(p => p.status === "pending").length;
 
-  const html = `<div class="teacher-admin teacher-account-admin">
-    <h2>Gestion des comptes</h2>
-    <p class="modal-sub">Annuaire centralisé des étudiants, enseignants et administrateurs de la plateforme.</p>
+  modalBody.innerHTML = `<div class="teacher-admin teacher-account-admin teacher-admin-v3">
+    <h2>Centre de gestion des comptes</h2>
+    <p class="modal-sub">Demandes séparées et gestion sécurisée des comptes de la plateforme.</p>
     <div class="teacher-account-stats">
       <article><strong>${allRows.length}</strong><span>Tous les comptes</span></article>
       <article><strong>${allRows.filter(x=>x.account_role==='student').length}</strong><span>Étudiants</span></article>
       <article><strong>${teacherRows.length}</strong><span>Enseignants</span></article>
-      <article><strong>${pendingTeachers}</strong><span>Demandes enseignants</span></article>
+      <article><strong>${studentRequests.length + teacherRequests.length}</strong><span>Demandes en attente</span></article>
     </div>
-    <div class="teacher-account-toolbar">
-      <input id="teacherAccountSearch" type="search" placeholder="Rechercher un nom ou un e-mail" aria-label="Rechercher un compte">
-      <select id="teacherAccountFilter" aria-label="Filtrer les comptes"><option value="all">Tous les comptes</option><option value="student">Étudiants</option><option value="teacher">Enseignants</option><option value="admin">Administrateurs</option></select>
+    <div class="teacher-admin-tabs" role="tablist" aria-label="Gestion des comptes">
+      <button type="button" class="active" data-admin-tab="student-requests">Demandes étudiants <b>${studentRequests.length}</b></button>
+      <button type="button" data-admin-tab="teacher-requests">Demandes enseignants <b>${teacherRequests.length}</b></button>
+      <button type="button" data-admin-tab="accounts">Tous les comptes <b>${allRows.length}</b></button>
     </div>
-    <div class="teacher-account-list" id="teacherAccountList"></div>
-    <hr><h3>Attribuer un module à un enseignant</h3>
-    <form id="teacherAssignForm" class="teacher-assign-form">
-      <label>Enseignant<select name="teacher_id" required>${approvedTeachers.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
-      <label>Filière<input name="filiere" required placeholder="Ex. IP"></label>
-      <label>Semestre<select name="semestre">${["S1","S2","S3","S4","S5","S6"].map(x=>`<option>${x}</option>`).join("")}</select></label>
-      <label>Module<input name="module" required maxlength="160" placeholder="Nom exact du module"></label>
-      <button type="submit" ${approvedTeachers.length?"":"disabled"}>Attribuer le module</button>
-    </form><div class="teacher-feedback" id="teacherAdminFeedback"></div>
+    <section class="teacher-admin-pane active" data-admin-pane="student-requests">
+      <h3>Demandes d’inscription des étudiants</h3>
+      <p class="modal-sub">Seuls les dossiers étudiants en attente apparaissent ici.</p>
+      <div class="teacher-account-list" id="studentRequestList"></div>
+    </section>
+    <section class="teacher-admin-pane" data-admin-pane="teacher-requests">
+      <h3>Demandes d’accès des enseignants</h3>
+      <p class="modal-sub">Examinez les informations professionnelles avant d’autoriser l’accès.</p>
+      <div class="teacher-account-list" id="teacherRequestList"></div>
+      <hr><h3>Attribuer un module à un enseignant</h3>
+      <form id="teacherAssignForm" class="teacher-assign-form">
+        <label>Enseignant<select name="teacher_id" required>${approvedTeachers.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
+        <label>Filière<input name="filiere" required placeholder="Ex. IP"></label>
+        <label>Semestre<select name="semestre">${["S1","S2","S3","S4","S5","S6"].map(x=>`<option>${x}</option>`).join("")}</select></label>
+        <label>Module<input name="module" required maxlength="160" placeholder="Nom exact du module"></label>
+        <button type="submit" ${approvedTeachers.length?"":"disabled"}>Attribuer le module</button>
+      </form><div class="teacher-feedback" id="teacherAdminFeedback"></div>
+    </section>
+    <section class="teacher-admin-pane" data-admin-pane="accounts">
+      <h3>Annuaire de tous les comptes</h3>
+      <div class="teacher-account-toolbar">
+        <input id="teacherAccountSearch" type="search" placeholder="Rechercher un nom ou un e-mail" aria-label="Rechercher un compte">
+        <select id="teacherAccountFilter" aria-label="Filtrer les comptes"><option value="all">Tous les comptes</option><option value="student">Étudiants</option><option value="teacher">Enseignants</option><option value="admin">Administrateurs</option></select>
+      </div>
+      <div class="teacher-account-list" id="teacherAccountList"></div>
+    </section>
+    <div class="teacher-feedback" id="teacherAdminGlobalFeedback" aria-live="polite"></div>
   </div>`;
-  modalBody.innerHTML = html;
   modalOverlay.classList.remove("hidden");
 
-  const list = modalBody.querySelector("#teacherAccountList");
+  const statusText = { pending:"En attente", approved:"Actif", rejected:"Refusé", suspended:"Suspendu" };
+  const studentList = modalBody.querySelector("#studentRequestList");
+  const teacherList = modalBody.querySelector("#teacherRequestList");
+  const accountList = modalBody.querySelector("#teacherAccountList");
+  const globalFeedback = modalBody.querySelector("#teacherAdminGlobalFeedback");
+  const safeDate = value => value ? new Date(value).toLocaleDateString("fr-FR") : "—";
+
+  studentList.innerHTML = studentRequests.length ? studentRequests.map(r => `<article class="teacher-admin-row teacher-account-row"><div><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email)} · ${esc(r.filiere || "Filière non renseignée")} · ${esc(r.semestre || "Semestre —")}</small><span class="teacher-status pending">Demande étudiant · ${safeDate(r.created_at)}</span></div><div class="teacher-admin-actions"><button type="button" data-student-review="${esc(r.user_id)}" data-status="approved">Accepter</button><button type="button" class="danger" data-student-review="${esc(r.user_id)}" data-status="rejected">Refuser</button></div></article>`).join("") : `<p class="teacher-empty">Aucune demande étudiant en attente.</p>`;
+
+  teacherList.innerHTML = teacherRequests.length ? teacherRequests.map(p => `<article class="teacher-admin-row teacher-account-row"><div><strong>${esc(p.full_name)}</strong><small>${esc(p.email)} · ${esc(p.department || "Département non précisé")}</small><span class="teacher-status pending">Demande enseignant · ${safeDate(p.requested_at)}</span></div><div class="teacher-admin-actions"><button type="button" data-teacher-review="${esc(p.user_id)}" data-status="approved">Accepter</button><button type="button" class="danger" data-teacher-review="${esc(p.user_id)}" data-status="rejected">Refuser</button></div></article>`).join("") : `<p class="teacher-empty">Aucune demande enseignant en attente.</p>`;
+
   const search = modalBody.querySelector("#teacherAccountSearch");
   const filter = modalBody.querySelector("#teacherAccountFilter");
-  const statusText = { pending:"En attente", approved:"Actif", rejected:"Refusé", suspended:"Suspendu" };
   const renderAccounts = () => {
     const q = search.value.trim().toLowerCase(), role = filter.value;
-    const rows = allRows.filter(r => (role === "all" || r.account_role === role) && (!q || [r.full_name,r.email,r.filiere,r.semestre].join(" ").toLowerCase().includes(q)));
-    list.innerHTML = rows.length ? rows.map(r => {
+    const rows = allRows.filter(r => (role === "all" || r.account_role === role) && (!q || [r.full_name,r.email,r.filiere,r.semestre,r.teacher_profile?.department].join(" ").toLowerCase().includes(q)));
+    accountList.innerHTML = rows.length ? rows.map(r => {
       const isTeacher = r.account_role === "teacher", isAdmin = r.account_role === "admin", isSelf = r.user_id === currentUser?.id;
       const state = isTeacher ? r.teacher_status : r.status;
       const roleLabel = isAdmin ? "Administrateur" : isTeacher ? "Enseignant" : "Étudiant";
-      let actions = "";
-      if (isTeacher && !isAdmin) {
-        if (state === "pending") actions = `<button type="button" data-teacher-review="${esc(r.user_id)}" data-status="approved">Approuver</button><button type="button" class="danger" data-teacher-review="${esc(r.user_id)}" data-status="rejected">Refuser</button>`;
-        else if (state === "approved") actions = `<button type="button" class="danger" data-teacher-review="${esc(r.user_id)}" data-status="suspended">Suspendre</button>`;
-        else actions = `<button type="button" data-teacher-review="${esc(r.user_id)}" data-status="approved">Réactiver</button>`;
-      } else if (!isAdmin && !isSelf) {
-        if (r.status === "approved") actions = `<button type="button" class="danger" data-user-status="suspended" data-user-id="${esc(r.user_id)}">Bloquer</button>`;
-        else if (r.status === "pending") actions = `<button type="button" data-user-status="approved" data-user-id="${esc(r.user_id)}">Approuver</button><button type="button" class="danger" data-user-status="rejected" data-user-id="${esc(r.user_id)}">Refuser</button>`;
-        else actions = `<button type="button" data-user-status="approved" data-user-id="${esc(r.user_id)}">Réactiver</button>`;
-      }
       const meta = isTeacher ? (r.teacher_profile?.department || "Département non précisé") : [r.filiere || "Filière non renseignée", r.semestre || "Semestre —"].join(" · ");
-      return `<article class="teacher-admin-row teacher-account-row"><div><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email || "E-mail non renseigné")} · ${esc(meta)}</small><span class="teacher-account-role">${roleLabel}</span> <span class="teacher-status ${state==='approved'?'approved':state==='pending'?'pending':'blocked'}">${esc(statusText[state] || state || "Non défini")}</span></div><div class="teacher-admin-actions">${actions || (isAdmin ? '<span>Compte protégé</span>' : isSelf ? '<span>Votre compte</span>' : '')}</div></article>`;
-    }).join("") : `<p class="teacher-feedback">Aucun compte ne correspond à votre recherche.</p>`;
+      let statusActions = "";
+      if (!isAdmin && !isSelf && !isTeacher) statusActions = state === "approved" ? `<button type="button" class="danger" data-user-status="suspended" data-user-id="${esc(r.user_id)}">Bloquer</button>` : `<button type="button" data-user-status="approved" data-user-id="${esc(r.user_id)}">Réactiver</button>`;
+      if (isTeacher && !isAdmin && !isSelf) statusActions = state === "approved" ? `<button type="button" class="danger" data-teacher-status="suspended" data-user-id="${esc(r.user_id)}">Suspendre</button>` : `<button type="button" data-teacher-status="approved" data-user-id="${esc(r.user_id)}">Réactiver</button>`;
+      const management = !isAdmin && !isSelf ? `<button type="button" data-edit-email="${esc(r.user_id)}" data-current-email="${esc(r.email)}">Changer e-mail</button><button type="button" data-edit-password="${esc(r.user_id)}">Réinitialiser mot de passe</button><button type="button" class="danger" data-delete-account="${esc(r.user_id)}" data-account-name="${esc(r.full_name || r.email)}">Supprimer</button>` : `<span class="access-protected">${isAdmin ? "Compte administrateur protégé" : "Votre compte"}</span>`;
+      return `<article class="teacher-admin-row teacher-account-row"><div><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email || "E-mail non renseigné")} · ${esc(meta)}</small><span class="teacher-account-role">${roleLabel}</span> <span class="teacher-status ${state==='approved'?'approved':state==='pending'?'pending':'blocked'}">${esc(statusText[state] || state || "Non défini")}</span><small>Inscription : ${safeDate(r.created_at)} · Dernière connexion : ${safeDate(r.last_sign_in_at)}</small></div><div class="teacher-admin-actions">${statusActions}${management}</div></article>`;
+    }).join("") : `<p class="teacher-empty">Aucun compte ne correspond à votre recherche.</p>`;
   };
   search.addEventListener("input", renderAccounts);
   filter.addEventListener("change", renderAccounts);
   renderAccounts();
 
-  list.addEventListener("click", async e => {
+  modalBody.querySelectorAll("[data-admin-tab]").forEach(btn => btn.addEventListener("click", () => {
+    modalBody.querySelectorAll("[data-admin-tab]").forEach(x => x.classList.toggle("active", x === btn));
+    modalBody.querySelectorAll("[data-admin-pane]").forEach(x => x.classList.toggle("active", x.dataset.adminPane === btn.dataset.adminTab));
+  }));
+
+  modalBody.addEventListener("click", async e => {
+    const studentBtn = e.target.closest("[data-student-review]");
     const teacherBtn = e.target.closest("[data-teacher-review]");
     const userBtn = e.target.closest("[data-user-status]");
-    if (teacherBtn) {
-      const next = teacherBtn.dataset.status;
-      if (!confirm("Confirmer la modification de l’accès enseignant ?")) return;
-      teacherBtn.disabled = true;
-      const { error } = await db.from("teacher_profiles").update({ status: next, reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id }).eq("user_id", teacherBtn.dataset.teacherReview);
-      if (error) { showToast("Modification impossible : " + error.message); teacherBtn.disabled = false; return; }
-      showToast("Statut enseignant mis à jour.");
-      teacherOpenAdmin();
-      return;
+    const teacherStatusBtn = e.target.closest("[data-teacher-status]");
+    const emailBtn = e.target.closest("[data-edit-email]");
+    const passwordBtn = e.target.closest("[data-edit-password]");
+    const deleteBtn = e.target.closest("[data-delete-account]");
+
+    if (studentBtn) {
+      const id = studentBtn.dataset.studentReview, next = studentBtn.dataset.status;
+      if (!confirm(next === "approved" ? "Accepter cette demande étudiant ?" : "Refuser cette demande étudiant ?")) return;
+      studentBtn.disabled = true;
+      const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "set_status", user_id: id, status: next } });
+      if (error || data?.error) { showToast("Traitement impossible : " + (data?.error || error?.message || "Erreur")); studentBtn.disabled = false; return; }
+      showToast("Demande étudiant mise à jour."); teacherOpenAdmin(); return;
+    }
+    if (teacherBtn || teacherStatusBtn) {
+      const id = teacherBtn ? teacherBtn.dataset.teacherReview : teacherStatusBtn.dataset.userId;
+      const next = teacherBtn ? teacherBtn.dataset.status : teacherStatusBtn.dataset.teacherStatus;
+      if (!confirm("Confirmer la modification du statut enseignant ?")) return;
+      (teacherBtn || teacherStatusBtn).disabled = true;
+      const { error } = await db.from("teacher_profiles").update({ status: next, reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id, updated_at: new Date().toISOString() }).eq("user_id", id);
+      if (error) { showToast("Modification impossible : " + error.message); return; }
+      showToast("Statut enseignant mis à jour."); teacherOpenAdmin(); return;
     }
     if (userBtn) {
       const next = userBtn.dataset.userStatus, id = userBtn.dataset.userId;
@@ -4348,8 +4392,36 @@ async function teacherOpenAdmin() {
       userBtn.disabled = true;
       const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "set_status", user_id: id, status: next } });
       if (error || data?.error) { showToast("Modification impossible : " + (data?.error || error?.message || "Erreur")); userBtn.disabled = false; return; }
-      showToast("Statut du compte mis à jour.");
-      teacherOpenAdmin();
+      showToast("Statut du compte mis à jour."); teacherOpenAdmin(); return;
+    }
+    if (emailBtn) {
+      const id = emailBtn.dataset.editEmail, oldEmail = emailBtn.dataset.currentEmail;
+      const nextEmail = prompt("Saisissez la nouvelle adresse e-mail :", oldEmail || "");
+      if (nextEmail === null || !nextEmail.trim() || nextEmail.trim().toLowerCase() === oldEmail.toLowerCase()) return;
+      emailBtn.disabled = true;
+      const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "update_account", user_id: id, email: nextEmail.trim() } });
+      if (error || data?.error) { showToast("Changement d’e-mail impossible : " + (data?.error || error?.message || "Erreur")); emailBtn.disabled = false; return; }
+      showToast("Adresse e-mail mise à jour."); teacherOpenAdmin(); return;
+    }
+    if (passwordBtn) {
+      const id = passwordBtn.dataset.editPassword;
+      const nextPassword = prompt("Saisissez le nouveau mot de passe (8 caractères minimum) :");
+      if (nextPassword === null) return;
+      if (nextPassword.length < 8) { showToast("Le mot de passe doit contenir au moins 8 caractères."); return; }
+      const confirmPassword = prompt("Confirmez le nouveau mot de passe :");
+      if (confirmPassword !== nextPassword) { showToast("Les deux mots de passe ne correspondent pas."); return; }
+      passwordBtn.disabled = true;
+      const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "update_account", user_id: id, password: nextPassword } });
+      if (error || data?.error) { showToast("Réinitialisation impossible : " + (data?.error || error?.message || "Erreur")); passwordBtn.disabled = false; return; }
+      showToast("Mot de passe réinitialisé. Communiquez-le à l’utilisateur par un canal privé."); return;
+    }
+    if (deleteBtn) {
+      const id = deleteBtn.dataset.deleteAccount, name = deleteBtn.dataset.accountName;
+      if (!confirm(`Supprimer définitivement le compte « ${name} » ? Cette action est irréversible et peut supprimer ses données liées.`)) return;
+      deleteBtn.disabled = true;
+      const { data, error } = await db.functions.invoke("hub-admin-users", { body: { action: "delete_user", user_id: id } });
+      if (error || data?.error) { showToast("Suppression impossible : " + (data?.error || error?.message || "Erreur")); deleteBtn.disabled = false; return; }
+      showToast("Compte supprimé."); teacherOpenAdmin(); return;
     }
   });
 
@@ -4361,7 +4433,6 @@ async function teacherOpenAdmin() {
     fb.textContent = "Module attribué avec succès.";
   });
 }
-
 document.getElementById("teacherAdminBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenAdmin();});
 
 function openPage(pageName, arg) {
