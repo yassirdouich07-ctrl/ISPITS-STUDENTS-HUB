@@ -2135,6 +2135,24 @@ body{overflow-x:hidden}
 .slib-ai-modal{z-index:10001}.slib-ai-box{width:min(820px,100%)}.slib-ai-loading{display:grid;justify-items:center;gap:10px;padding:40px 15px;color:#25465d;text-align:center}.slib-ai-loading p{max-width:460px;color:#778997;font-size:12px;line-height:1.7}.slib-ai-source{display:flex;flex-wrap:wrap;gap:6px 14px;padding:11px 13px;border:1px solid #dcebe8;border-radius:9px;background:#f5fbf9;color:#597180;font-size:11px}.slib-ai-source a{color:#087f78;font-weight:800;text-decoration:none}.slib-ai-answer{max-height:58vh;overflow:auto;margin-top:14px;padding:18px;border:1px solid #e2eaf0;border-radius:12px;background:#fbfcfd;color:#294457;font-size:13px;line-height:1.85;white-space:normal}.slib-ai-answer strong{color:#153b55}.slib-ai-disclaimer{margin-top:12px;padding:12px 14px;border-left:3px solid #d4a44a;border-radius:7px;background:#fffaf0;color:#806532;font-size:10px;line-height:1.7}.slib-ai-box .slib-modal-actions{margin-top:14px}
 @media(max-width:620px){.slib-ai-answer{max-height:55vh;padding:13px;font-size:12px}.slib-ai-source{font-size:10px}}
 
+
+/* VALIDATION MANUELLE DES COMPTES */
+.access-admin-wrap{display:grid;gap:16px}
+.access-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.access-kpi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px}
+.access-kpi strong{display:block;font:800 25px Outfit,sans-serif;color:var(--navy)}
+.access-kpi span{font-size:12px;color:var(--muted)}
+.access-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.access-toolbar input,.access-toolbar select{min-height:43px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:#fff;color:var(--navy);font:inherit}
+.access-toolbar input{flex:1;min-width:180px}
+.access-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin:10px 0}
+.access-person{min-width:0;flex:1}.access-person strong{display:block;color:var(--navy);font-size:14px;overflow-wrap:anywhere}.access-person small{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.access-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.access-actions button{border:1px solid var(--border);border-radius:9px;padding:9px 11px;background:#fff;color:var(--navy);font-size:12px;font-weight:800}
+.access-actions .approve{background:#e9f8f0;border-color:#c5ead4;color:#18734d}.access-actions .reject{background:#fff1f0;border-color:#f2d0ce;color:#a83232}
+.access-state{display:inline-flex;margin-top:7px;padding:5px 9px;border-radius:20px;background:#fff5df;color:#946c1d;font-size:10px;font-weight:800}
+.access-state.approved{background:#e9f8f0;color:#18734d}.access-state.rejected,.access-state.suspended{background:#fff1f0;color:#a83232}
+@media(max-width:650px){.access-kpis{grid-template-columns:1fr 1fr}.access-row{align-items:flex-start;flex-direction:column}.access-actions{justify-content:flex-start}.access-actions button{flex:1}}
 </style>
 
 <style id="ish-instagram-profile-refresh">
@@ -2967,7 +2985,7 @@ body{overflow-x:hidden}
       <span class="visual-badge">✦ PLATEFORME ÉDUCATIVE</span>
       <h1>Votre réussite<br>commence <span>ici.</span></h1>
       <p>
-        Un espace numérique pensé pour les étudiants ISPITS.
+        Un espace numérique réservé aux étudiants d’ISPITS Errachidia.
         Retrouvez vos ressources pédagogiques, organisez vos
         révisions et développez vos compétences.
       </p>
@@ -3013,6 +3031,36 @@ body{overflow-x:hidden}
           <label for="fullName">Nom complet</label>
           <input id="fullName" type="text" placeholder="Votre nom complet" autocomplete="name">
         </div>
+        <div class="form-group hidden" id="filiereGroup">
+          <label for="signupFiliere">Filière / Option à ISPITS Errachidia</label>
+          <select id="signupFiliere">
+            <option value="">Choisir votre filière / option</option>
+            <optgroup label="Soins infirmiers">
+              <option value="IP">IP — Infirmier polyvalent</option>
+              <option value="ISM">ISM — Santé mentale</option>
+              <option value="IAR">IAR — Anesthésie réanimation</option>
+              <option value="ISUSI">ISUSI — Urgences et soins intensifs</option>
+              <option value="ISFSC">ISFSC — Santé communautaire</option>
+              <option value="INP">INP — Néonatologie et pédiatrie</option>
+            </optgroup>
+            <optgroup label="Sage-femme"><option value="SF">SF — Sage-femme</option></optgroup>
+            <optgroup label="Techniques de santé">
+              <option value="LABO">LABO — Laboratoire</option><option value="SEN">SEN — Santé et environnement</option>
+              <option value="TRX">TRX — Radiologie</option><option value="DN">DN — Diététique / Nutrition</option>
+              <option value="PP">PP — Préparateur en pharmacie</option><option value="MB">MB — Maintenance biomédicale</option>
+              <option value="SS">SS — Statistiques sanitaires</option>
+            </optgroup>
+            <optgroup label="Rééducation et réhabilitation">
+              <option value="OPR">OPR — Orthoprothésie</option><option value="KIN">KIN — Kinésithérapie</option>
+              <option value="OPH">OPH — Orthophonie</option><option value="OPT">OPT — Orthoptie</option><option value="PSM">PSM — Psychomotricité</option>
+            </optgroup>
+            <optgroup label="Assistance médico-sociale"><option value="AS">AS — Assistant social</option></optgroup>
+          </select>
+        </div>
+        <div class="form-group hidden" id="semestreGroup">
+          <label for="signupSemestre">Semestre actuel</label>
+          <select id="signupSemestre"><option value="">Choisir le semestre</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select>
+        </div>
 
         <div class="form-group">
           <label for="email">Adresse e-mail</label>
@@ -3035,7 +3083,8 @@ body{overflow-x:hidden}
       <div id="authMessage" class="message" role="status" aria-live="polite"></div>
 
       <div class="auth-note">
-        Espace pédagogique réservé aux étudiants.<br>
+        Accès exclusivement réservé aux étudiants d’ISPITS Errachidia.<br>
+        Toute nouvelle inscription est soumise à une validation manuelle.<br>
         ISPITS STUDENTS HUB<br>© 2026 Yassir Douich · Tous droits réservés
       </div>
     </div>
@@ -3113,6 +3162,7 @@ body{overflow-x:hidden}
       <button class="nav-item" data-page="AI Study Lab" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>AI Study Lab <span class="sl-nav-tag">NEW</span></button>
       <button class="nav-item" data-page="Assistant IA" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>Assistant IA</button>
       <button class="nav-item" data-page="Assistance" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-help"/></svg></span>Assistance</button>
+      <button class="nav-item" id="adminAccessNav" data-page="Gestion des inscriptions" type="button" style="display:none"><span class="nav-icon"><svg class="ico"><use href="#i-user"/></svg></span>Gestion des inscriptions <span class="badge" id="pendingAccessBadge" style="margin-left:auto">0</span></button>
 
       <div class="side-bottom">
         <strong>Votre espace étudiant</strong>
@@ -3598,6 +3648,8 @@ const authMessage = document.getElementById("authMessage");
 const loginTab = document.getElementById("loginTab");
 const signupTab = document.getElementById("signupTab");
 const nameGroup = document.getElementById("nameGroup");
+const filiereGroup = document.getElementById("filiereGroup");
+const semestreGroup = document.getElementById("semestreGroup");
 const forgotRow = document.getElementById("forgotRow");
 const submitBtn = document.getElementById("submitBtn");
 
@@ -3635,6 +3687,11 @@ function setMode(mode) {
   loginTab.classList.toggle("active", !isSignup);
   signupTab.classList.toggle("active", isSignup);
   nameGroup.classList.toggle("hidden", !isSignup);
+  filiereGroup.classList.toggle("hidden", !isSignup);
+  semestreGroup.classList.toggle("hidden", !isSignup);
+  document.getElementById("fullName").required = isSignup;
+  document.getElementById("signupFiliere").required = isSignup;
+  document.getElementById("signupSemestre").required = isSignup;
   forgotRow.classList.toggle("hidden", isSignup);
 
   document.getElementById("formTitle").textContent =
@@ -3642,7 +3699,7 @@ function setMode(mode) {
 
   document.getElementById("formSubtitle").textContent =
     isSignup
-      ? "Rejoignez votre communauté étudiante."
+      ? "Inscription réservée aux étudiants d’ISPITS Errachidia. Chaque compte doit être validé par l’administrateur."
       : "Connectez-vous à votre espace étudiant pour accéder à vos ressources.";
 
   submitBtn.textContent = isSignup ? "Créer mon compte →" : "Se connecter →";
@@ -3708,6 +3765,8 @@ function showDashboard(user) {
     displayName.trim().charAt(0).toUpperCase();
 
   updateProfileUI(user);
+  const adminAccessNav = document.getElementById("adminAccessNav");
+  if (adminAccessNav) annCheckAdmin().then(isAdmin => { adminAccessNav.style.display = isAdmin ? "flex" : "none"; }).catch(() => { adminAccessNav.style.display = "none"; });
   setGreeting();
   setStats();
 
@@ -3757,6 +3816,43 @@ function showAuth() {
 }
 
 // =====================================
+// VALIDATION ADMINISTRATIVE DES NOUVEAUX COMPTES
+// Les comptes historiques (sans ligne student_access) restent actifs.
+// Tout nouveau compte reçoit automatiquement le statut pending via un trigger Supabase.
+// =====================================
+let authGateUserId = null;
+let authGateBusy = false;
+async function routeAuthenticatedUser(user) {
+  if (!user) return;
+  if (currentUser?.id === user.id && !appView.classList.contains("hidden")) return;
+  if (authGateBusy && authGateUserId === user.id) return;
+  authGateBusy = true;
+  authGateUserId = user.id;
+  try {
+    const { data, error } = await db.from("student_access").select("status").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    if (data && data.status !== "approved") {
+      const statusText = data.status === "rejected" ? "Votre demande d’accès a été refusée. Contactez l’administrateur." :
+        data.status === "suspended" ? "Votre accès à la plateforme est suspendu. Contactez l’administrateur." :
+        "Votre inscription a bien été reçue. Votre compte est en attente de validation manuelle par l’administrateur d’ISPITS Errachidia.";
+      await db.auth.signOut();
+      showAuth();
+      showMessage(statusText, data.status === "rejected" || data.status === "suspended" ? "error" : "info");
+      return;
+    }
+    showDashboard(user);
+  } catch (e) {
+    console.error("Contrôle d’accès étudiant :", e);
+    await db.auth.signOut().catch(() => {});
+    showAuth();
+    showMessage("Impossible de vérifier votre autorisation. Réessayez dans quelques instants.", "error");
+  } finally {
+    authGateBusy = false;
+    authGateUserId = null;
+  }
+}
+
+// =====================================
 // SIGN UP / SIGN IN
 // =====================================
 authForm.addEventListener("submit", async (event) => {
@@ -3766,6 +3862,8 @@ authForm.addEventListener("submit", async (event) => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const fullName = document.getElementById("fullName").value.trim();
+  const filiere = document.getElementById("signupFiliere").value;
+  const semestre = document.getElementById("signupSemestre").value;
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Chargement...";
@@ -3773,13 +3871,14 @@ authForm.addEventListener("submit", async (event) => {
   try {
     if (currentMode === "signup") {
       if (!fullName) throw new Error("Veuillez saisir votre nom complet.");
+      if (!filiere || !semestre) throw new Error("Veuillez choisir votre filière et votre semestre.");
       if (password.length < 6) throw new Error("Le mot de passe doit contenir au moins 6 caractères.");
 
       const { data, error } = await db.auth.signUp({
         email,
         password,
         options: {
-          data: { full_name: fullName },
+          data: { full_name: fullName, filiere, semestre, institute: "ISPITS Errachidia" },
           emailRedirectTo: window.location.origin + window.location.pathname
         }
       });
@@ -3787,18 +3886,17 @@ authForm.addEventListener("submit", async (event) => {
       if (error) throw error;
 
       if (data.session && data.user) {
-        showDashboard(data.user);
-        showToast("Votre compte a été créé avec succès.");
+        await routeAuthenticatedUser(data.user);
       } else {
         showMessage(
-          "Inscription réussie ! Consultez votre boîte e-mail pour confirmer votre compte.",
+          "Demande d’inscription enregistrée. Confirmez votre adresse e-mail ; votre accès sera activé après validation manuelle par l’administrateur d’ISPITS Errachidia.",
           "success"
         );
       }
     } else {
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      showDashboard(data.user);
+      await routeAuthenticatedUser(data.user);
     }
   } catch (error) {
     showMessage(error.message || "Une erreur est survenue.", "error");
@@ -3970,6 +4068,11 @@ function openPage(pageName, arg) {
   if (pageName === "Assistance") {
     renderHelp();
     addBackButton(inner);
+    return;
+  }
+
+  if (pageName === "Gestion des inscriptions") {
+    renderStudentAccessAdmin();
     return;
   }
 
@@ -11370,6 +11473,44 @@ async function annCheckAdmin() {
   return val;
 }
 
+async function renderStudentAccessAdmin() {
+  const inner = document.getElementById("innerPage");
+  if (!(await annCheckAdmin())) { showToast("Accès réservé à l’administration."); showHome(); return; }
+  inner.innerHTML = `<div class="page-heading"><div class="eyebrow">ESPACE ADMINISTRATION</div><h1>Gestion des inscriptions</h1><p>Examinez les demandes et activez manuellement les comptes des étudiants d’ISPITS Errachidia.</p></div><div class="access-admin-wrap"><div class="access-kpis" id="accessKpis"><div class="access-kpi"><strong>—</strong><span>En attente</span></div><div class="access-kpi"><strong>—</strong><span>Comptes approuvés</span></div><div class="access-kpi"><strong>—</strong><span>Refusés / suspendus</span></div></div><div class="resource-panel"><div class="access-toolbar"><input id="accessSearch" type="search" placeholder="Rechercher par nom ou e-mail"><select id="accessFilter"><option value="pending">En attente</option><option value="all">Tous les comptes</option><option value="approved">Approuvés</option><option value="rejected">Refusés</option><option value="suspended">Suspendus</option></select><button type="button" class="ghost-btn" id="accessRefresh" style="width:auto;margin:0;padding:0 14px">Actualiser</button></div><div id="accessList" style="margin-top:16px"><p class="search-hint">Chargement des demandes…</p></div></div></div>`;
+  const list = inner.querySelector("#accessList"), filter = inner.querySelector("#accessFilter"), search = inner.querySelector("#accessSearch");
+  let records = [];
+  const statusLabel = {pending:"En attente",approved:"Approuvé",rejected:"Refusé",suspended:"Suspendu"};
+  const render = () => {
+    const f = filter.value, q = search.value.trim().toLowerCase();
+    const rows = records.filter(r => (f === "all" || r.status === f) && (!q || [r.full_name,r.email,r.filiere,r.semestre].join(" ").toLowerCase().includes(q)));
+    list.innerHTML = rows.length ? rows.map(r => `<article class="access-row"><div class="access-person"><strong>${esc(r.full_name || "Nom non renseigné")}</strong><small>${esc(r.email || "")}</small><small>${esc(r.filiere || "Option non renseignée")} · ${esc(r.semestre || "Semestre non renseigné")} · Demande du ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small><span class="access-state ${esc(r.status)}">${statusLabel[r.status] || esc(r.status)}</span></div><div class="access-actions">${r.status !== "approved" ? `<button class="approve" type="button" data-access-action="approved" data-access-id="${esc(r.user_id)}">Approuver</button>` : `<button type="button" data-access-action="suspended" data-access-id="${esc(r.user_id)}">Suspendre</button>`}${r.status !== "rejected" ? `<button class="reject" type="button" data-access-action="rejected" data-access-id="${esc(r.user_id)}">Refuser</button>` : `<button type="button" data-access-action="approved" data-access-id="${esc(r.user_id)}">Réactiver</button>`}</div></article>`).join("") : `<div class="resource-empty" style="min-height:160px"><div class="empty-icon">✓</div><h3>Aucun compte dans cette catégorie</h3><p>Les nouvelles demandes apparaîtront ici automatiquement.</p></div>`;
+  };
+  const load = async () => {
+    list.innerHTML = `<p class="search-hint">Chargement…</p>`;
+    const {data,error} = await db.from("student_access").select("user_id,email,full_name,filiere,semestre,status,created_at").order("created_at",{ascending:false});
+    if (error) { list.innerHTML = `<div class="warn">Impossible de charger les demandes : ${esc(error.message)}</div>`; return; }
+    records = data || [];
+    const pending = records.filter(x=>x.status==="pending").length, approved = records.filter(x=>x.status==="approved").length, blocked = records.filter(x=>["rejected","suspended"].includes(x.status)).length;
+    inner.querySelector("#accessKpis").innerHTML = `<div class="access-kpi"><strong>${pending}</strong><span>En attente</span></div><div class="access-kpi"><strong>${approved}</strong><span>Comptes approuvés</span></div><div class="access-kpi"><strong>${blocked}</strong><span>Refusés / suspendus</span></div>`;
+    const badge = document.getElementById("pendingAccessBadge"); if (badge) badge.textContent = String(pending);
+    render();
+  };
+  filter.addEventListener("change",render); search.addEventListener("input",render);
+  inner.querySelector("#accessRefresh").addEventListener("click",load);
+  list.addEventListener("click",async e=>{
+    const b=e.target.closest("[data-access-action]"); if(!b)return;
+    const status=b.dataset.accessAction, id=b.dataset.accessId;
+    const label=status==="approved"?"approuver":status==="rejected"?"refuser":"suspendre";
+    if(!confirm(`Confirmer : ${label} ce compte ?`))return;
+    b.disabled=true;
+    const {error}=await db.from("student_access").update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("user_id",id);
+    if(error){showToast("Échec de la mise à jour : "+error.message);b.disabled=false;return;}
+    showToast(status==="approved"?"Compte approuvé. L’étudiant peut maintenant se connecter.":status==="rejected"?"Demande refusée.":"Compte suspendu.");
+    await load();
+  });
+  await load();
+}
+
 function annSeen() { try { return localStorage.getItem(ANN_SEEN_KEY); } catch (e) { return null; } }
 function annMarkSeen(iso) { try { if (iso) localStorage.setItem(ANN_SEEN_KEY, iso); } catch (e) { /* ignoré */ } }
 
@@ -12776,7 +12917,7 @@ async function initializeApp() {
   }
 
   if (data.session?.user) {
-    showDashboard(data.session.user);
+    await routeAuthenticatedUser(data.session.user);
   } else {
     showAuth();
   }
@@ -12784,8 +12925,8 @@ async function initializeApp() {
 
 db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_IN" && session?.user) {
-    if (currentUser?.id === session.user.id) { currentUser = session.user; return; }
-    showDashboard(session.user);
+    if (currentUser?.id === session.user.id && !appView.classList.contains("hidden")) { currentUser = session.user; return; }
+    setTimeout(() => routeAuthenticatedUser(session.user), 0);
   }
 
   if (event === "SIGNED_OUT") {
