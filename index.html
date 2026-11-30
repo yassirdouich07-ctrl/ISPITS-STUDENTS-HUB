@@ -2843,6 +2843,47 @@ body{overflow-x:hidden}
 
 </style>
 
+
+<style id="ish-academic-space-v13">
+#studentSpacePage .academic-today-card{margin:0 0 15px;padding:clamp(16px,2.3vw,23px);border:1px solid #d9e9e7;border-radius:20px;background:linear-gradient(145deg,#f4fbf9 0%,#fff 62%);box-shadow:0 8px 26px rgba(20,57,76,.045);scroll-margin-top:90px}
+#studentSpacePage .academic-today-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+#studentSpacePage .academic-today-heading h2{margin:5px 0 4px;color:#193e53;font:800 clamp(17px,2vw,20px) Outfit,sans-serif;letter-spacing:-.25px}
+#studentSpacePage .academic-today-heading p{margin:0;color:#788d99;font-size:11px;line-height:1.6;max-width:650px}
+#studentSpacePage .academic-today-date{padding:7px 10px;border:1px solid #dcece8;border-radius:30px;background:#fff;color:#477b75;font-size:9px;font-weight:800;white-space:nowrap;text-transform:capitalize}
+#studentSpacePage .academic-today-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(190px,.75fr);gap:12px}
+#studentSpacePage .academic-today-focus{min-width:0;padding:18px;border:1px solid #dcebe8;border-radius:16px;background:radial-gradient(circle at 100% 0%,#dff5ee 0,transparent 36%),linear-gradient(130deg,#fff,#f7fcfa)}
+#studentSpacePage .academic-today-label{display:inline-flex;padding:6px 9px;border-radius:30px;background:#e5f5ef;color:#24766d;font-size:8px;font-weight:900;letter-spacing:1px}
+#studentSpacePage .academic-today-focus h3{margin:12px 0 7px;color:#1a4356;font:800 clamp(17px,2vw,21px)/1.25 Outfit,sans-serif;letter-spacing:-.35px}
+#studentSpacePage .academic-today-focus p{margin:0;color:#617b86;font-size:11px;line-height:1.75;max-width:690px;overflow-wrap:anywhere}
+#studentSpacePage .academic-today-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+#studentSpacePage .academic-today-actions button{min-height:39px;padding:10px 13px;border-radius:10px;font-size:10px;font-weight:850;cursor:pointer}
+#studentSpacePage .academic-today-primary{border:1px solid #173f58;background:linear-gradient(120deg,#173f58,#167f79);color:#fff;box-shadow:0 5px 13px #167f7920}
+#studentSpacePage .academic-today-secondary{border:1px solid #d9e7e8;background:#fff;color:#31596b}
+#studentSpacePage .academic-today-stats{display:grid;gap:8px;align-content:stretch}
+#studentSpacePage .academic-today-stats article{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1px solid #e5edef;border-radius:13px;background:#fff}
+#studentSpacePage .academic-today-stat-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#edf7f4;color:#16877f;font-size:16px;font-weight:900}
+#studentSpacePage .academic-today-stats strong{display:block;color:#1e4659;font:800 18px Outfit,sans-serif;line-height:1.1}
+#studentSpacePage .academic-today-stats small{display:block;margin-top:4px;color:#82949d;font-size:9px}
+#studentSpacePage .academic-today-footnote{display:flex;gap:7px;margin-top:12px;color:#82949d;font-size:9px;line-height:1.5}
+#studentSpacePage .academic-today-footnote span{color:#16877f;font-weight:900}
+#studentSpacePage .ish-academic-nav a.is-current{background:#eaf7f4;color:#137d75}
+#studentSpacePage #academicWeaknessAnchor{scroll-margin-top:90px}
+@media(max-width:700px){#studentSpacePage .academic-today-layout{grid-template-columns:1fr}#studentSpacePage .academic-today-stats{grid-template-columns:repeat(3,minmax(0,1fr))}#studentSpacePage .academic-today-stats article{align-items:flex-start;flex-direction:column;gap:6px;padding:9px}#studentSpacePage .academic-today-stats strong{font-size:16px}#studentSpacePage .academic-today-stats small{font-size:8px}}
+@media(max-width:420px){#studentSpacePage .academic-today-heading{flex-direction:column}#studentSpacePage .academic-today-date{align-self:flex-start}#studentSpacePage .academic-today-focus{padding:14px}#studentSpacePage .academic-today-actions{flex-direction:column}#studentSpacePage .academic-today-actions button{width:100%}}
+</style>
+
+<style>
+/* V14 — Guided focus session */
+.academic-focus-timer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr);gap:22px;align-items:center;margin:18px 0 20px;padding:22px;border:1px solid #d7e9e8;border-radius:20px;background:linear-gradient(135deg,#f5fbfb 0%,#f5f8ff 100%)}
+.focus-timer-copy h3{margin:5px 0 7px;color:#142d3c;font-size:19px}.focus-timer-copy p{margin:0 0 14px;color:#647783;font-size:13px;line-height:1.6}
+.focus-timer-controls{display:flex;gap:9px;max-width:560px}.focus-timer-controls input,.focus-timer-controls select{min-width:0;min-height:42px;border:1px solid #d7e1e8;border-radius:10px;background:#fff;padding:9px 11px;color:#173346;font:inherit}.focus-timer-controls input{flex:1}.focus-timer-controls select{width:105px}
+.focus-timer-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.focus-timer-buttons button{min-height:39px;border:0;border-radius:10px;padding:9px 14px;background:#087f83;color:#fff;font-weight:700;cursor:pointer}.focus-timer-buttons button:disabled{opacity:.45;cursor:not-allowed}.focus-timer-buttons .focus-reset{background:#e7eef2;color:#385363}.focus-timer-copy>small{display:block;margin-top:10px;color:#647783;font-size:11px}
+.focus-timer-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;padding:15px;border:1px solid #dce8ec;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(31,67,82,.05)}.focus-timer-clock strong{font-size:clamp(38px,5vw,54px);letter-spacing:-2px;line-height:1.1;color:#123c50;font-variant-numeric:tabular-nums}.focus-timer-clock>span{margin-top:8px;color:#64808a;font-size:10px;font-weight:800;letter-spacing:1.2px}.focus-timer-track{width:100%;height:6px;margin-top:17px;overflow:hidden;border-radius:9px;background:#e8eff1}.focus-timer-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#0d9488,#4d91c7);transition:width .3s}
+@media(max-width:650px){.academic-focus-timer{grid-template-columns:1fr;padding:16px;gap:14px}.focus-timer-clock{min-height:130px}.focus-timer-controls{flex-direction:column}.focus-timer-controls select{width:100%}.focus-timer-buttons button{flex:1}}
+</style>\n
+<style id="ish-v15-remediation-verified">
+.sc-verified{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1877f2;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle;box-shadow:0 0 0 2px #fff}.sc-adm.sc-verified{font-size:0;padding:0}.sc-adm.sc-verified:before{content:"✓";font-size:10px}.sc-remediation-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:13px 0;border-bottom:1px solid #e9eff3}.sc-remediation-row:last-child{border-bottom:0}.sc-remediation-copy{min-width:0;flex:1}.sc-remediation-copy strong{display:block;color:var(--navy);font-size:13px}.sc-remediation-copy small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:4px}.sc-remediation-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}.sc-remediation-pill{display:inline-flex;border-radius:99px;padding:3px 8px;background:#f0f4f7;color:#536575;font-size:10px;font-weight:800}.sc-remediation-pill.todo{background:#fff1e8;color:#a64b14}.sc-remediation-pill.progress{background:#eaf3ff;color:#245fa8}.sc-remediation-pill.mastered{background:#e8f7ef;color:#187447}.sc-remediation-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.sc-remediation-actions button{border:1px solid #dbe5eb;background:#fff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;color:#29465a;cursor:pointer}.sc-remediation-actions button.primary{background:#e9f6f4;border-color:#b9e3dc;color:#08776f}@media(max-width:600px){.sc-remediation-row{flex-direction:column}.sc-remediation-actions button{min-height:36px}}
+</style>
 </head>
 
 <body>
@@ -3318,7 +3359,7 @@ body{overflow-x:hidden}
           </div>
           <div class="academic-report-line"><button type="button" class="academic-report-btn" id="academicPrintReport">↧ Exporter mon rapport académique</button></div>
           <nav class="ish-academic-nav" aria-label="Navigation dans Mon espace">
-            <a href="#academicOverviewAnchor">Vue d’ensemble</a><a href="#academicModulesAnchor">Mes modules</a><a href="#academicAssessmentsAnchor">Évaluations</a><a href="#academicLearningAnchor">Intelligence d’apprentissage</a><a href="#academicCoachAnchor">Coach IA</a><a href="#academicPlannerAnchor">Planifier mes révisions</a>
+            <a href="#academicTodayAnchor" class="is-current">Plan du jour</a><a href="#academicOverviewAnchor">Vue d’ensemble</a><a href="#academicModulesAnchor">Mes modules</a><a href="#academicAssessmentsAnchor">Évaluations</a><a href="#academicLearningAnchor">Intelligence d’apprentissage</a><a href="#academicRemediationAnchor">Révision corrective</a><a href="#academicCoachAnchor">Coach IA</a><a href="#academicPlannerAnchor">Planifier mes révisions</a>
           </nav>
           <section class="campus-services" aria-label="Accès rapide aux services universitaires">
             <div class="campus-services-heading"><div><span class="sd-kicker">VOTRE CAMPUS NUMÉRIQUE</span><h2>Services académiques</h2><p>Retrouvez rapidement les espaces essentiels de votre parcours.</p></div><span class="campus-services-count">5 espaces</span></div>
@@ -3339,6 +3380,23 @@ body{overflow-x:hidden}
               <article class="academic-kpi"><span class="academic-kpi-icon violet">▤</span><small>Ressources travaillées</small><strong id="academicResourcesCount">—</strong><span>Activités enregistrées automatiquement</span></article>
             </div>
           </section>
+          <section class="academic-today-card" id="academicTodayAnchor" aria-label="Plan d’action quotidien">
+            <div class="academic-today-heading"><div><span class="sd-kicker">VOTRE PROCHAINE ÉTAPE</span><h2>Votre plan d’action du jour</h2><p>Une recommandation simple, construite à partir de vos révisions, de vos objectifs et de vos résultats.</p></div><span class="academic-today-date" id="academicTodayDate">Aujourd’hui</span></div>
+            <div class="academic-today-layout">
+              <article class="academic-today-focus" aria-live="polite">
+                <span class="academic-today-label" id="academicTodayLabel">PRIORITÉ DU JOUR</span>
+                <h3 id="academicTodayTitle">Construisons votre prochaine séance</h3>
+                <p id="academicTodayDescription">Vos recommandations apparaîtront ici à partir de vos activités enregistrées.</p>
+                <div class="academic-today-actions"><button type="button" class="academic-today-primary" id="academicTodayPrimary" data-academic-jump="academicLearningAnchor">Voir mes révisions</button><button type="button" class="academic-today-secondary" data-open="AI Study Lab">Ouvrir AI Student Lab ↗</button></div>
+              </article>
+              <div class="academic-today-stats" aria-label="Indicateurs du jour">
+                <article><span class="academic-today-stat-icon">↻</span><div><strong id="academicTodayDue">0</strong><small>Révisions dues</small></div></article>
+                <article><span class="academic-today-stat-icon">✓</span><div><strong id="academicTodayGoals">0/0</strong><small>Objectifs hebdomadaires</small></div></article>
+                <article><span class="academic-today-stat-icon">◎</span><div><strong id="academicTodayAccuracy">—</strong><small>Réussite aux QCM</small></div></article>
+              </div>
+            </div>
+            <div class="academic-today-footnote"><span>ⓘ</span> Les recommandations sont indicatives et reposent uniquement sur les données enregistrées dans votre espace. Elles ne constituent pas une note officielle.</div>
+          </section>
           <section class="academic-manual-panel" id="academicModulesAnchor" aria-label="Suivi académique personnel">
             <div class="academic-panel-heading"><div><span class="sd-kicker">SUIVI PERSONNALISÉ</span><h2>Mes modules et ma progression</h2><p>Ajoutez vos modules et actualisez votre niveau d’avancement. Ces valeurs sont vos auto-déclarations.</p></div><span class="academic-manual-tag">Automatique + manuel</span></div>
             <form class="academic-add-module" id="academicModuleForm"><input id="academicModuleName" maxlength="90" placeholder="Ex. Pharmacologie générale" required><button type="submit">+ Ajouter un module</button></form>
@@ -3346,6 +3404,14 @@ body{overflow-x:hidden}
           </section>
           <section class="academic-manual-panel academic-session-panel" aria-label="Journal des séances d'étude">
             <div class="academic-panel-heading"><div><span class="sd-kicker">JOURNAL D’APPRENTISSAGE</span><h2>Mes séances d’étude</h2><p>Enregistrez vos séances pour visualiser le temps consacré à vos révisions.</p></div></div>
+            <div class="academic-focus-timer" id="academicFocusTimer">
+              <div class="focus-timer-copy"><span class="sd-kicker">MODE CONCENTRATION</span><h3>Une séance guidée, sans distraction</h3><p>Choisissez une durée, concentrez-vous sur une seule tâche, puis votre séance sera ajoutée automatiquement à votre journal.</p>
+                <div class="focus-timer-controls"><input id="academicFocusSubject" maxlength="90" placeholder="Que voulez-vous travailler ? (ex. Pharmacologie)" aria-label="Sujet de la séance"><select id="academicFocusDuration" aria-label="Durée de concentration"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="50">50 min</option></select></div>
+                <div class="focus-timer-buttons"><button type="button" id="academicFocusStart">Démarrer la séance</button><button type="button" id="academicFocusPause" disabled>Pause</button><button type="button" id="academicFocusReset" class="focus-reset">Réinitialiser</button></div>
+                <small id="academicFocusStatus" aria-live="polite">Conseil : définissez un objectif précis avant de commencer.</small>
+              </div>
+              <div class="focus-timer-clock" aria-live="off"><strong id="academicFocusClock">25:00</strong><span id="academicFocusState">PRÊT À COMMENCER</span><div class="focus-timer-track"><span id="academicFocusProgress"></span></div></div>
+            </div>
             <form class="academic-session-form" id="academicSessionForm"><input id="academicSessionSubject" maxlength="90" placeholder="Module ou activité" required><input id="academicSessionDate" type="date" required><label class="academic-duration">Durée (min)<input id="academicSessionDuration" type="number" min="5" max="1440" step="5" value="60" required></label><button type="submit">Enregistrer</button></form>
             <div id="academicSessionList" class="academic-session-list"><div class="sd-empty-small">Aucune séance enregistrée pour le moment.</div></div>
           </section>
@@ -3369,7 +3435,7 @@ body{overflow-x:hidden}
               <div id="academicStudyChartSummary" class="academic-analysis-summary"><span>Cette semaine</span><strong>0 min</strong></div>
             </section>
           </div>
-          <section class="academic-v2-card academic-weakness-card" aria-label="Analyse des points à renforcer">
+          <section class="academic-v2-card academic-weakness-card" id="academicWeaknessAnchor" aria-label="Analyse des points à renforcer">
             <div class="academic-panel-heading"><div><span class="sd-kicker">APPRENTISSAGE ADAPTATIF</span><h2>Mes points à renforcer</h2><p>Analyse automatique des erreurs de vos QCM réalisés dans AI Student Lab.</p></div><span class="academic-manual-tag">Mis à jour après chaque QCM</span></div>
             <div id="academicWeaknessSummary" class="academic-analysis-summary"><span>Diagnostic personnel</span><strong>En attente du premier QCM</strong></div>
             <div id="academicWeaknessList" class="academic-weakness-list"><div class="sd-empty-small">Terminez un QCM dans AI Student Lab pour recevoir une analyse personnalisée de vos erreurs.</div></div>
@@ -3403,6 +3469,12 @@ body{overflow-x:hidden}
             </div>
             <div class="progression-panel progression-recommendations"><div class="progression-panel-title"><strong>Votre prochaine action recommandée</strong><small>Une suggestion fondée sur les révisions arrivées à échéance et vos résultats récents.</small></div><div id="academicLearningNext"><div class="sd-empty-small">Vos recommandations apparaîtront ici.</div></div></div>
             <p class="progression-footnote">La répétition espacée est une aide à l’organisation, pas une mesure médicale ou une preuve de maîtrise. Les intervalles évoluent selon votre auto-évaluation (« difficile », « moyen », « facile »). Les données insuffisantes sont signalées sans inventer de profil d’apprentissage.</p>
+          </section>
+          <section class="academic-v2-card academic-remediation-card" id="academicRemediationAnchor" aria-label="Révision corrective intelligente">
+            <div class="academic-panel-heading"><div><span class="sd-kicker">INTELLIGENT REMEDIATION · V15</span><h2>Révision corrective</h2><p>Transformez vos erreurs de QCM en priorités de révision. Une notion ne sera considérée comme maîtrisée qu’après validation explicite et des retests répétés.</p></div><span class="academic-manual-tag">Apprendre de ses erreurs</span></div>
+            <div id="academicRemediationSummary" class="progression-kpis"><div class="sd-empty-small">Analyse des erreurs enregistrées…</div></div>
+            <div id="academicRemediationList" class="progression-topics"><div class="sd-empty-small">Vos erreurs de QCM apparaîtront ici après vos premières évaluations.</div></div>
+            <p class="progression-footnote">Les questions non classées automatiquement restent identifiées par leur cours source. Le statut « Maîtrisée » est une validation de suivi pédagogique, pas une certification officielle.</p>
           </section>
           <section class="academic-v2-card academic-coach-card" id="academicCoachAnchor" aria-label="Coach académique intelligent">
             <div class="academic-panel-heading"><div><span class="sd-kicker">AI ACADEMIC COACH · V6</span><h2>Mon coach académique intelligent</h2><p>Un accompagnement personnalisé fondé sur vos réponses et vos erreurs réellement enregistrées.</p></div><span class="academic-manual-tag">IA</span></div>
@@ -4255,94 +4327,55 @@ function buildAtlas() {
 
 function renderAtlas(focusId = null) {
   const inner = document.getElementById("innerPage");
-  const layerDefs = [
-    ["skin", "Peau", "#d9a27f"], ["skeleton", "Squelette", "#d7c9a9"],
-    ["muscles", "Muscles", "#b94b48"], ["organs", "Organes", "#d77a83"],
-    ["vessels", "Vaisseaux", "#4779b9"], ["nerves", "Nerfs", "#d5a72e"]
-  ];
-  const systemNames = {skin:"Peau",skeleton:"Squelette",muscles:"Muscles",organs:"Organes",vessels:"Vaisseaux",nerves:"Nerfs",joints:"Articulations"};
+  const demoBase = "https://human-body-atlas.web.app/";
+  const maleUrl = demoBase + "?sex=male&audience=pro&tone=medium&quality=balanced";
+  const femaleUrl = demoBase + "?sex=female&audience=pro&tone=medium&quality=balanced";
   inner.innerHTML = `
     <div class="page-heading">
-      <div class="eyebrow">ATLAS ANATOMIQUE INTERACTIF · MODÈLES 3D DÉTAILLÉS</div>
+      <div class="eyebrow">ATLAS ANATOMIQUE · MODÈLES 3D HAUTE DÉFINITION</div>
       <h1>Atlas anatomique</h1>
-      <p>Explorez les structures anatomiques du corps humain masculin et féminin. Faites pivoter le modèle, zoomez, activez les systèmes et sélectionnez une structure.</p>
+      <p>Explorez un atlas médical interactif fondé sur des maillages anatomiques 3D issus de BodyParts3D et du NIH HuBMAP.</p>
     </div>
     <section class="at-pro-shell">
       <div class="at-pro-top">
-        <div><span class="at-pro-kicker">MODÈLE ANATOMIQUE</span><h2 id="atSexTitle">Corps humain · Masculin</h2><p id="atModelStatus" role="status">Préparation du modèle 3D…</p></div>
-        <div class="at-sex-switch" role="group" aria-label="Choisir le modèle anatomique">
-          <button type="button" class="on" data-sex="male">Masculin</button><button type="button" data-sex="female">Féminin</button>
-        </div>
+        <div><span class="at-pro-kicker">HUMAN BODY 3D ATLAS</span><h2>Modèles anatomiques masculin et féminin</h2><p>Peau réaliste, muscles, squelette, organes, vaisseaux et système nerveux.</p></div>
       </div>
-      <div class="at-pro-layout">
-        <div class="at-pro-view-column">
-          <div class="at-pro-view" id="atWrap">
-            <div class="at-pro-loader" id="atLoader"><span class="at-pro-spinner"></span><b>Chargement du modèle anatomique</b><small>Le premier chargement peut nécessiter quelques secondes selon la connexion.</small></div>
-            <div class="at-pro-badge">3D · INTERACTIF</div>
-            <div class="at-pro-controls"><button type="button" id="atZoomIn" aria-label="Zoom avant">＋</button><button type="button" id="atZoomOut" aria-label="Zoom arrière">－</button><button type="button" id="atHome" aria-label="Réinitialiser la vue">⌂</button></div>
-            <div class="at-pro-hint">Glissez pour tourner · Pincez pour zoomer · Touchez une structure pour la sélectionner</div>
-          </div>
-          <div class="at-pro-views"><button type="button" data-view="front">Face</button><button type="button" data-view="back">Dos</button><button type="button" data-view="left">Profil gauche</button><button type="button" data-view="right">Profil droit</button></div>
-        </div>
-        <aside class="at-pro-side">
-          <div class="at-pro-panel"><div class="at-pro-panel-title">Systèmes anatomiques</div><div class="at-pro-layers" id="atLayers">${layerDefs.map(([k,n,c])=>`<label><input type="checkbox" data-layer="${k}" ${k==='muscles'?'':'checked'}><i style="--layer:${c}"></i><span>${n}</span></label>`).join("")}</div></div>
-          <div class="at-pro-panel at-pro-selected" id="atInfo"><div class="at-pro-panel-title">Structure sélectionnée</div><strong>Aucune structure sélectionnée</strong><p>Sélectionnez une partie du modèle 3D ou utilisez la recherche anatomique.</p></div>
-        </aside>
+      <div class="at-launch-grid">
+        <article class="at-launch-card">
+          <div class="at-launch-art at-launch-male"><span>♂</span><small>MODÈLE 3D</small></div>
+          <div class="at-launch-body"><span class="at-pro-kicker">ANATOMIE MASCULINE</span><h3>Modèle masculin</h3><p>Exploration interactive des couches anatomiques, des organes et des structures corporelles.</p><a class="at-launch-btn" href="${maleUrl}" target="_blank" rel="noopener noreferrer">Ouvrir le modèle masculin <span>↗</span></a></div>
+        </article>
+        <article class="at-launch-card">
+          <div class="at-launch-art at-launch-female"><span>♀</span><small>MODÈLE 3D</small></div>
+          <div class="at-launch-body"><span class="at-pro-kicker">ANATOMIE FÉMININE</span><h3>Modèle féminin</h3><p>Exploration interactive avec structures reproductives féminines et organes de référence NIH HuBMAP.</p><a class="at-launch-btn" href="${femaleUrl}" target="_blank" rel="noopener noreferrer">Ouvrir le modèle féminin <span>↗</span></a></div>
+        </article>
       </div>
-      <div class="at-pro-search-panel"><div class="at-pro-panel-title">Explorateur des structures</div><input id="atQ" class="rg-search" type="search" placeholder="Rechercher : cœur, fémur, foie, uterus…" autocomplete="off"><div class="at-pro-results-meta" id="atCount">Chargement du catalogue…</div><div class="at-pro-results" id="atList"></div></div>
-      <div class="at-pro-credit"><b>Sources des modèles 3D</b><br>Open Anatomy 3D · modèles anatomiques adaptés de BodyParts3D (DBCLS), HuBMAP Human Reference Atlas et MakeHuman. Modèles sous licence CC BY 4.0. Code du viewer Three.js. <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">Crédits et licence</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.<br><small>Outil pédagogique. Ne remplace pas les atlas de référence ni l’enseignement anatomique.</small></div>
+      <div class="at-launch-features">
+        <div><b>2 200+</b><span>structures anatomiques nommées</span></div>
+        <div><b>6</b><span>couches anatomiques</span></div>
+        <div><b>360°</b><span>rotation et zoom interactifs</span></div>
+      </div>
+      <div class="at-pro-credit"><b>Sources scientifiques et licences</b><br>Maillages anatomiques BodyParts3D / DBCLS et NIH HuBMAP Human Reference Atlas. Les données sont distribuées sous licences Creative Commons indiquées par leurs auteurs. Cette intégration ouvre le visualiseur du projet source afin de conserver son moteur 3D, ses matériaux et ses fonctions interactives sans recopier son code propriétaire/non explicitement licencié.<br><a href="https://github.com/enriquekalven/human-body-atlas" target="_blank" rel="noopener noreferrer">Consulter le projet et les crédits</a> · <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener noreferrer">NIH HuBMAP</a> · <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener noreferrer">BodyParts3D</a></div>
+      <div class="at-launch-note"><b>À propos de l'ouverture</b><p>Le visualiseur source interdit actuellement l'affichage dans une fenêtre intégrée externe. Les modèles s'ouvrent donc dans un nouvel onglet pour garantir le fonctionnement complet du moteur 3D.</p></div>
     </section>
+    <style>
+      .at-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+      .at-launch-card{overflow:hidden;border:1px solid #dce7eb;border-radius:18px;background:#fff;box-shadow:0 10px 28px #183b520d}
+      .at-launch-art{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#40556b,#111d2b 72%);color:#fff}
+      .at-launch-art:before{content:"";position:absolute;width:155px;height:155px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+      .at-launch-art span{position:relative;font:300 112px/1 Arial;color:#e8c5ad;text-shadow:0 8px 30px #0008}
+      .at-launch-female{background:radial-gradient(circle at 50% 38%,#71536a,#211b2d 72%)}
+      .at-launch-female span{color:#f0c9d7}
+      .at-launch-art small{position:absolute;bottom:13px;left:15px;font-size:9px;letter-spacing:1.8px;color:#ffffffb5;font-weight:800}
+      .at-launch-body{padding:19px}.at-launch-body h3{margin:6px 0;color:#173b53;font:800 19px Outfit,sans-serif}.at-launch-body p{min-height:42px;margin:0 0 16px;color:#728590;font-size:12px;line-height:1.7}
+      .at-launch-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-radius:11px;background:#0d8e85;color:white;text-decoration:none;font-size:12px;font-weight:800}.at-launch-btn:hover{background:#08756e}
+      .at-launch-features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.at-launch-features div{padding:15px;border:1px solid #e0e8eb;border-radius:13px;background:#fff;text-align:center}.at-launch-features b{display:block;color:#147f78;font:800 22px Outfit,sans-serif}.at-launch-features span{display:block;margin-top:4px;color:#748792;font-size:10px}
+      .at-launch-note{margin-top:12px;padding:13px 15px;border:1px solid #e5ebef;border-radius:12px;background:#f8fbfc;color:#607782;font-size:11px;line-height:1.65}.at-launch-note p{margin:5px 0 0}
+      @media(max-width:680px){.at-launch-grid{grid-template-columns:1fr}.at-launch-art{height:185px}.at-launch-body p{min-height:0}.at-launch-features{gap:6px}.at-launch-features div{padding:11px 5px}.at-launch-features b{font-size:18px}.at-launch-features span{font-size:9px}}
+    </style>
     <div class="bottom-footer">ISPITS STUDENTS HUB · Plateforme pédagogique indépendante · 2026</div>`;
-  addBackButton(inner); window.scrollTo(0, 0);
-
-  const wrap=inner.querySelector('#atWrap'), loader=inner.querySelector('#atLoader'), status=inner.querySelector('#atModelStatus');
-  const info=inner.querySelector('#atInfo'), list=inner.querySelector('#atList'), count=inner.querySelector('#atCount'), search=inner.querySelector('#atQ');
-  let THREE=null, renderer=null, scene=null, camera=null, controls=null, raycaster=null, pointer=null, currentRoot=null, catalog=[], currentSex='male', selected=null, frameId=0, disposed=false;
-  const modelBase='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/';
-  const catalogUrl='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json';
-  const setStatus=t=>{if(status)status.textContent=t;};
-  const showError=(msg)=>{loader.innerHTML=`<b>Le modèle 3D n’a pas pu être chargé</b><small>${esc(msg)}<br>Vérifiez la connexion Internet puis réessayez.</small><button type="button" id="atRetry" class="primary-btn" style="margin-top:12px">Réessayer</button>`;const b=loader.querySelector('#atRetry');if(b)b.addEventListener('click',()=>loadSex(currentSex));setStatus('Modèle indisponible pour le moment.');};
-  const initThree=async()=>{
-    if(THREE)return;
-    const [t,oc,gltf,meshopt]=await Promise.all([
-      import('https://esm.sh/three@0.170.0'),
-      import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js'),
-      import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'),
-      import('https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js')
-    ]);
-    THREE=t; window.__ishAtlasModules={OrbitControls:oc.OrbitControls,GLTFLoader:gltf.GLTFLoader,MeshoptDecoder:meshopt.MeshoptDecoder};
-    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6)); renderer.setSize(wrap.clientWidth,wrap.clientHeight);
-    renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
-    renderer.domElement.className='at-pro-canvas'; renderer.domElement.setAttribute('aria-label','Modèle anatomique 3D interactif'); wrap.insertBefore(renderer.domElement,loader);
-    scene=new THREE.Scene(); scene.background=new THREE.Color('#edf3f6');
-    camera=new THREE.PerspectiveCamera(34,wrap.clientWidth/Math.max(1,wrap.clientHeight),0.01,30); camera.position.set(0.12,0.95,3.2);
-    controls=new window.__ishAtlasModules.OrbitControls(camera,renderer.domElement); controls.target.set(0,0.86,0); controls.enableDamping=true; controls.dampingFactor=.075; controls.minDistance=1.1; controls.maxDistance=5.8; controls.maxPolarAngle=Math.PI*.94; controls.update();
-    scene.add(new THREE.HemisphereLight(0xffffff,0x8996a0,2.0));
-    const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(2.5,3.5,4);scene.add(key);
-    const fill=new THREE.DirectionalLight(0xd7e9ff,1.2);fill.position.set(-3,1.5,-2);scene.add(fill);
-    raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
-    renderer.domElement.addEventListener('pointerup',onPick);
-    const ro=new ResizeObserver(()=>{if(!renderer||!camera)return;const w=Math.max(1,wrap.clientWidth),h=Math.max(1,wrap.clientHeight);renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();});ro.observe(wrap);wrap._atlasResizeObserver=ro;
-    const animate=()=>{if(disposed||!document.body.contains(wrap))return;frameId=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};animate();
-  };
-  const onPick=e=>{if(!currentRoot||!renderer)return;const r=renderer.domElement.getBoundingClientRect();pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObject(currentRoot,true);const hit=hits.find(h=>h.object?.userData?.atlasKey);if(hit){const item=catalog.find(x=>x.key===hit.object.userData.atlasKey);if(item)selectStructure(item,hit.object);}};
-  const systemLabel=k=>systemNames[k]||k;
-  const selectStructure=(item,obj)=>{selected=item;info.innerHTML=`<div class="at-pro-panel-title">${esc(systemLabel(item.system))}</div><strong>${esc(item.label)}</strong><p>${esc(item.category||'Structure anatomique')} · Identifiant : ${esc(item.key)}</p><small>Élément du modèle 3D ${currentSex==='male'?'masculin':'féminin'}.</small>`;if(currentRoot){currentRoot.traverse(o=>{if(o.isMesh&&o.userData.atlasKey){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(m&&m.emissive){m.emissive.set(o===obj?0x315e62:0x000000);m.emissiveIntensity=o===obj?.45:0;}});}});}};
-  const drawResults=()=>{const q=(search.value||'').trim().toLocaleLowerCase();const rows=catalog.filter(x=>(!q||`${x.label} ${x.key} ${x.category} ${x.system}`.toLocaleLowerCase().includes(q))&&(x.sex?x.sex===currentSex:true));count.textContent=`${rows.length} structure(s) répertoriée(s)`;list.innerHTML=rows.slice(0,70).map(x=>`<button type="button" class="at-pro-result" data-key="${esc(x.key)}"><span><b>${esc(x.label)}</b><small>${esc(systemLabel(x.system))} · ${esc(x.category||'Anatomie')}</small></span><i>›</i></button>`).join('')||'<div class="at-pro-empty">Aucune structure trouvée. Essayez un autre terme.</div>';list.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{const item=catalog.find(x=>x.key===b.dataset.key);if(!item)return;const node=currentRoot?.getObjectByName(item.key);if(node){selectStructure(item,node);const box=new THREE.Box3().setFromObject(node);if(!box.isEmpty()){const c=box.getCenter(new THREE.Vector3());controls.target.copy(c);camera.position.set(c.x+.15,c.y+.12,c.z+1.25);controls.update();}}else{selectStructure(item,null);}}));};
-  const loadSex=async sex=>{currentSex=sex;selected=null;inner.querySelectorAll('[data-sex]').forEach(b=>b.classList.toggle('on',b.dataset.sex===sex));inner.querySelector('#atSexTitle').textContent=`Corps humain · ${sex==='male'?'Masculin':'Féminin'}`;loader.style.display='flex';loader.innerHTML='<span class="at-pro-spinner"></span><b>Chargement du modèle anatomique</b><small>Le modèle détaillé est téléchargé à la première ouverture.</small>';setStatus('Téléchargement du modèle 3D…');try{await initThree();if(currentRoot){scene.remove(currentRoot);currentRoot.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose?.());});currentRoot=null;}const {GLTFLoader,MeshoptDecoder}=window.__ishAtlasModules;const gltfLoader=new GLTFLoader();gltfLoader.setMeshoptDecoder(MeshoptDecoder);const gltf=await gltfLoader.loadAsync(modelBase+`anatomy-${sex}.glb`);currentRoot=gltf.scene;currentRoot.traverse(o=>{if(o.isMesh){o.userData.atlasKey=o.name; if(o.material){const mats=Array.isArray(o.material)?o.material:[o.material];o.material=Array.isArray(o.material)?mats.map(m=>m.clone()):o.material.clone();}}});scene.add(currentRoot);const layerState={skin:true,skeleton:true,muscles:false,organs:true,vessels:true,nerves:true};inner.querySelectorAll('[data-layer]').forEach(c=>{c.checked=layerState[c.dataset.layer]!==false;c.onchange=()=>{const group=currentRoot.getObjectByName(c.dataset.layer);if(group)group.visible=c.checked;};const group=currentRoot.getObjectByName(c.dataset.layer);if(group)group.visible=c.checked;});camera.position.set(0.12,0.95,3.2);controls.target.set(0,0.86,0);controls.update();loader.style.display='none';setStatus('Modèle 3D chargé · 147 structures dans le catalogue.');drawResults();}catch(err){console.error('Atlas 3D:',err);showError(err?.message||'Erreur de chargement');}};
-  inner.querySelectorAll('[data-sex]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.sex!==currentSex)loadSex(b.dataset.sex);}));
-  inner.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(!camera||!controls)return;const d=3.2,view=b.dataset.view;camera.position.set(view==='left'?-d:view==='right'?d:0,0.95,view==='back'?-d:view==='front'?d:0);controls.target.set(0,.86,0);controls.update();}));
-  inner.querySelector('#atZoomIn').addEventListener('click',()=>{if(camera&&controls){camera.position.multiplyScalar(.82);controls.update();}});
-  inner.querySelector('#atZoomOut').addEventListener('click',()=>{if(camera&&controls){camera.position.multiplyScalar(1.2);controls.update();}});
-  inner.querySelector('#atHome').addEventListener('click',()=>{if(camera&&controls){camera.position.set(.12,.95,3.2);controls.target.set(0,.86,0);controls.update();}});
-  search.addEventListener('input',drawResults);
-  fetch(catalogUrl).then(r=>{if(!r.ok)throw new Error('Catalogue indisponible');return r.json();}).then(data=>{catalog=Array.isArray(data)?data:[];drawResults();if(focusId){const old=ATLAS_INFO.find(x=>x.id===focusId);if(old){const match=catalog.find(x=>x.label.toLowerCase().includes(old.name.toLowerCase())||old.name.toLowerCase().includes(x.label.toLowerCase()));if(match){search.value=match.label;drawResults();}}}}).catch(()=>{count.textContent='Le catalogue détaillé sera disponible après le chargement du modèle.';});
-  loadSex('male');
-  const cleanup=()=>{disposed=true;cancelAnimationFrame(frameId);wrap._atlasResizeObserver?.disconnect();renderer?.domElement?.removeEventListener('pointerup',onPick);controls?.dispose();renderer?.dispose();};
-  // Libérer le contexte WebGL lorsque l'utilisateur quitte l'atlas.
-  const oldOpenPage=window.openPage;
-  const cleanupTimer=setInterval(()=>{if(!document.body.contains(wrap)){clearInterval(cleanupTimer);cleanup();}},1000);
+  addBackButton(inner);
+  window.scrollTo(0, 0);
 }
 
 // =====================================
@@ -6459,7 +6492,7 @@ async function renderPartage() {
     const b = root.querySelector("#scRetry"); if (b) b.onclick = () => renderPartage();
   };
   const findPost = id => S.pinned.concat(S.posts).find(p => p.id === id);
-  const isAdm = (id, n) => n === "ISH" ? `<span class="sc-adm off">Officiel ✓</span>` : (S.adm.has(id) ? `<span class="sc-adm">Admin</span>` : "");
+  const isAdm = (id, n) => n === "ISH" ? `<span class="sc-adm off">Officiel ✓</span>` : (S.adm.has(id) ? `<span class="sc-adm sc-verified" title="Compte administrateur vérifié" aria-label="Compte administrateur vérifié">✓</span>` : "");
   const who = (id, n, cls) => `<button type="button" class="sc-au${cls ? " " + cls : ""}" data-u="${esc(id)}">${cls === "nm" ? esc(n || "Étudiant") : shAv(n)}</button>`;
 
   // ---------- Choix de l'option (une seule fois) ----------
@@ -6601,7 +6634,7 @@ async function renderPartage() {
   // ---------- Profil d'un étudiant ----------
   const fmtJoined = d => d ? new Date(d).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) : "";
   const profileHTML = d => {
-    const self = d.id === me, badge = d.official ? `<span class="sc-adm off">Officiel ✓</span>` : (d.admin ? `<span class="sc-adm">Admin</span>` : "");
+    const self = d.id === me, badge = d.official ? `<span class="sc-adm off">Officiel ✓</span>` : ((d.admin || S.adm.has(d.id)) ? `<span class="sc-adm sc-verified" title="Compte administrateur vérifié" aria-label="Compte administrateur vérifié">✓</span>` : "");
     const chips = [d.option_name ? "🎓 " + d.option_name : "", d.semestre ? "Semestre " + d.semestre : "", d.filiere ? d.filiere : "", d.joined ? "Membre depuis " + fmtJoined(d.joined) : ""].filter(Boolean);
     return `<button type="button" class="tt-chip sc-back" data-a="back">← Retour à la communauté</button>
       <div class="sc-prof"><div class="sc-prof-cover" style="--h:${shHue(d.name)}"></div>
@@ -11561,7 +11594,7 @@ function csMerge(k, a, b) {
     if (ta > tb) return a;
     if (tb > ta) return b;
     const mergeById = (left, right) => [...new Map([...(left || []), ...(right || [])].filter(x => x && x.id).map(x => [x.id, x])).values()];
-    return { ...a, ...b, goals: mergeById(a?.goals, b?.goals), events: mergeById(a?.events, b?.events), academicModules: mergeById(a?.academicModules, b?.academicModules), studySessions: mergeById(a?.studySessions, b?.studySessions), assessments: mergeById(a?.assessments, b?.assessments), qcmAttempts: mergeById(a?.qcmAttempts, b?.qcmAttempts), academicCoachSessions: mergeById(a?.academicCoachSessions, b?.academicCoachSessions), academicOrchestratorPlans: mergeById(a?.academicOrchestratorPlans, b?.academicOrchestratorPlans), academicReadinessSessions: mergeById(a?.academicReadinessSessions, b?.academicReadinessSessions), academicSpacedReviews: mergeById(a?.academicSpacedReviews, b?.academicSpacedReviews), skills: { ...(a?.skills || {}), ...(b?.skills || {}) }, _updatedAt: a?._updatedAt || b?._updatedAt || new Date().toISOString() };
+    return { ...a, ...b, goals: mergeById(a?.goals, b?.goals), events: mergeById(a?.events, b?.events), academicModules: mergeById(a?.academicModules, b?.academicModules), studySessions: mergeById(a?.studySessions, b?.studySessions), assessments: mergeById(a?.assessments, b?.assessments), qcmAttempts: mergeById(a?.qcmAttempts, b?.qcmAttempts), academicCoachSessions: mergeById(a?.academicCoachSessions, b?.academicCoachSessions), academicOrchestratorPlans: mergeById(a?.academicOrchestratorPlans, b?.academicOrchestratorPlans), academicReadinessSessions: mergeById(a?.academicReadinessSessions, b?.academicReadinessSessions), academicSpacedReviews: mergeById(a?.academicSpacedReviews, b?.academicSpacedReviews), academicRemediations: mergeById(a?.academicRemediations, b?.academicRemediations), skills: { ...(a?.skills || {}), ...(b?.skills || {}) }, _updatedAt: a?._updatedAt || b?._updatedAt || new Date().toISOString() };
   }
   return (a && b && typeof a === "object" && typeof b === "object") ? Object.assign({}, a, b) : b;
 }
@@ -11968,6 +12001,131 @@ function renderAcademicLearningIntelligence(state){
  if(queue&&!queue.dataset.learningBound){queue.addEventListener('click',e=>{const b=e.target.closest('[data-learning-rate]');if(!b)return;const st=sdReadState(),arr=st.academicSpacedReviews||[],r=arr.find(x=>x.id===b.dataset.learningId);if(!r)return;const rating=b.dataset.learningRate;const intervals={hard:1,medium:[1,3,6,10,16,24,35],easy:[2,5,10,20,35,55,80]};if(rating==='hard'){r.repetitions=0;r.interval=1;}else{r.repetitions=(r.repetitions||0)+1;const seq=intervals[rating];r.interval=seq[Math.min(r.repetitions-1,seq.length-1)];}r.lastRating=rating;r.lastReviewed=academicLearningDate(new Date());r.dueDate=academicLearningAddDays(r.lastReviewed,r.interval);r.updatedAt=new Date().toISOString();sdWriteState(st);renderStudentPlanner();if(typeof showToast==='function')showToast('Votre prochaine révision a été reprogrammée.');});queue.dataset.learningBound='1';}
 }
 
+// V13 — Une seule prochaine action prioritaire, calculée à partir des données de l’étudiant.
+function renderAcademicDailyFocus(state){
+ const root=document.getElementById('academicTodayAnchor');if(!root)return;
+ const st=state||sdReadState(),today=academicLearningDate(new Date());
+ const attempts=Array.isArray(st.qcmAttempts)?st.qcmAttempts:[];
+ const reviews=Array.isArray(st.academicSpacedReviews)?st.academicSpacedReviews:[];
+ const due=reviews.filter(x=>x&&x.dueDate&&x.dueDate<=today).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)));
+ const weekGoals=(Array.isArray(st.goals)?st.goals:[]).filter(g=>g.week===sdWeekKey());
+ const completed=weekGoals.filter(g=>g.done).length;
+ const questions=attempts.reduce((n,a)=>n+(Number(a.total)||0),0);
+ const correct=attempts.reduce((n,a)=>n+(Number(a.score)||0),0);
+ const accuracy=questions?Math.round(correct/questions*100):null;
+ const sessions=(Array.isArray(st.studySessions)?st.studySessions:[]);
+ const recentSessions=sessions.filter(x=>x.date&&((Date.now()-new Date(x.date+'T12:00:00').getTime())>=0)&&((Date.now()-new Date(x.date+'T12:00:00').getTime())<=7*86400000));
+ const errors={};
+ attempts.forEach(a=>{
+   const rows=Array.isArray(a.responses)?a.responses:[];
+   if(rows.length){rows.forEach(r=>{if(r&&r.correct===false){const c=r.classification||academicClassifyQuestion(r.question||'',r.sourceTitle||a.sourceTitle||'',r.explanation||'');const k=c&&c.topic&&c.topic!=='Notion non identifiée automatiquement'?c.topic:(r.sourceTitle||a.sourceTitle||'Cours à revoir');errors[String(k)]=(errors[String(k)]||0)+1;}});}
+   else (Array.isArray(a.errors)?a.errors:[]).forEach(e=>{const k=String(e.sourceTitle||a.sourceTitle||'Cours à revoir').trim();errors[k]=(errors[k]||0)+1;});
+ });
+ const weakest=Object.entries(errors).sort((a,b)=>b[1]-a[1])[0];
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ set('academicTodayDate',new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date()));
+ set('academicTodayDue',String(due.length));set('academicTodayGoals',`${completed}/${weekGoals.length}`);set('academicTodayAccuracy',accuracy===null?'—':accuracy+'%');
+ const title=document.getElementById('academicTodayTitle'),desc=document.getElementById('academicTodayDescription'),tag=document.getElementById('academicTodayLabel'),primary=document.getElementById('academicTodayPrimary');
+ if(!title||!desc||!tag||!primary)return;
+ let model;
+ if(due.length){
+   const first=due[0],topic=String(first.topic||'une notion à consolider');
+   model={tag:'RÉPÉTITION ESPACÉE',title:`Révisez ${due.length>1?due.length+' notions dues':'votre notion du jour'}`,description:`Commencez par rappeler « ${topic} » sans regarder le cours, puis vérifiez vos lacunes et classez la difficulté après la révision. Une séance de 15 à 20 minutes suffit pour démarrer.`,button:'Accéder à mes révisions',target:'academicLearningAnchor'};
+ }else if(weakest){
+   model={tag:'À PARTIR DE VOS ERREURS QCM',title:`Renforcez : ${weakest[0]}`,description:`Cette notion ou ce cours concentre ${weakest[1]} erreur(s) dans vos tentatives enregistrées. Relisez la correction, reformulez l’idée essentielle, puis faites un court QCM ciblé.`,button:'Voir mes points à renforcer',target:'academicWeaknessAnchor'};
+ }else if(weekGoals.length>completed){
+   const nextGoal=weekGoals.find(g=>!g.done);
+   model={tag:'OBJECTIF DE LA SEMAINE',title:'Avancez sur un objectif concret',description:`Votre prochaine priorité : « ${String(nextGoal?.text||'Terminer une séance de révision')} ». Découpez-la en une séance courte et cochez-la une fois réellement terminée.`,button:'Voir mes objectifs',target:'smartDashboard'};
+ }else if(!attempts.length){
+   model={tag:'DÉMARRAGE GUIDÉ',title:'Transformez un cours en apprentissage actif',description:'Importez un cours dans AI Student Lab, commencez par un résumé structuré, puis vérifiez votre compréhension avec un QCM. Vos premiers résultats alimenteront automatiquement votre suivi.',button:'Ouvrir AI Student Lab',target:'open'};
+ }else if(recentSessions.length<2){
+   model={tag:'RÉGULARITÉ',title:'Installez un rythme de révision durable',description:`Vous avez enregistré ${recentSessions.length} séance(s) au cours des 7 derniers jours. Programmez une séance courte, puis terminez-la par un rappel actif ou quelques questions.`,button:'Planifier une séance',target:'academicPlannerAnchor'};
+ }else{
+   model={tag:'CONSOLIDATION',title:'Confirmez vos acquis par le rappel actif',description:`Votre réussite cumulée aux QCM est de ${accuracy}% sur ${questions} question(s). Essayez d’expliquer une notion sans support, puis vérifiez-la avec un nouvel entraînement.`,button:'Faire un nouvel entraînement',target:'open'};
+ }
+ tag.textContent=model.tag;title.textContent=model.title;desc.textContent=model.description;primary.textContent=model.button;
+ if(model.target==='open'){primary.dataset.academicOpen='AI Study Lab';delete primary.dataset.academicJump;}else{delete primary.dataset.academicOpen;primary.dataset.academicJump=model.target;}
+ if(!root.dataset.jumpBound){root.addEventListener('click',e=>{const launch=e.target.closest('[data-academic-open]');if(launch){if(typeof openPage==='function')openPage(launch.dataset.academicOpen);return;}const b=e.target.closest('[data-academic-jump]');if(!b)return;const target=document.getElementById(b.dataset.academicJump);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}});root.dataset.jumpBound='1';}
+}
+
+
+// V14 — Focus timer: records only fully completed guided sessions.
+function academicFocusFormat(seconds){
+ const n=Math.max(0,Math.ceil(Number(seconds)||0));
+ return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+}
+function academicFocusPaint(){
+ const t=window.academicFocusTimerState||{status:'idle',duration:25,remaining:1500};
+ const clock=document.getElementById('academicFocusClock'),state=document.getElementById('academicFocusState'),progress=document.getElementById('academicFocusProgress');
+ const start=document.getElementById('academicFocusStart'),pause=document.getElementById('academicFocusPause'),duration=document.getElementById('academicFocusDuration');
+ if(!clock||!state)return;
+ clock.textContent=academicFocusFormat(t.remaining);
+ state.textContent=t.status==='running'?'SÉANCE EN COURS':t.status==='paused'?'EN PAUSE':t.status==='done'?'SÉANCE TERMINÉE':'PRÊT À COMMENCER';
+ if(progress)progress.style.width=`${Math.min(100,Math.max(0,(1-t.remaining/(t.duration*60))*100))}%`;
+ if(start){start.textContent=t.status==='paused'?'Reprendre':'Démarrer la séance';start.disabled=t.status==='running'||t.status==='done';}
+ if(pause)pause.disabled=t.status!=='running';
+ if(duration)duration.disabled=t.status==='running'||t.status==='paused';
+}
+function academicFocusStopInterval(){if(window.academicFocusInterval){clearInterval(window.academicFocusInterval);window.academicFocusInterval=null;}}
+function academicFocusTick(){
+ const t=window.academicFocusTimerState;if(!t||t.status!=='running')return;
+ t.remaining=Math.max(0,Math.ceil((t.endsAt-Date.now())/1000));
+ academicFocusPaint();
+ if(t.remaining<=0){
+   academicFocusStopInterval();t.status='done';academicFocusPaint();
+   const st=sdReadState();st.studySessions=Array.isArray(st.studySessions)?st.studySessions:[];
+   st.studySessions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),subject:t.subject,date:academicLearningDate(new Date()),duration:t.duration,source:'focus_timer',completedAt:new Date().toISOString()});
+   sdWriteState(st);
+   const status=document.getElementById('academicFocusStatus');if(status)status.textContent='Bravo ! Votre séance terminée a été enregistrée dans votre journal d’apprentissage.';
+   if(typeof showToast==='function')showToast('Séance de concentration terminée et enregistrée.');
+   renderStudentPlanner();
+ }
+}
+function academicBindFocusTimer(){
+ const root=document.getElementById('academicFocusTimer');if(!root)return;
+ if(!window.academicFocusTimerState)window.academicFocusTimerState={status:'idle',duration:25,remaining:1500,subject:''};
+ const t=window.academicFocusTimerState;
+ const subject=document.getElementById('academicFocusSubject'),duration=document.getElementById('academicFocusDuration'),start=document.getElementById('academicFocusStart'),pause=document.getElementById('academicFocusPause'),reset=document.getElementById('academicFocusReset');
+ if(!root.dataset.bound){
+   root.dataset.bound='1';
+   duration?.addEventListener('change',()=>{if(t.status!=='running'&&t.status!=='paused'){t.duration=Number(duration.value)||25;t.remaining=t.duration*60;academicFocusPaint();}});
+   start?.addEventListener('click',()=>{
+     if(t.status==='running'||t.status==='done')return;
+     if(t.status==='idle'){t.duration=Number(duration.value)||25;t.remaining=t.duration*60;t.subject=subject?.value.trim()||'';}
+     if(!t.subject){if(subject){subject.focus();subject.setCustomValidity('Indiquez le sujet de votre séance.');subject.reportValidity();subject.addEventListener('input',()=>subject.setCustomValidity(''),{once:true});}return;}
+     t.status='running';t.endsAt=Date.now()+t.remaining*1000;academicFocusStopInterval();window.academicFocusInterval=setInterval(academicFocusTick,250);
+     const status=document.getElementById('academicFocusStatus');if(status)status.textContent='Concentrez-vous sur cette tâche. Vous pouvez mettre le minuteur en pause si nécessaire.';
+     academicFocusPaint();
+   });
+   pause?.addEventListener('click',()=>{if(t.status!=='running')return;t.remaining=Math.max(0,Math.ceil((t.endsAt-Date.now())/1000));t.status='paused';academicFocusStopInterval();academicFocusPaint();const status=document.getElementById('academicFocusStatus');if(status)status.textContent='Séance en pause. Reprenez lorsque vous êtes prêt.';});
+   reset?.addEventListener('click',()=>{academicFocusStopInterval();t.status='idle';t.duration=Number(duration?.value)||25;t.remaining=t.duration*60;t.subject='';if(subject)subject.value='';if(duration)duration.disabled=false;academicFocusPaint();const status=document.getElementById('academicFocusStatus');if(status)status.textContent='Minuteur réinitialisé. Définissez un nouvel objectif de travail.';});
+ }
+ if(t.status==='running'&&!window.academicFocusInterval)window.academicFocusInterval=setInterval(academicFocusTick,250);
+ if(duration&&t.status!=='running'&&t.status!=='paused')duration.value=String(t.duration||25);
+ if(subject&&t.subject&&t.status!=='running'&&t.status!=='paused')subject.value=t.subject;
+ academicFocusPaint();
+}
+
+function renderAcademicRemediation(state){
+ const summary=document.getElementById('academicRemediationSummary'),list=document.getElementById('academicRemediationList');if(!summary||!list)return;
+ const attempts=Array.isArray(state.qcmAttempts)?state.qcmAttempts:[],stored=Array.isArray(state.academicRemediations)?state.academicRemediations:[];
+ const byKey=new Map(stored.map(x=>[x.topicKey,x]));const groups=new Map();
+ attempts.forEach(a=>(Array.isArray(a.responses)?a.responses:[]).forEach(r=>{
+  if(r.correct)return;
+  const c=r.classification||academicClassifyQuestion(r.question||'',r.sourceTitle||a.sourceTitle||'',r.explanation||'');
+  const specialty=c.specialty||'À classer',topic=c.topic||'Notion à revoir';
+  const topicKey=academicLearningTopicKey(specialty,topic==='Notion non identifiée automatiquement'?(r.sourceTitle||a.sourceTitle||'Notion à revoir'):topic);
+  const g=groups.get(topicKey)||{topicKey,specialty,topic:topic==='Notion non identifiée automatiquement'?'Notion à revoir':topic,sourceTitle:r.sourceTitle||a.sourceTitle||'Cours non précisé',errors:0,lastDate:'',lastAttemptId:'',question:r.question||'',correctAnswer:r.correctAnswer||'',explanation:r.explanation||''};
+  g.errors++;const dt=a.date||a.createdAt||'';if(dt>=g.lastDate){g.lastDate=dt;g.lastAttemptId=a.id||dt;g.question=r.question||g.question;g.correctAnswer=r.correctAnswer||g.correctAnswer;g.explanation=r.explanation||g.explanation;g.sourceTitle=r.sourceTitle||a.sourceTitle||g.sourceTitle;}groups.set(topicKey,g);
+ }));
+ const rows=[...groups.values()].map(g=>({...g,...(byKey.get(g.topicKey)||{})})).sort((a,b)=>(b.errors-a.errors)||String(b.lastDate).localeCompare(String(a.lastDate)));
+ summary.innerHTML=`<div class="learning-kpi"><strong>${rows.length}</strong><span>Notions à corriger</span></div><div class="learning-kpi"><strong>${rows.reduce((n,x)=>n+x.errors,0)}</strong><span>Erreurs enregistrées</span></div><div class="learning-kpi"><strong>${rows.filter(x=>x.status==='in_progress').length}</strong><span>En cours</span></div><div class="learning-kpi"><strong>${rows.filter(x=>x.status==='mastered').length}</strong><span>Marquées maîtrisées</span></div>`;
+ if(!rows.length){list.innerHTML='<div class="sd-empty-small">Aucune erreur enregistrée pour le moment. Après un QCM dans AI Study Lab, les notions incorrectes seront ajoutées automatiquement ici.</div>';return;}
+ const statusLabel={todo:'À corriger',in_progress:'En cours',mastered:'Maîtrisée'};
+ list.innerHTML=rows.map(x=>{const st=x.status||'todo';return `<article class="sc-remediation-row"><div class="sc-remediation-copy"><strong>${esc(x.topic)}</strong><small>${esc(x.specialty)} · ${esc(x.sourceTitle)}<br>${x.errors} erreur(s) enregistrée(s) · Dernière erreur : ${x.lastDate?new Date(x.lastDate+'T12:00:00').toLocaleDateString('fr-FR'):'date inconnue'}</small><div class="sc-remediation-meta"><span class="sc-remediation-pill ${st==='mastered'?'mastered':st==='in_progress'?'progress':'todo'}">${statusLabel[st]||statusLabel.todo}</span></div>${x.question?`<small><b>Question à revoir :</b> ${esc(x.question)}</small>`:''}${x.correctAnswer?`<small><b>Réponse correcte :</b> ${esc(x.correctAnswer)}</small>`:''}${x.explanation?`<small><b>Explication :</b> ${esc(x.explanation)}</small>`:''}<div class="sc-remediation-actions"><button type="button" data-remediation-status="in_progress" data-remediation-key="${esc(x.topicKey)}">Commencer la correction</button><button type="button" class="primary" data-remediation-status="mastered" data-remediation-key="${esc(x.topicKey)}">Je maîtrise cette notion</button><button type="button" data-remediation-status="todo" data-remediation-key="${esc(x.topicKey)}">À revoir</button></div></div></article>`}).join('');
+ list.querySelectorAll('[data-remediation-status]').forEach(btn=>btn.addEventListener('click',()=>{const st=sdReadState();st.academicRemediations=Array.isArray(st.academicRemediations)?st.academicRemediations:[];const key=btn.dataset.remediationKey;let item=st.academicRemediations.find(x=>x.topicKey===key);if(!item){item={id:'rem-'+key,topicKey:key};st.academicRemediations.push(item);}const next=btn.dataset.remediationStatus;if(next==='mastered'&&!confirm('Confirmer que vous estimez maîtriser cette notion ? Cette validation est une auto-évaluation et non une preuve de compétence.'))return;item.status=next;item.updatedAt=new Date().toISOString();sdWriteState(st);renderAcademicRemediation(st);}));
+}
+
 function renderStudentPlanner(){
  const goalsEl=document.getElementById("sdGoalList");if(!goalsEl)return;
  const state=sdReadState(),week=sdWeekKey(),goals=(state.goals||[]).filter(g=>g.week===week),done=goals.filter(g=>g.done).length;
@@ -11998,6 +12156,9 @@ function renderStudentPlanner(){
  document.getElementById("sdSkillList").querySelectorAll("[data-sd-skill]").forEach(b=>b.addEventListener("click",()=>{const st=sdReadState();st.skills=st.skills||{};st.skills[sdDefaultSkills[Number(b.dataset.sdSkill)]]=Number(b.dataset.level);sdWriteState(st);renderStudentPlanner()}));
  renderAcademicManualTracking(state,goals,done);
  renderAcademicLearningIntelligence(state);
+ renderAcademicRemediation(state);
+ renderAcademicDailyFocus(sdReadState());
+ academicBindFocusTimer();
 }
 function renderAcademicManualTracking(state,goals=[],done=0){
  const modules=Array.isArray(state.academicModules)?state.academicModules:[],sessions=Array.isArray(state.studySessions)?state.studySessions:[];
