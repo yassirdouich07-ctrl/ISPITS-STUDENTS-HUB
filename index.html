@@ -2880,7 +2880,8 @@ body{overflow-x:hidden}
 .focus-timer-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.focus-timer-buttons button{min-height:39px;border:0;border-radius:10px;padding:9px 14px;background:#087f83;color:#fff;font-weight:700;cursor:pointer}.focus-timer-buttons button:disabled{opacity:.45;cursor:not-allowed}.focus-timer-buttons .focus-reset{background:#e7eef2;color:#385363}.focus-timer-copy>small{display:block;margin-top:10px;color:#647783;font-size:11px}
 .focus-timer-clock{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;padding:15px;border:1px solid #dce8ec;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(31,67,82,.05)}.focus-timer-clock strong{font-size:clamp(38px,5vw,54px);letter-spacing:-2px;line-height:1.1;color:#123c50;font-variant-numeric:tabular-nums}.focus-timer-clock>span{margin-top:8px;color:#64808a;font-size:10px;font-weight:800;letter-spacing:1.2px}.focus-timer-track{width:100%;height:6px;margin-top:17px;overflow:hidden;border-radius:9px;background:#e8eff1}.focus-timer-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#0d9488,#4d91c7);transition:width .3s}
 @media(max-width:650px){.academic-focus-timer{grid-template-columns:1fr;padding:16px;gap:14px}.focus-timer-clock{min-height:130px}.focus-timer-controls{flex-direction:column}.focus-timer-controls select{width:100%}.focus-timer-buttons button{flex:1}}
-</style>\n
+</style>
+
 <style id="ish-v15-remediation-verified">
 .sc-verified{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:5px;border-radius:50%;background:#1877f2;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle;box-shadow:0 0 0 2px #fff}.sc-adm.sc-verified{font-size:0;padding:0}.sc-adm.sc-verified:before{content:"✓";font-size:10px}.sc-remediation-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:13px 0;border-bottom:1px solid #e9eff3}.sc-remediation-row:last-child{border-bottom:0}.sc-remediation-copy{min-width:0;flex:1}.sc-remediation-copy strong{display:block;color:var(--navy);font-size:13px}.sc-remediation-copy small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:4px}.sc-remediation-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}.sc-remediation-pill{display:inline-flex;border-radius:99px;padding:3px 8px;background:#f0f4f7;color:#536575;font-size:10px;font-weight:800}.sc-remediation-pill.todo{background:#fff1e8;color:#a64b14}.sc-remediation-pill.progress{background:#eaf3ff;color:#245fa8}.sc-remediation-pill.mastered{background:#e8f7ef;color:#187447}.sc-remediation-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.sc-remediation-actions button{border:1px solid #dbe5eb;background:#fff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;color:#29465a;cursor:pointer}.sc-remediation-actions button.primary{background:#e9f6f4;border-color:#b9e3dc;color:#08776f}@media(max-width:600px){.sc-remediation-row{flex-direction:column}.sc-remediation-actions button{min-height:36px}}
 </style>
@@ -3218,6 +3219,10 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
       </form>
 
       <div id="authMessage" class="message" role="status" aria-live="polite"></div>
+      <div class="teacher-entry-note">
+        Vous êtes enseignant ?
+        <a href="?espace=enseignant" id="teacherLoginLink">Accéder à l’espace enseignant</a>
+      </div>
 
       <div class="auth-note">
         Espace pédagogique réservé aux étudiants.<br>
@@ -3261,6 +3266,8 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
         <button class="pm-item" data-action="profile" type="button"><svg class="ico"><use href="#i-user"/></svg>Modifier le profil</button>
         <button class="pm-item" data-action="security" type="button"><svg class="ico"><use href="#i-lock"/></svg>Mot de passe et sécurité</button>
         <button class="pm-item hidden" id="rubBtn" type="button"><svg class="ico"><use href="#i-layers"/></svg>Gérer les rubriques</button>
+        <button class="pm-item" id="teacherSpaceBtn" type="button"><svg class="ico"><use href="#i-book"/></svg>Espace Enseignant</button>
+        <button class="pm-item hidden" id="teacherAdminBtn" type="button"><svg class="ico"><use href="#i-users"/></svg>Demandes enseignants</button>
         <div class="pm-sep"></div>
         <button class="pm-item danger" id="logoutBtn" type="button"><svg class="ico"><use href="#i-logout"/></svg>Déconnexion</button>
       </div>
@@ -3293,7 +3300,6 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
       <button class="nav-item" data-page="Préparation concours" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-check"/></svg></span>Préparation concours</button>
       <button class="nav-item" data-page="Carnet de stage" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-file"/></svg></span>Carnet de stage</button>
       <button class="nav-item" data-page="Cas cliniques" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-hospital"/></svg></span>Cas cliniques</button>
-      <button class="nav-item" data-page="TP Simulation" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-syringe"/></svg></span>TP Simulation</button>
       <button class="nav-item" data-page="Examens & QCM" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-check"/></svg></span>Examens & QCM</button>
       <button class="nav-item" data-page="AI Study Lab" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>AI Study Lab <span class="sl-nav-tag">NEW</span></button>
       <button class="nav-item" data-page="Assistant IA" type="button"><span class="nav-icon"><svg class="ico"><use href="#i-spark"/></svg></span>Assistant IA</button>
@@ -3329,7 +3335,7 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
             <div class="hero-copy">
               <h2>Bienvenue sur votre plateforme !</h2>
               <p>Toutes vos ressources pédagogiques réunies dans un seul espace pour accompagner votre parcours de formation.</p>
-            <div class="hero-chips"><span data-open="Cours" role="button" tabindex="0" aria-label="Ouvrir Cours"><svg class="ico"><use href="#i-book"/></svg>Cours</span><span data-open="TP Simulation" role="button" tabindex="0" aria-label="Ouvrir TP Simulation"><svg class="ico"><use href="#i-syringe"/></svg>TP</span><span data-open="Examens &amp; QCM" role="button" tabindex="0" aria-label="Ouvrir Examens et QCM"><svg class="ico"><use href="#i-check"/></svg>QCM</span><span data-open="Assistant IA" role="button" tabindex="0" aria-label="Ouvrir Assistant IA"><svg class="ico"><use href="#i-spark"/></svg>IA</span></div>
+            <div class="hero-chips"><span data-open="Cours" role="button" tabindex="0" aria-label="Ouvrir Cours"><svg class="ico"><use href="#i-book"/></svg>Cours</span><span data-open="Examens &amp; QCM" role="button" tabindex="0" aria-label="Ouvrir Examens et QCM"><svg class="ico"><use href="#i-check"/></svg>QCM</span><span data-open="Assistant IA" role="button" tabindex="0" aria-label="Ouvrir Assistant IA"><svg class="ico"><use href="#i-spark"/></svg>IA</span></div>
             </div>
             <div class="hero-tag"><svg class="ico"><use href="#i-spark"/></svg> Learning space</div>
           </div>
@@ -3449,12 +3455,7 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
           <div class="grp">
             <h3 class="grp-title">Pratique et soins</h3>
             <div class="modules-grid">
-<button class="module-card" data-open="TP Simulation" type="button">
-              <div class="module-icon"><svg class="ico"><use href="#i-syringe"/></svg></div>
-              <h3>TP Simulation</h3>
-              <p>Préparation des travaux pratiques, gestes techniques et soins infirmiers.</p>
-              <span class="module-arrow">↗</span>
-            </button>
+
 <button class="module-card" data-open="Cas cliniques" type="button">
               <div class="module-icon"><svg class="ico"><use href="#i-hospital"/></svg></div>
               <h3>Cas cliniques</h3>
@@ -3908,6 +3909,10 @@ function showDashboard(user) {
   try { if (needsOnboarding(user)) forcePwdChange(); } catch (e) { console.error("Première connexion :", e); }
   setTimeout(dailyInfo, 1400);
   ntInit();
+  teacherRefreshAdminButton();
+  if (new URLSearchParams(location.search).get("espace") === "enseignant") {
+    setTimeout(() => teacherOpenPortal(), 0);
+  }
 }
 
 // Salutation adaptée à l'heure : Bonjour (jour) / Bonsoir (soir), avec parfois Salam ou Ahlan
@@ -4053,7 +4058,6 @@ const moduleDescriptions = {
   "Cas cliniques": "Situations de soins interactives : prenez les bonnes décisions.",
   "Atlas anatomie": "Explorez le corps humain en 3D : squelette, muscles, organes, vaisseaux et nerfs, sous tous les angles.",
   "Règlement intérieur": "Consultez le règlement intérieur des ISPITS : absences, évaluations, rattrapage, discipline et droits de l'étudiant.",
-  "TP Simulation": "Préparez vos travaux pratiques grâce aux fiches techniques, procédures et ressources de simulation.",
   "Examens & QCM": "Entraînez-vous avec les examens des années précédentes, les QCM et les évaluations blanches."
 };
 
@@ -4073,7 +4077,6 @@ const moduleIcons = {
   "Cas cliniques": ico("hospital"),
   "Atlas anatomie": ico("layers"),
   "Règlement intérieur": ico("file"),
-  "TP Simulation": ico("syringe"),
   "Examens & QCM": ico("check")
 };
 
@@ -4095,6 +4098,193 @@ function setActiveNav(pageName) {
     item.classList.toggle("active", item.dataset.page === pageName);
   });
 }
+
+
+// =====================================
+// ESPACE ENSEIGNANT — accès contrôlé par Supabase/RLS
+// =====================================
+let teacherProfileCache = null;
+let teacherOpenPromise = null;
+
+
+async function teacherAppendCourseResources(filiere, semestre, module, viewKey) {
+  const el=document.getElementById("browseBody");
+  if(!el || el.dataset.k!==viewKey) return;
+  const {data,error}=await db.from("teacher_resources")
+    .select("id,title,description,resource_type,external_url,created_at,teacher_assignments!inner(filiere,semestre,module)")
+    .eq("is_published",true)
+    .eq("teacher_assignments.filiere",filiere)
+    .eq("teacher_assignments.semestre",semestre)
+    .eq("teacher_assignments.module",module)
+    .order("created_at",{ascending:false});
+  if(error){console.warn("Teacher published resources:",error.message);return;}
+  const rows=data||[];
+  if(!rows.length || !el.isConnected || el.dataset.k!==viewKey) return;
+  const section=document.createElement("section");
+  section.className="teacher-student-resources";
+  section.innerHTML=`<div class="teacher-student-heading"><span>RESSOURCES DE L’ENSEIGNANT</span><h3>Supports pédagogiques publiés</h3><p>Documents et liens partagés par l’enseignant de ce module.</p></div>
+    <div class="teacher-student-list">${rows.map(r=>`<article class="teacher-student-resource"><div><strong>${esc(r.title)}</strong><small>${esc(r.resource_type)} · ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small>${r.description?`<p>${esc(r.description)}</p>`:""}</div><a href="${esc(r.external_url||"#")}" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a></article>`).join("")}</div>`;
+  el.appendChild(section);
+}
+
+async function teacherRefreshAdminButton() {
+  const btn = document.getElementById("teacherAdminBtn");
+  if (!btn || !currentUser) return;
+  try { btn.classList.toggle("hidden", !(await annCheckAdmin())); }
+  catch (_) { btn.classList.add("hidden"); }
+}
+
+function teacherShell(title, subtitle, body) {
+  const inner = document.getElementById("innerPage");
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("studentSpacePage")?.classList.add("hidden");
+  inner.classList.remove("hidden");
+  inner.innerHTML = `
+    <div class="teacher-page">
+      <div class="teacher-page-head">
+        <div class="teacher-eyebrow">ISPITS STUDENTS HUB · ESPACE PROFESSIONNEL</div>
+        <h1>${esc(title)}</h1><p>${esc(subtitle)}</p>
+      </div>
+      ${body}
+      <div class="teacher-foot"><button type="button" class="teacher-back" id="teacherBackStudent">← Retour à l’espace étudiant</button></div>
+    </div>`;
+  inner.querySelector("#teacherBackStudent")?.addEventListener("click", () => {
+    const u = new URL(location.href); u.searchParams.delete("espace"); history.replaceState({}, "", u);
+    openPage("Accueil");
+  });
+  window.scrollTo(0,0);
+  return inner;
+}
+
+async function teacherOpenPortal() {
+  if (!currentUser) { showAuth(); return; }
+  if (teacherOpenPromise) return teacherOpenPromise;
+  teacherOpenPromise = (async () => {
+    const inner = document.getElementById("innerPage");
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("studentSpacePage")?.classList.add("hidden");
+    inner.classList.remove("hidden");
+    inner.innerHTML = `<div class="teacher-loading">Vérification de votre accès enseignant…</div>`;
+    const { data: profile, error } = await db.from("teacher_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();
+    if (error) {
+      console.error("Teacher profile:",error);
+      teacherShell("Espace Enseignant","Accès indisponible pour le moment.",`<div class="teacher-panel"><p>Impossible de vérifier votre accès. Réessayez après actualisation.</p></div>`);
+      return;
+    }
+    teacherProfileCache = profile || null;
+    if (!profile) { teacherRenderApplication(); return; }
+    if (profile.status === "pending") {
+      teacherShell("Demande en cours","Votre demande d’accès est en attente de validation par l’administration.",`
+        <div class="teacher-status-card"><span class="teacher-status pending">En attente</span><h2>Votre demande a bien été enregistrée</h2><p>L’administration vérifiera votre demande avant d’activer votre espace. Vous pouvez revenir consulter son état ultérieurement.</p><small>${esc(profile.email || currentUser.email || "")}</small></div>`);
+      return;
+    }
+    if (profile.status !== "approved") {
+      teacherShell("Accès non activé","Votre espace enseignant n’est pas actuellement actif.",`
+        <div class="teacher-status-card"><span class="teacher-status blocked">${profile.status === "suspended" ? "Suspendu" : "Demande refusée"}</span><p>${esc(profile.admin_note || "Veuillez contacter l’administration de l’ISPITS Errachidia.")}</p></div>`);
+      return;
+    }
+    await teacherRenderDashboard(profile);
+  })().finally(()=>{ teacherOpenPromise=null; });
+  return teacherOpenPromise;
+}
+
+function teacherRenderApplication() {
+  const inner=teacherShell("Demande d’accès enseignant","Utilisez votre compte habituel. L’accès sera activé après validation administrative.",`
+    <form class="teacher-panel teacher-apply" id="teacherApplyForm">
+      <div class="teacher-panel-title"><span>01</span><div><h2>Informations professionnelles</h2><p>Les informations seront vérifiées par l’administration.</p></div></div>
+      <label>Nom complet<input name="full_name" required maxlength="120" value="${esc(currentUser.user_metadata?.full_name || "")}" placeholder="Nom et prénom"></label>
+      <label>Adresse e-mail professionnelle<input name="email" type="email" required maxlength="255" value="${esc(currentUser.email || "")}" readonly></label>
+      <label>Département / spécialité <span class="teacher-optional">(facultatif)</span><input name="department" maxlength="160" placeholder="Ex. Sciences infirmières, anatomie…"></label>
+      <button class="teacher-primary" type="submit">Envoyer ma demande</button>
+      <div class="teacher-feedback" id="teacherApplyFeedback" aria-live="polite"></div>
+    </form>`);
+  inner.querySelector("#teacherApplyForm").addEventListener("submit",async e=>{
+    e.preventDefault(); const f=e.currentTarget, b=f.querySelector("button"), fd=new FormData(f);
+    b.disabled=true; b.textContent="Envoi…";
+    const payload={user_id:currentUser.id,full_name:String(fd.get("full_name")||"").trim(),email:currentUser.email,department:String(fd.get("department")||"").trim()||null,status:"pending"};
+    const {error}=await db.from("teacher_profiles").insert(payload);
+    if(error){inner.querySelector("#teacherApplyFeedback").textContent=error.code==="23505"?"Une demande existe déjà pour ce compte.": "Impossible d’envoyer la demande : "+error.message; b.disabled=false;b.textContent="Envoyer ma demande";return;}
+    teacherProfileCache=payload; teacherOpenPortal();
+  });
+}
+
+async function teacherRenderDashboard(profile) {
+  const [ar,rr]=await Promise.all([
+    db.from("teacher_assignments").select("id,filiere,semestre,module").eq("teacher_id",currentUser.id).order("filiere").order("semestre").order("module"),
+    db.from("teacher_resources").select("id,assignment_id,title,description,resource_type,external_url,is_published,created_at").eq("teacher_id",currentUser.id).order("created_at",{ascending:false})
+  ]);
+  if(ar.error || rr.error){console.error(ar.error||rr.error);teacherShell("Espace Enseignant","Chargement des données impossible.",`<div class="teacher-panel">Une erreur est survenue lors du chargement. Actualisez la page.</div>`);return;}
+  const assignments=ar.data||[], resources=rr.data||[];
+  const options=assignments.map(a=>`<option value="${a.id}">${esc(a.module)} · ${esc(a.filiere)} · ${esc(a.semestre)}</option>`).join("");
+  const inner=teacherShell("Espace Enseignant","Gérez uniquement les enseignements qui vous sont attribués.",`
+    <div class="teacher-kpis"><div><strong>${assignments.length}</strong><span>Modules attribués</span></div><div><strong>${resources.length}</strong><span>Ressources créées</span></div><div><strong>${resources.filter(x=>x.is_published).length}</strong><span>Ressources publiées</span></div></div>
+    <section class="teacher-panel"><div class="teacher-panel-title"><span>02</span><div><h2>Mes enseignements</h2><p>Les matières sont attribuées par l’administration.</p></div></div>
+      ${assignments.length?`<div class="teacher-assignment-list">${assignments.map(a=>`<div class="teacher-assignment"><strong>${esc(a.module)}</strong><span>${esc(a.filiere)} · ${esc(a.semestre)}</span></div>`).join("")}</div>`:`<p class="teacher-empty">Aucun module ne vous a encore été attribué. L’administration pourra les ajouter depuis la gestion des demandes enseignants.</p>`}
+    </section>
+    <section class="teacher-panel"><div class="teacher-panel-title"><span>03</span><div><h2>Ajouter une ressource pédagogique</h2><p>Première version : publication d’un lien pédagogique sécurisé. Le dépôt de fichiers sera ajouté dans l’étape suivante.</p></div></div>
+      ${assignments.length?`<form id="teacherResourceForm" class="teacher-resource-form">
+        <label>Module<select name="assignment_id" required>${options}</select></label>
+        <label>Titre de la ressource<input name="title" required maxlength="180" placeholder="Ex. Introduction à la pharmacologie"></label>
+        <label>Type<select name="resource_type"><option value="cours">Cours</option><option value="resume">Résumé</option><option value="support">Support pédagogique</option><option value="lien">Lien utile</option><option value="annonce">Annonce pédagogique</option></select></label>
+        <label>Description<textarea name="description" maxlength="2000" rows="3" placeholder="Objectifs, consignes ou contenu…"></textarea></label>
+        <label>Lien URL<input name="external_url" type="url" required placeholder="https://…"></label>
+        <label class="teacher-publish-check"><input type="checkbox" name="is_published"> Publier immédiatement pour les étudiants concernés</label>
+        <button class="teacher-primary" type="submit">Enregistrer la ressource</button><div class="teacher-feedback" id="teacherResourceFeedback" aria-live="polite"></div>
+      </form>`:`<p class="teacher-empty">Vous pourrez ajouter des ressources dès qu’un module vous sera attribué.</p>`}
+    </section>
+    <section class="teacher-panel"><div class="teacher-panel-title"><span>04</span><div><h2>Mes ressources</h2><p>Les ressources publiées sont visibles uniquement par les étudiants du groupe concerné.</p></div></div>
+      <div class="teacher-resource-list">${resources.length?resources.map(r=>`<article class="teacher-resource-row"><div><strong>${esc(r.title)}</strong><small>${esc(r.resource_type)} · ${r.is_published?"Publiée":"Brouillon"} · ${new Date(r.created_at).toLocaleDateString("fr-FR")}</small>${r.description?`<p>${esc(r.description)}</p>`:""}</div><div class="teacher-resource-actions"><button type="button" data-teacher-toggle="${r.id}" data-published="${r.is_published}">${r.is_published?"Dépublier":"Publier"}</button><button type="button" class="danger" data-teacher-delete="${r.id}">Supprimer</button></div></article>`).join(""):`<p class="teacher-empty">Aucune ressource créée pour le moment.</p>`}</div>
+    </section>`);
+  const form=inner.querySelector("#teacherResourceForm");
+  form?.addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.currentTarget,b=f.querySelector("button"),fd=new FormData(f);b.disabled=true;
+    const url=String(fd.get("external_url")||"").trim();
+    try{const parsed=new URL(url);if(!["https:","http:"].includes(parsed.protocol))throw new Error("URL invalide");}catch(_){inner.querySelector("#teacherResourceFeedback").textContent="Veuillez saisir un lien URL valide.";b.disabled=false;return;}
+    const {error}=await db.from("teacher_resources").insert({teacher_id:currentUser.id,assignment_id:fd.get("assignment_id"),title:String(fd.get("title")||"").trim(),description:String(fd.get("description")||"").trim(),resource_type:fd.get("resource_type"),external_url:url,is_published:fd.get("is_published")==="on"});
+    if(error){inner.querySelector("#teacherResourceFeedback").textContent="Enregistrement impossible : "+error.message;b.disabled=false;return;}
+    teacherRenderDashboard(profile);
+  });
+  inner.querySelectorAll("[data-teacher-toggle]").forEach(btn=>btn.addEventListener("click",async()=>{
+    const next=btn.dataset.published!=="true";
+    const {error}=await db.from("teacher_resources").update({is_published:next,updated_at:new Date().toISOString()}).eq("id",btn.dataset.teacherToggle).eq("teacher_id",currentUser.id);
+    if(error){showToast("Modification impossible : "+error.message);return;} teacherRenderDashboard(profile);
+  }));
+  inner.querySelectorAll("[data-teacher-delete]").forEach(btn=>btn.addEventListener("click",async()=>{
+    if(!confirm("Supprimer cette ressource ?"))return;
+    const {error}=await db.from("teacher_resources").delete().eq("id",btn.dataset.teacherDelete).eq("teacher_id",currentUser.id);
+    if(error){showToast("Suppression impossible : "+error.message);return;} teacherRenderDashboard(profile);
+  }));
+}
+
+async function teacherOpenAdmin() {
+  if(!(await annCheckAdmin())){showToast("Accès réservé à l’administration.");return;}
+  const {data:profiles,error}=await db.from("teacher_profiles").select("*").order("requested_at",{ascending:false});
+  if(error){showToast("Chargement des demandes impossible.");return;}
+  const approved=(profiles||[]).filter(p=>p.status==="approved");
+  const html=`<div class="teacher-admin"><h2>Gestion des enseignants</h2><p class="modal-sub">Validez les demandes puis attribuez les filières, semestres et modules autorisés.</p>
+    <div class="teacher-admin-list">${(profiles||[]).length?(profiles||[]).map(p=>`<article class="teacher-admin-row"><div><strong>${esc(p.full_name)}</strong><small>${esc(p.email)} · ${esc(p.department||"Département non précisé")}</small><span class="teacher-status ${p.status==="approved"?"approved":p.status==="pending"?"pending":"blocked"}">${esc(p.status)}</span>${p.admin_note?`<p>${esc(p.admin_note)}</p>`:""}</div><div class="teacher-admin-actions">${p.status==="pending"?`<button type="button" data-teacher-review="${p.user_id}" data-status="approved">Approuver</button><button type="button" class="danger" data-teacher-review="${p.user_id}" data-status="rejected">Refuser</button>`:p.status==="approved"?`<button type="button" class="danger" data-teacher-review="${p.user_id}" data-status="suspended">Suspendre</button>`:`<button type="button" data-teacher-review="${p.user_id}" data-status="approved">Réactiver</button>`}</div></article>`).join(""):`<p>Aucune demande enseignant.</p>`}</div>
+    <hr><h3>Attribuer un module</h3>
+    <form id="teacherAssignForm" class="teacher-assign-form">
+      <label>Enseignant<select name="teacher_id" required>${approved.map(p=>`<option value="${p.user_id}">${esc(p.full_name)} — ${esc(p.email)}</option>`).join("")}</select></label>
+      <label>Filière<input name="filiere" required placeholder="Ex. IP"></label>
+      <label>Semestre<select name="semestre">${["S1","S2","S3","S4","S5","S6"].map(x=>`<option>${x}</option>`).join("")}</select></label>
+      <label>Module<input name="module" required maxlength="160" placeholder="Nom exact du module"></label>
+      <button type="submit" ${approved.length?"":"disabled"}>Attribuer le module</button>
+    </form><div class="teacher-feedback" id="teacherAdminFeedback"></div></div>`;
+  modalBody.innerHTML=html;modalOverlay.classList.remove("hidden");
+  modalBody.querySelectorAll("[data-teacher-review]").forEach(btn=>btn.addEventListener("click",async()=>{
+    const {error}=await db.from("teacher_profiles").update({status:btn.dataset.status,reviewed_at:new Date().toISOString(),reviewed_by:currentUser.id}).eq("user_id",btn.dataset.teacherReview);
+    if(error){showToast("Mise à jour impossible : "+error.message);return;}teacherOpenAdmin();
+  }));
+  modalBody.querySelector("#teacherAssignForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();const fd=new FormData(e.currentTarget);
+    const {error}=await db.from("teacher_assignments").insert({teacher_id:fd.get("teacher_id"),filiere:String(fd.get("filiere")||"").trim(),semestre:fd.get("semestre"),module:String(fd.get("module")||"").trim(),created_by:currentUser.id});
+    const fb=modalBody.querySelector("#teacherAdminFeedback");if(error){fb.textContent=error.code==="23505"?"Cette attribution existe déjà.":"Attribution impossible : "+error.message;return;}fb.textContent="Module attribué avec succès.";
+  });
+}
+
+document.getElementById("teacherSpaceBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenPortal();});
+document.getElementById("teacherAdminBtn")?.addEventListener("click",()=>{closeProfileMenu();teacherOpenAdmin();});
 
 function openPage(pageName, arg) {
   if (rubBlocked(pageName)) { showToast("Cette rubrique est temporairement indisponible."); pageName = "Accueil"; }
@@ -4120,6 +4310,11 @@ function openPage(pageName, arg) {
     return;
   }
   studentSpace.classList.add("hidden");
+
+  if (pageName === "Espace Enseignant") {
+    teacherOpenPortal();
+    return;
+  }
 
   if (pageName === "Accueil") {
     showHome();
@@ -4165,11 +4360,6 @@ function openPage(pageName, arg) {
 
   if (pageName === "Médicaments") {
     renderMedicaments();
-    return;
-  }
-
-  if (pageName === "TP Simulation") {
-    renderSimLanding();
     return;
   }
 
@@ -6217,7 +6407,6 @@ const SITE_PAGES = [
   { name: "Cas cliniques", words: "cas clinique cliniques situations urgence decisions simulation" },
   { name: "Atlas anatomie", words: "atlas anatomie corps humain 3d squelette os muscles organes vaisseaux nerfs coeur poumons cerveau" },
   { name: "Règlement intérieur", words: "reglement interieur absences retard rattrapage fraude discipline sanctions droits obligations evaluation" },
-  { name: "TP Simulation", words: "tp simulation travaux pratiques gestes techniques soins jeu 3d gants steriles encadrant" },
   { name: "Examens & QCM", words: "examens qcm evaluations examen blanc controle continu sujets programmes de sante smi ira pas s3 diarrhee pneumonie" },
   { name: "Assistant IA", words: "assistant ia intelligence artificielle questions" },
   { name: "Assistance", words: "aide assistance conditions utilisation mode emploi" }
@@ -7465,12 +7654,14 @@ function renderBrowser(section, filiere = null, semestre = null, module = null, 
     });
   }
   window.scrollTo(0, 0);
-  if (leaf) storageDocs(TYPE, filiere, semestre, module, sub).then(dyn => {
+  if (leaf) storageDocs(TYPE, filiere, semestre, module, sub).then(async dyn => {
     const el = document.getElementById("browseBody");
-    if (!dyn.length || !el || el.dataset.k !== viewKey) return;
-    const fixed = RESOURCES.filter(d => d.type === TYPE && d.f.includes(filiere) && d.s === semestre && d.m === module && (d.sub || "") === (sub || ""));
-    const urls = new Set(fixed.map(d => d.url));
-    el.innerHTML = docsHTML([...fixed, ...dyn.filter(d => !urls.has(d.url))], false);
+    if (el && el.dataset.k === viewKey && dyn.length) {
+      const fixed = RESOURCES.filter(d => d.type === TYPE && d.f.includes(filiere) && d.s === semestre && d.m === module && (d.sub || "") === (sub || ""));
+      const urls = new Set(fixed.map(d => d.url));
+      el.innerHTML = docsHTML([...fixed, ...dyn.filter(d => !urls.has(d.url))], false);
+    }
+    if (section === "Cours" && !sub) await teacherAppendCourseResources(filiere, semestre, module, viewKey);
   });
 }
 
@@ -13527,6 +13718,69 @@ initializeApp();
  #homePage .stat-card{padding:10px 8px}
 }
 @media(prefers-reduced-motion:reduce){#homePage *,#homePage *:before,#homePage *:after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Espace Enseignant — styles isolés */
+.teacher-entry-note{margin:18px 0 0;padding:14px 15px;border:1px solid #dce9ed;border-radius:13px;background:#f7fbfc;color:#617487;font-size:12px;text-align:center}
+.teacher-entry-note a{display:block;margin-top:5px;color:#0f8f88;font-weight:800;text-decoration:none}
+.teacher-page{max-width:1080px;margin:0 auto;padding:8px 0 34px;color:#14335c}
+.teacher-page-head{padding:24px 26px;margin-bottom:18px;border-radius:20px;background:linear-gradient(120deg,#0b1f3a,#143b60 65%,#0f817d);color:#fff}
+.teacher-eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#8fe4d8}
+.teacher-page-head h1{margin:9px 0 5px;font-size:clamp(25px,4vw,34px);color:#fff}
+.teacher-page-head p{margin:0;color:#d7e7ef;font-size:14px}
+.teacher-panel,.teacher-status-card{background:#fff;border:1px solid #e5edf1;border-radius:17px;padding:20px;margin:15px 0;box-shadow:0 8px 26px rgba(15,42,70,.055)}
+.teacher-panel-title{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.teacher-panel-title>span{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#e7f7f4;color:#0c8f86;font-weight:900}
+.teacher-panel-title h2{font-size:18px;margin:0 0 3px;color:#14335c}
+.teacher-panel-title p,.teacher-empty{margin:0;color:#7b8b99;font-size:13px;line-height:1.6}
+.teacher-apply,.teacher-resource-form,.teacher-assign-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.teacher-panel label,.teacher-assign-form label{display:flex;flex-direction:column;gap:6px;color:#40556a;font-size:12px;font-weight:800}
+.teacher-panel input,.teacher-panel textarea,.teacher-panel select,.teacher-assign-form input,.teacher-assign-form select{width:100%;min-width:0;border:1px solid #dce6ec;border-radius:10px;padding:11px 12px;background:#fbfdfe;color:#19344f;font:inherit;font-weight:500;outline:none}
+.teacher-panel input:focus,.teacher-panel textarea:focus,.teacher-panel select:focus{border-color:#0f9d94;box-shadow:0 0 0 3px rgba(15,157,148,.12)}
+.teacher-optional{color:#91a0ad;font-weight:500}
+.teacher-primary,.teacher-assign-form button{border:0;border-radius:11px;background:#0f9189;color:#fff;padding:12px 17px;font-weight:800;cursor:pointer;align-self:end}
+.teacher-primary:disabled{opacity:.55}
+.teacher-feedback{grid-column:1/-1;color:#a33;font-size:12px}
+.teacher-status-card{padding:26px}
+.teacher-status-card h2{color:#14335c}
+.teacher-status-card p{color:#64788b;line-height:1.7}
+.teacher-status{display:inline-flex;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900;text-transform:capitalize}
+.teacher-status.pending{background:#fff5db;color:#8b6500}.teacher-status.approved{background:#e4f7ef;color:#18744c}.teacher-status.blocked{background:#fdebec;color:#ad3540}
+.teacher-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.teacher-kpis>div{padding:17px;background:#fff;border:1px solid #e4edf1;border-radius:15px;display:flex;flex-direction:column;gap:4px}
+.teacher-kpis strong{font-size:25px;color:#0f8f88}.teacher-kpis span{font-size:12px;color:#748596}
+.teacher-assignment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teacher-assignment{border:1px solid #e5edf1;border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:5px}
+.teacher-assignment strong{color:#14335c}.teacher-assignment span,.teacher-resource-row small{font-size:11px;color:#8493a1}
+.teacher-publish-check{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center}
+.teacher-publish-check input{width:auto}
+.teacher-resource-list{display:grid;gap:9px}
+.teacher-resource-row,.teacher-admin-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px;border:1px solid #e5edf1;border-radius:12px}
+.teacher-resource-row>div:first-child,.teacher-admin-row>div:first-child{min-width:0;display:flex;flex-direction:column;gap:5px}
+.teacher-resource-row p,.teacher-admin-row p{margin:0;color:#718396;font-size:12px}
+.teacher-resource-actions,.teacher-admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+.teacher-resource-actions button,.teacher-admin-actions button,.teacher-back{border:1px solid #dce7ec;border-radius:9px;padding:8px 10px;background:#f8fbfc;color:#23445e;font-size:11px;font-weight:800;cursor:pointer}
+.teacher-resource-actions .danger,.teacher-admin-actions .danger{color:#ad3540}
+.teacher-foot{padding-top:8px}.teacher-back{font-size:12px;padding:10px 13px}
+.teacher-loading{padding:32px;text-align:center;color:#718396}
+.teacher-admin h2{margin:0 0 5px;color:#14335c}.teacher-admin>h3{color:#14335c;margin:18px 0 10px}.teacher-admin-list{display:grid;gap:9px;max-height:42vh;overflow:auto;margin:12px 0}
+.teacher-admin-row .teacher-status{align-self:flex-start}
+.teacher-assign-form{margin-top:10px}
+@media(max-width:700px){.teacher-page{padding:0 0 26px}.teacher-page-head{padding:20px 18px;border-radius:16px}.teacher-panel,.teacher-status-card{padding:16px;border-radius:14px}.teacher-apply,.teacher-resource-form,.teacher-assign-form{grid-template-columns:1fr}.teacher-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.teacher-kpis>div{padding:12px 9px}.teacher-kpis strong{font-size:21px}.teacher-kpis span{font-size:10px}.teacher-assignment-list{grid-template-columns:1fr}.teacher-resource-row,.teacher-admin-row{align-items:flex-start;flex-direction:column}.teacher-resource-actions,.teacher-admin-actions{width:100%}.teacher-resource-actions button,.teacher-admin-actions button{flex:1}.teacher-publish-check{align-items:flex-start!important}.teacher-panel input,.teacher-panel textarea,.teacher-panel select{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.teacher-primary,.teacher-resource-actions button,.teacher-admin-actions button{transition:transform .16s ease,box-shadow .16s ease}.teacher-primary:hover,.teacher-resource-actions button:hover,.teacher-admin-actions button:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,50,75,.1)}}
+
+
+.teacher-student-resources{margin-top:22px;padding-top:18px;border-top:1px solid #e6eef1}
+.teacher-student-heading>span{font-size:10px;letter-spacing:1.4px;color:#0f9189;font-weight:900}
+.teacher-student-heading h3{margin:6px 0;color:#14335c;font-size:18px}
+.teacher-student-heading p{margin:0 0 12px;color:#7b8b99;font-size:12px}
+.teacher-student-list{display:grid;gap:9px}
+.teacher-student-resource{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #dfeaec;border-radius:12px;background:#f9fcfc}
+.teacher-student-resource>div{min-width:0;display:grid;gap:4px}
+.teacher-student-resource strong{color:#14335c;font-size:13px}
+.teacher-student-resource small,.teacher-student-resource p{color:#82919e;font-size:11px;margin:0}
+.teacher-student-resource a{flex:none;text-decoration:none;background:#e5f6f2;color:#087e78;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:900}
+@media(max-width:600px){.teacher-student-resource{align-items:flex-start;flex-direction:column}.teacher-student-resource a{width:100%;text-align:center}}
 
 </style>
 </body>
