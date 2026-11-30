@@ -13382,7 +13382,16 @@ document.getElementById("tdInfo").addEventListener("click", () => showAssignedDa
 const NT = { uid: null, ch: null, n: 0, timer: null };
 function ntText(x) {
   const e = { like: "👍", love: "❤️", haha: "😂", wow: "😮", sad: "😢" }[x.detail] || "";
-  return ({ follow: "a commencé à vous suivre", reaction: "a réagi " + e + " à votre publication", comment: "a commenté votre publication", reply: "a répondu à votre commentaire", share: "a partagé votre publication" })[x.type] || "a interagi avec vous";
+  return ({
+    follow: "a commencé à vous suivre",
+    reaction: "a réagi " + e + " à votre publication",
+    comment: "a commenté votre publication",
+    reply: "a répondu à votre commentaire",
+    share: "a partagé votre publication",
+    teacher_resource: "a publié un support de cours",
+    teacher_announcement: "a publié une annonce pédagogique",
+    teacher_quiz: "a publié un exercice ou un QCM"
+  })[x.type] || "a interagi avec vous";
 }
 function ntBadge(n) {
   NT.n = Math.max(0, n);
@@ -13391,7 +13400,15 @@ function ntBadge(n) {
 }
 async function ntCount() {
   if (!currentUser) return;
-  try { const r = await db.from("share_notifications").select("id", { count: "exact", head: true }).eq("read", false); if (!r.error) ntBadge(r.count || 0); } catch (e) { /* ignoré */ }
+  try {
+    const [social, academic] = await Promise.all([
+      db.from("share_notifications").select("id", { count: "exact", head: true }).eq("read", false),
+      db.from("teacher_notifications").select("id", { count: "exact", head: true }).eq("read", false)
+    ]);
+    // Une table temporairement indisponible ne doit pas masquer les notifications de l'autre.
+    const total = (social.error ? 0 : (social.count || 0)) + (academic.error ? 0 : (academic.count || 0));
+    if (!social.error || !academic.error) ntBadge(total);
+  } catch (e) { console.error("Compteur notifications :", e); }
 }
 function ntIncoming(x) {   // notification reçue en direct
   ntBadge(NT.n + 1);
@@ -13402,7 +13419,15 @@ function ntInit() {
   if (!currentUser || NT.uid === currentUser.id) return;
   ntStop(); NT.uid = currentUser.id; ntCount();
   try {
-    NT.ch = db.channel("share-notif-" + NT.uid).on("postgres_changes", { event: "INSERT", schema: "public", table: "share_notifications", filter: "user_id=eq." + NT.uid }, p => ntIncoming(p.new)).subscribe();
+    NT.ch = db.channel("share-notif-" + NT.uid)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "share_notifications", filter: "user_id=eq." + NT.uid }, p => ntIncoming(p.new))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "teacher_notifications", filter: "user_id=eq." + NT.uid }, p => ntIncoming({
+        ...p.new,
+        actor_name: p.new.teacher_name,
+        type: "teacher_" + p.new.content_type,
+        detail: p.new.module_label
+      }))
+      .subscribe();
   } catch (e) { console.error("Notifications en direct :", e); }
   NT.timer = setInterval(() => { if (document.visibilityState === "visible") ntCount(); }, 60000);   // filet de sécurité si le direct est coupé
 }
@@ -13416,19 +13441,63 @@ async function openNotifs() {
   ov.innerHTML = `<div class="kp-sheet sc-sheet wide" style="background:#fff"><div class="sc-mh"><h3>Notifications</h3><button type="button" class="sc-x" id="ntX" aria-label="Fermer">✕</button></div><div id="ntL" class="sc-mbl"><p class="search-hint">Chargement…</p></div></div>`;
   ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
   ov.querySelector("#ntX").onclick = () => ov.remove();
-  const r = await db.from("share_notifications").select("*").order("created_at", { ascending: false }).limit(40);
-  const L = ov.querySelector("#ntL"), rows = r.data || [];
-  if (r.error) { L.innerHTML = `<p class="search-hint">Notifications indisponibles.</p>`; return; }
-  L.innerHTML = rows.length ? rows.map(n => `<button type="button" class="nt-row${n.read ? "" : " new"}" data-n="${esc(n.id)}">${shAv(n.actor_name)}<span class="nt-t"><b>${esc(n.actor_name || "Quelqu'un")}</b> ${esc(ntText(n))}${n.type === "comment" || n.type === "reply" ? `<em>« ${esc(n.detail)} »</em>` : (n.snippet ? `<em>${esc(n.snippet)}</em>` : "")}<small>${esc(shAgo(n.created_at))}</small></span></button>`).join("") : `<div class="sc-empty"><span>🔔</span><strong>Aucune notification</strong><p>Vous serez prévenu quand quelqu'un vous suit, réagit ou commente.</p></div>`;
-  L.addEventListener("click", e => {
+
+  const [social, academic] = await Promise.all([
+    db.from("share_notifications").select("*").order("created_at", { ascending: false }).limit(40),
+    db.from("teacher_notifications").select("*").order("created_at", { ascending: false }).limit(40)
+  ]);
+  const L = ov.querySelector("#ntL");
+  if (social.error && academic.error) {
+    L.innerHTML = `<p class="search-hint">Notifications indisponibles. Réessayez après actualisation.</p>`;
+    return;
+  }
+
+  const socialRows = social.data || [];
+  const academicRows = (academic.data || []).map(n => ({
+    ...n,
+    actor_id: n.teacher_id,
+    actor_name: n.teacher_name,
+    type: "teacher_" + n.content_type,
+    snippet: n.title,
+    detail: n.module_label,
+    isTeacherNotification: true
+  }));
+  const rows = [...socialRows, ...academicRows]
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .slice(0, 60);
+
+  L.innerHTML = rows.length ? rows.map(n => `<button type="button" class="nt-row${n.read ? "" : " new"}" data-n="${esc(n.id)}" data-kind="${n.isTeacherNotification ? "teacher" : "social"}">
+    ${shAv(n.actor_name)}<span class="nt-t"><b>${esc(n.actor_name || "Notification")}</b> ${esc(ntText(n))}
+    ${n.isTeacherNotification ? `<em>${esc(n.snippet || n.title || "")} · ${esc(n.detail || n.module_label || "")}</em>` : (n.type === "comment" || n.type === "reply" ? `<em>« ${esc(n.detail)} »</em>` : (n.snippet ? `<em>${esc(n.snippet)}</em>` : ""))}
+    <small>${esc(shAgo(n.created_at))}</small></span></button>`).join("") : `<div class="sc-empty"><span>🔔</span><strong>Aucune notification</strong><p>Les cours, annonces et QCM publiés par vos enseignants apparaîtront ici et resteront consultables dans vos modules.</p></div>`;
+
+  L.addEventListener("click", async e => {
     const b = e.target.closest("[data-n]"); if (!b) return;
     const n = rows.find(x => x.id === b.dataset.n); if (!n) return;
     ov.remove();
+    if (n.isTeacherNotification) {
+      const { error } = await db.from("teacher_notifications").update({ read: true }).eq("id", n.id);
+      if (error) console.warn("Lecture notification enseignant :", error.message);
+      await ntCount();
+      openPage("Cours");
+      showToast(`Contenu publié : ${n.title} · ${n.module_label}. Retrouvez-le dans Cours, dans le module concerné.`);
+      return;
+    }
     window.SC_GO = n.type === "follow" ? { type: "profile", id: n.actor_id } : { type: "post", id: n.post_id, group: n.group_id };
     openPage("Espace de partage");
   });
-  const unread = rows.filter(n => !n.read).map(n => n.id);
-  if (unread.length) { await db.from("share_notifications").update({ read: true }).in("id", unread); ntBadge(0); }
+
+  // Comme pour les notifications sociales, l'ouverture de la boîte marque les éléments affichés comme lus.
+  const unreadSocial = socialRows.filter(n => !n.read).map(n => n.id);
+  const unreadAcademic = academicRows.filter(n => !n.read).map(n => n.id);
+  const updates = [];
+  if (unreadSocial.length) updates.push(db.from("share_notifications").update({ read: true }).in("id", unreadSocial));
+  if (unreadAcademic.length) updates.push(db.from("teacher_notifications").update({ read: true }).in("id", unreadAcademic));
+  if (updates.length) {
+    const results = await Promise.all(updates);
+    if (results.some(x => x.error)) console.warn("Certaines notifications n'ont pas pu être marquées comme lues.");
+    await ntCount();
+  }
 }
 document.getElementById("bellBtn").addEventListener("click", openNotifs);
 
