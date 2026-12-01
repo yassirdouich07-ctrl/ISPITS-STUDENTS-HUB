@@ -14261,6 +14261,171 @@ body.teacher-mode #appView .profile-text .user-role{color:#0f9189}
 .teacher-assignment-admin-row small{display:block;overflow-wrap:anywhere}
 .teacher-assignment-admin-row .teacher-admin-actions{justify-content:flex-end}
 @media(max-width:700px){.teacher-assign-form-v2{grid-template-columns:1fr;padding:13px}.teacher-assign-help{grid-column:auto}.teacher-assignment-admin-row{grid-template-columns:1fr}.teacher-assignment-admin-row .teacher-admin-actions{width:100%}}
+
+/* ==========================================================
+   ISPITS STUDENTS HUB — PROFESSIONAL UI POLISH
+   Visual-only layer: preserves the existing navy / teal identity
+   and leaves application logic, IDs and Supabase integration intact.
+   ========================================================== */
+:root{
+  --ish-navy:#102b46;
+  --ish-navy-2:#193f5d;
+  --ish-teal:#159c94;
+  --ish-teal-dark:#10847e;
+  --ish-teal-soft:#e9f7f5;
+  --ish-bg:#f3f6f8;
+  --ish-border:#e4ebef;
+  --ish-shadow:0 10px 30px rgba(16,43,70,.055);
+  --ish-shadow-hover:0 16px 38px rgba(16,43,70,.095);
+  --ish-radius:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ish-bg);color:#26384b;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:'DM Sans',sans-serif}
+button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+::selection{background:rgba(21,156,148,.18);color:var(--ish-navy)}
+
+/* Main application frame */
+#appView .topbar,.dashboard .topbar{
+  min-height:74px;height:74px;padding:0 clamp(16px,2.5vw,34px);
+  background:rgba(255,255,255,.96);border-bottom:1px solid #e5ecef;
+  box-shadow:0 3px 14px rgba(16,43,70,.025);backdrop-filter:blur(12px)
+}
+#appView .layout,.dashboard .layout{background:var(--ish-bg)}
+#appView .sidebar,.dashboard .sidebar{
+  width:258px;padding:23px 15px 18px;background:#fff;
+  border-right:1px solid #e5ecef;box-shadow:5px 0 22px rgba(16,43,70,.018)
+}
+#appView .side-label,.dashboard .side-label{margin:17px 0 9px;color:#9aa8b4;font-size:9px;letter-spacing:1.45px}
+#appView .nav-item,.dashboard .nav-item{
+  min-height:43px;margin:3px 0;padding:10px 12px;border:1px solid transparent;
+  border-radius:11px;color:#637487;font-size:12px;font-weight:700;gap:11px
+}
+#appView .nav-item:hover,.dashboard .nav-item:hover{background:#f5f9fa;border-color:#edf2f4;color:var(--ish-navy);transform:translateX(2px)}
+#appView .nav-item.active,.dashboard .nav-item.active{
+  color:var(--ish-teal-dark);background:linear-gradient(90deg,#e8f6f4,#f3faf9);
+  border-color:#d9eeea;box-shadow:inset 3px 0 0 var(--ish-teal)
+}
+#appView .nav-icon,.dashboard .nav-icon{font-size:16px}
+#appView .main-content,.dashboard .main-content{padding:clamp(22px,3vw,36px) clamp(16px,3.5vw,46px)}
+#appView .content-inner,.dashboard .content-inner{max-width:1320px}
+
+/* Typography and page hierarchy */
+#appView .welcome-row h1,.dashboard .welcome-row h1{font-size:clamp(25px,2.5vw,32px);letter-spacing:-1.1px;font-weight:750}
+#appView .page-heading h1,.dashboard .page-heading h1{font-size:clamp(25px,2.4vw,31px);letter-spacing:-.9px;font-weight:750}
+#appView .section-title h2,.dashboard .section-title h2{font-size:18px;letter-spacing:-.25px}
+#appView .welcome-small,#appView .page-heading .eyebrow{letter-spacing:1.45px}
+#appView .welcome-row p,#appView .page-heading p{max-width:760px}
+
+/* Welcome banner: same navy / teal, cleaner and more restrained */
+#appView .hero-banner,.dashboard .hero-banner{
+  min-height:158px;padding:clamp(22px,3vw,32px);border:1px solid rgba(255,255,255,.08);
+  border-radius:19px;background:linear-gradient(112deg,#102b46 0%,#16465d 62%,#117f80 100%);
+  box-shadow:0 12px 28px rgba(16,43,70,.11)
+}
+#appView .hero-banner h2{font-size:clamp(20px,2vw,24px);letter-spacing:-.45px}
+#appView .hero-banner p{max-width:610px;font-size:12px;line-height:1.85}
+#appView .hero-tag{border-radius:10px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);font-weight:700}
+
+/* Dashboard statistics */
+#appView .stats-grid,.dashboard .stats-grid{gap:15px}
+#appView .stat-card,.dashboard .stat-card{
+  padding:19px;border:1px solid var(--ish-border);border-radius:15px;
+  background:#fff;box-shadow:0 3px 12px rgba(16,43,70,.018);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+#appView .stat-card:hover,.dashboard .stat-card:hover{transform:translateY(-2px);box-shadow:var(--ish-shadow);border-color:#d5e6e5}
+#appView .stat-number{font-size:26px;letter-spacing:-.7px}
+#appView .stat-label{font-size:11px;font-weight:600;color:#81909d}
+#appView .stat-icon{border:1px solid rgba(21,156,148,.07)}
+
+/* Module and feature cards */
+#appView .modules-grid,.dashboard .modules-grid{gap:16px}
+#appView .module-card,.dashboard .module-card{
+  min-height:172px;padding:19px;border:1px solid var(--ish-border);border-radius:16px;
+  background:#fff;box-shadow:0 3px 12px rgba(16,43,70,.018)
+}
+#appView .module-card:hover,.dashboard .module-card:hover{
+  transform:translateY(-3px);border-color:#b9ded9;box-shadow:var(--ish-shadow-hover)
+}
+#appView .module-icon{width:42px;height:42px;border-radius:12px;margin-bottom:15px}
+#appView .module-card h3{font-size:14px;letter-spacing:-.15px}
+#appView .module-card p{font-size:11px;line-height:1.75;color:#7b8b99}
+#appView .module-arrow{font-weight:800}
+
+/* Reusable panels, content cards and forms */
+#appView .resource-panel,.dashboard .resource-panel,
+#appView .ai-chat,.dashboard .ai-chat,
+#appView .ai-side-info,.dashboard .ai-side-info{
+  border:1px solid var(--ish-border);border-radius:17px;box-shadow:0 4px 16px rgba(16,43,70,.025)
+}
+#appView .resource-panel{padding:clamp(17px,2.5vw,26px)}
+#appView input:not([type=checkbox]):not([type=radio]),
+#appView select,#appView textarea{
+  border-color:#dfe8ed;border-radius:10px;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+#appView input:focus,#appView select:focus,#appView textarea:focus{
+  border-color:var(--ish-teal);box-shadow:0 0 0 3px rgba(21,156,148,.11);outline:0
+}
+#appView .submit-btn{border-radius:11px;background:var(--ish-navy);box-shadow:0 5px 14px rgba(16,43,70,.12)}
+#appView .submit-btn:hover{background:#1b496b;box-shadow:0 8px 18px rgba(16,43,70,.16)}
+#appView .profile-btn{border-radius:12px;border-color:#e4ebef;padding:6px 12px 6px 6px}
+#appView .profile-menu{border-color:#e4ebef;border-radius:15px;box-shadow:0 18px 45px rgba(16,43,70,.14)}
+#appView .side-bottom{border:1px solid #e7eff1;background:linear-gradient(145deg,#f5faf9,#f5f8fa);border-radius:14px}
+
+/* Buttons and tabs used across feature pages */
+#appView .back-btn{border-radius:10px;border-color:#dfe8ec;font-weight:800}
+#appView .back-btn:hover{background:var(--ish-teal-soft);border-color:#c8e5e0}
+#appView .ai-suggestion{border-radius:9px;background:#fff;border-color:#e3ebef;font-weight:600}
+#appView .ai-suggestion:hover{border-color:#b9ded9;background:#f4fbf9;color:var(--ish-teal-dark)}
+#appView .ai-composer{background:#fbfdfd}
+#appView .ai-composer button{border-radius:10px;background:var(--ish-teal-dark)}
+#appView .ai-composer button:hover{background:#0d756f}
+
+/* Scrollbars: subtle, without changing layout */
+#appView *{scrollbar-color:#cbd9dd transparent;scrollbar-width:thin}
+#appView *::-webkit-scrollbar{width:7px;height:7px}
+#appView *::-webkit-scrollbar-thumb{background:#cbd9dd;border-radius:20px}
+#appView *::-webkit-scrollbar-track{background:transparent}
+
+/* Responsive refinements */
+@media(max-width:1050px){
+  #appView .sidebar,.dashboard .sidebar{width:235px}
+  #appView .main-content,.dashboard .main-content{padding:24px 22px}
+  #appView .modules-grid,.dashboard .modules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #appView .topbar,.dashboard .topbar{height:64px;min-height:64px;padding:0 13px}
+  #appView .layout,.dashboard .layout{min-height:calc(100vh - 64px)}
+  #appView .main-content,.dashboard .main-content{padding:20px 14px 30px}
+  #appView .welcome-row{align-items:flex-start;flex-direction:column;gap:12px}
+  #appView .welcome-row h1{font-size:25px}
+  #appView .date-card{padding:9px 12px}
+  #appView .hero-banner{align-items:flex-start;flex-direction:column;gap:15px;padding:21px;border-radius:15px}
+  #appView .hero-banner:after{right:-8px;font-size:90px}
+  #appView .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #appView .stat-card{padding:14px}
+  #appView .stat-number{font-size:23px}
+  #appView .modules-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #appView .module-card{min-height:158px;padding:14px}
+  #appView .module-card h3{font-size:12px}
+  #appView .module-card p{font-size:10px}
+  #appView .ai-layout{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  #appView .main-content,.dashboard .main-content{padding-left:11px;padding-right:11px}
+  #appView .modules-grid{grid-template-columns:1fr}
+  #appView .module-card{min-height:135px}
+  #appView .stats-grid{gap:8px}
+  #appView .stat-card{padding:12px}
+  #appView .stat-icon{width:33px;height:33px}
+  #appView .stat-number{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #appView *,#appView *:before,#appView *:after{transition:none!important;animation:none!important}
+}
+
 </style>
 </body>
 </html>
