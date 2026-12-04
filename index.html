@@ -2325,6 +2325,81 @@ body{overflow-x:hidden}
   #authView *,#authView *:before,#authView *:after{animation:none!important;transition:none!important}
 }
 
+
+/* Final polish — decorative learning motif and refined interaction states */
+#authView .auth-visual{position:relative;overflow:hidden}
+#authView .auth-visual:before{opacity:.72}
+#authView .auth-visual:after{opacity:.62}
+#authView .auth-visual-art{
+  position:absolute;z-index:0;right:clamp(12px,3vw,46px);top:34%;
+  width:clamp(130px,15vw,205px);aspect-ratio:1;pointer-events:none;
+  opacity:.24;filter:drop-shadow(0 12px 28px rgba(0,0,0,.08));
+}
+#authView .art-orbit{
+  position:absolute;inset:8%;border:1px solid rgba(196,245,238,.62);
+  border-radius:50%;transform:rotate(-24deg) scaleX(.82);
+}
+#authView .art-orbit-two{
+  inset:-2% 17%;transform:rotate(38deg) scaleX(.82);
+  border-style:dashed;border-color:rgba(196,245,238,.45);
+}
+#authView .art-core{
+  position:absolute;inset:29%;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.65);border-radius:28px;
+  background:rgba(255,255,255,.13);backdrop-filter:blur(8px);
+  transform:rotate(-8deg);color:#d7fff6;
+}
+#authView .art-core .ico{width:34px;height:34px;stroke-width:1.5}
+#authView .art-core span{
+  position:absolute;width:8px;height:8px;right:13%;top:13%;
+  border-radius:50%;background:#72d8ca;box-shadow:0 0 0 5px rgba(114,216,202,.14);
+}
+#authView .art-node{
+  position:absolute;width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.55);border-radius:11px;
+  background:rgba(255,255,255,.14);color:#e2fff9;backdrop-filter:blur(6px);
+}
+#authView .art-node .ico{width:17px;height:17px;stroke-width:1.6}
+#authView .art-node-book{left:5%;top:21%;transform:rotate(-10deg)}
+#authView .art-node-flask{right:3%;top:29%;transform:rotate(9deg)}
+#authView .art-node-gauge{left:43%;bottom:1%;transform:rotate(7deg)}
+#authView .visual-content{position:relative;z-index:1}
+#authView .visual-features{position:relative;z-index:1}
+#authView .visual-feature{transition:transform .22s ease,border-color .22s ease,background .22s ease}
+#authView .visual-feature:hover{
+  transform:translateX(4px);border-color:rgba(160,238,226,.35);
+  background:rgba(255,255,255,.105)
+}
+#authView .auth-side{display:flex;align-items:center;justify-content:center}
+#authView .auth-box{max-width:440px;transform:translateY(0);animation:authCardEnter .48s cubic-bezier(.2,.75,.25,1) both}
+@keyframes authCardEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#authView .auth-tab{transition:color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease}
+#authView .auth-tab:active{transform:scale(.985)}
+#authView .form-group input:hover{border-color:#c5d6dc}
+#authView .password-toggle:focus-visible,
+#authView .auth-tab:focus-visible,
+#authView .text-btn:focus-visible,
+#authView .submit-btn:focus-visible{
+  outline:3px solid rgba(21,156,148,.25);outline-offset:2px
+}
+#authView .auth-access-note{transition:background .2s ease,border-color .2s ease}
+#authView .message:not(:empty){padding:10px 12px;border-radius:9px;background:#f4f8fa}
+@media(max-width:1100px){
+  #authView .auth-visual-art{right:0;top:38%;opacity:.15;width:130px}
+  #authView .visual-content{max-width:560px}
+}
+@media(max-width:900px) and (min-width:761px){
+  #authView .auth-visual-art{display:none}
+}
+@media(max-width:760px){
+  #authView .auth-side{display:flex;align-items:center;justify-content:center}
+  #authView .auth-box{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #authView .auth-box{animation:none}
+  #authView .visual-feature{transition:none}
+}
+
 </style>
 
 <style id="ish-instagram-profile-refresh">
@@ -3348,6 +3423,15 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
           <span class="logo-sub">LEARNING COMMUNITY</span>
         </div>
       </div>
+    </div>
+
+    <div class="auth-visual-art" aria-hidden="true">
+      <div class="art-orbit art-orbit-one"></div>
+      <div class="art-orbit art-orbit-two"></div>
+      <div class="art-core"><svg class="ico"><use href="#i-heart"/></svg><span></span></div>
+      <div class="art-node art-node-book"><svg class="ico"><use href="#i-book"/></svg></div>
+      <div class="art-node art-node-flask"><svg class="ico"><use href="#i-flask"/></svg></div>
+      <div class="art-node art-node-gauge"><svg class="ico"><use href="#i-gauge"/></svg></div>
     </div>
 
     <div class="visual-content">
