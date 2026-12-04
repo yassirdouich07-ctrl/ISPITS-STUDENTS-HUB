@@ -8078,10 +8078,10 @@ function docRow(d, full) {
     ? `${TYPE_LABEL[d.type] || ""} · ${d.f.join(", ")} · ${d.s} · ${d.m}${d.sub ? " › " + d.sub : ""}`
     : (TYPE_LABEL[d.type] || "");
   const url = safeUrl(d.url), dl = docDownloadUrl(d.url, (d.t || "document") + ".pdf");
-  return `<div class="list-row doc-download-row">
-    <span class="list-main"><span class="list-title">${esc(d.t)}</span><span class="list-sub">${esc(info)}</span></span>
-    <span class="doc-row-actions"><a class="list-arrow" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le document">↗</a><a class="doc-download-link" href="${esc(dl)}" target="_blank" rel="noopener noreferrer" aria-label="Télécharger le document">↓ Télécharger</a></span>
-  </div>`;
+  return `<article class="list-row doc-download-row doc-resource-row">
+    <span class="list-main doc-resource-main"><span class="doc-resource-type">${esc(TYPE_LABEL[d.type] || "DOCUMENT PÉDAGOGIQUE")}</span><span class="list-title">${esc(d.t)}</span><span class="list-sub doc-resource-meta">${esc(info)}</span></span>
+    <span class="doc-row-actions doc-resource-actions"><a class="list-arrow" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le document" title="Ouvrir le document">↗</a><a class="doc-download-link" href="${esc(dl)}" target="_blank" rel="noopener noreferrer" aria-label="Télécharger le document">↓ Télécharger</a></span>
+  </article>`;
 }
 const docsHTML = (docs, full = true) => `<div class="list">${docs.map(d => docRow(d, full)).join("")}</div>`;
 
@@ -8305,15 +8305,23 @@ function renderBrowser(section, filiere = null, semestre = null, module = null, 
   const viewKey = [section, filiere, semestre, module, sub].join("|");
   const leaf = !!(filiere && semestre && module && !(hasSubs && !sub));
   inner.innerHTML = `
-    <div class="page-heading">
-      <div class="eyebrow">${esc(eyebrow)}</div>
-      <h1>${esc(title)}</h1>
-      <p>${esc(subtitle)}</p>
+    <div class="browser-workspace ${TYPE === "cours" ? "browser-courses" : "browser-summaries"}">
+      <div class="page-heading browser-page-heading">
+        <div class="eyebrow">${esc(eyebrow)}</div>
+        <h1>${esc(title)}</h1>
+        <p>${esc(subtitle)}</p>
+      </div>
+      <div class="browser-guide">
+        <span class="browser-guide-icon"><svg class="ico"><use href="#i-${TYPE === "cours" ? "book" : "file"}"/></svg></span>
+        <div><strong>${TYPE === "cours" ? "Votre espace de cours" : "Votre espace de révision"}</strong><p>${TYPE === "cours" ? "Suivez le parcours filière → semestre → module pour retrouver les supports pédagogiques." : "Retrouvez les résumés organisés par filière, semestre et module."}</p></div>
+        <span class="browser-guide-tag">${TYPE === "cours" ? "APPRENTISSAGE" : "RÉVISION"}</span>
+      </div>
+      ${searchable ? `<div class="search-box browser-search"><span class="s-ico"><svg class="ico"><use href="#i-search"/></svg></span><input id="browseSearch" type="search" placeholder="Rechercher un module ou un ${TYPE === "cours" ? "cours" : "résumé"}..." autocomplete="off" aria-label="Rechercher dans ${TYPE === "cours" ? "les cours" : "les résumés"}"></div><div id="searchResults" class="hidden"></div>` : ""}
+      <div id="docAdminBar" class="doc-admin-bar" aria-live="polite"></div>
+      <div class="browser-content-label"><span>${TYPE === "cours" ? "PARCOURS PÉDAGOGIQUE" : "PARCOURS DE RÉVISION"}</span><span>${filiere ? esc(filiere) : "Toutes les filières"}${semestre ? " · " + esc(semestre) : ""}</span></div>
+      <div id="browseBody" data-k="${esc(viewKey)}">${body}</div>
+      <div class="bottom-footer">ISPITS STUDENTS HUB · Plateforme pédagogique indépendante · 2026</div>
     </div>
-    ${searchable ? `<div class="search-box"><span class="s-ico"><svg class="ico"><use href="#i-search"/></svg></span><input id="browseSearch" type="search" placeholder="Rechercher un module ou un ${TYPE === "cours" ? "cours" : "résumé"}..." autocomplete="off"></div><div id="searchResults" class="hidden"></div>` : ""}
-    <div id="docAdminBar" class="doc-admin-bar" aria-live="polite"></div>
-    <div id="browseBody" data-k="${esc(viewKey)}">${body}</div>
-    <div class="bottom-footer">ISPITS STUDENTS HUB · Plateforme pédagogique indépendante · 2026</div>
   `;
   addBackButton(inner, back[0], back[1]);
 
@@ -14914,6 +14922,199 @@ button{transition:background-color .18s ease,border-color .18s ease,color .18s e
   #appView #innerPage .teacher-panel{padding:14px}
   #appView #innerPage .list-row{padding:12px}
   #appView #innerPage .page-heading p{font-size:12px}
+}
+</style>
+
+
+<style id="ish-course-experience-v3">
+/* ISPITS HUB — Course & resource experience */
+#innerPage .browser-workspace{width:100%;max-width:1180px;margin:0 auto;min-width:0}
+#innerPage .browser-page-heading{margin-bottom:18px}
+#innerPage .browser-guide{display:flex;align-items:center;gap:14px;padding:17px 19px;margin:0 0 18px;border:1px solid #dce9ed;border-radius:16px;background:linear-gradient(115deg,#f4fbfb 0%,#fff 72%);box-shadow:0 8px 24px rgba(16,43,70,.045)}
+#innerPage .browser-guide-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:#e0f4f1;color:#128b83}
+#innerPage .browser-guide-icon .ico{width:21px;height:21px}
+#innerPage .browser-guide strong{display:block;color:#173b53;font-size:14px;font-weight:800}
+#innerPage .browser-guide p{margin:4px 0 0;color:#718592;font-size:12px;line-height:1.55}
+#innerPage .browser-guide-tag{margin-left:auto;white-space:nowrap;padding:7px 10px;border-radius:999px;background:#e9f6f4;color:#14877f;font-size:9px;font-weight:900;letter-spacing:.9px}
+#innerPage .browser-search{margin-bottom:18px}
+#innerPage .browser-content-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 10px;color:#82939c;font-size:9px;font-weight:900;letter-spacing:1.2px}
+#innerPage .browser-content-label span:last-child{color:#198e86;letter-spacing:.3px;text-align:right}
+#innerPage .browser-workspace .choice-grid{gap:13px}
+#innerPage .browser-workspace .choice-card{min-height:92px;border:1px solid #e0e9ed;border-radius:15px;background:#fff;box-shadow:0 5px 16px rgba(16,43,70,.035);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#innerPage .browser-workspace .choice-card:hover{transform:translateY(-2px);border-color:#9bd8d2;box-shadow:0 10px 24px rgba(16,43,70,.08)}
+#innerPage .browser-workspace .list{display:grid;gap:9px}
+#innerPage .browser-workspace .list-row{border:1px solid #e3ebef;border-radius:13px;background:#fff;box-shadow:0 3px 12px rgba(16,43,70,.025);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+#innerPage .browser-workspace button.list-row:hover{border-color:#a9d9d4;transform:translateX(2px);box-shadow:0 7px 18px rgba(16,43,70,.055)}
+#innerPage .browser-workspace .doc-resource-row{display:flex;align-items:center;gap:14px;padding:15px 16px;min-width:0}
+#innerPage .browser-workspace .doc-resource-main{min-width:0;gap:5px}
+#innerPage .browser-workspace .doc-resource-type{display:inline-flex;align-self:flex-start;padding:4px 7px;border-radius:6px;background:#edf7f6;color:#16867e;font-size:8px;font-weight:900;letter-spacing:.65px}
+#innerPage .browser-workspace .doc-resource-row .list-title{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#innerPage .browser-workspace .doc-resource-meta{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+#innerPage .browser-workspace .doc-resource-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#innerPage .browser-workspace .doc-resource-actions .list-arrow{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#eff7f7;color:#128b83;text-decoration:none}
+#innerPage .browser-workspace .doc-resource-actions .doc-download-link{padding:9px 12px;border-radius:9px;background:#102f4b;color:#fff;text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap}
+#innerPage .browser-workspace .doc-resource-actions .doc-download-link:hover{background:#168f87}
+#innerPage .browser-workspace .resource-panel{border:1px dashed #cbdde2;border-radius:16px;background:#fbfdfd}
+#innerPage .browser-workspace .bottom-footer{margin-top:28px}
+@media(max-width:640px){
+ #innerPage .browser-guide{align-items:flex-start;padding:13px;gap:10px}
+ #innerPage .browser-guide-icon{width:37px;height:37px;flex-basis:37px}
+ #innerPage .browser-guide-tag{font-size:8px;padding:6px 7px}
+ #innerPage .browser-content-label{font-size:8px}
+ #innerPage .browser-workspace .doc-resource-row{align-items:flex-start;flex-wrap:wrap;padding:13px}
+ #innerPage .browser-workspace .doc-resource-main{flex:1 1 100%}
+ #innerPage .browser-workspace .doc-resource-actions{width:100%;justify-content:flex-end}
+ #innerPage .browser-workspace .doc-resource-actions .doc-download-link{flex:1;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+ #innerPage .browser-workspace *{transition:none!important}
+}
+</style>
+
+
+<style id="ish-color-system-v4">
+/* ISPITS HUB — unified color system v4
+   Restrained academic palette: deep blue, balanced teal, cool neutral surfaces.
+   Semantic red/amber/green states remain distinct for clarity. */
+:root{
+  --navy:#12324a;
+  --navy2:#1c4963;
+  --teal:#168f87;
+  --teal-dark:#11766f;
+  --teal-soft:#eaf5f3;
+  --bg:#f4f7f8;
+  --white:#ffffff;
+  --text:#263b4b;
+  --muted:#718391;
+  --border:#e1e9ed;
+  --ish-navy:#12324a;
+  --ish-navy-2:#1c4963;
+  --ish-teal:#168f87;
+  --ish-teal-dark:#11766f;
+  --ish-teal-soft:#eaf5f3;
+  --ish-bg:#f4f7f8;
+  --ish-border:#e1e9ed;
+  --ish-ink:#193b50;
+  --ish-mint:#eaf5f3;
+  --ish-line:#e1e9ed;
+  --ish-muted:#718391;
+  --ish-canvas:#f4f7f8;
+  --home-navy:#12324a;
+  --home-blue:#1c4963;
+  --home-teal:#168f87;
+  --home-mint:#54b8aa;
+  --home-ink:#193b50;
+  --home-muted:#718391;
+  --home-line:#e1e9ed;
+  --home-soft:#f4f8f8;
+  --shadow:0 12px 32px rgba(18,50,74,.07);
+  --g1:#168f87;
+  --g2:#397b91;
+}
+body{background:#f4f7f8;color:#263b4b}
+::selection{background:rgba(22,143,135,.2);color:#12324a}
+
+/* App frame and navigation */
+#appView .topbar,.dashboard .topbar{
+  background:rgba(255,255,255,.97);
+  border-bottom-color:#e1e9ed;
+  box-shadow:0 3px 16px rgba(18,50,74,.035)
+}
+#appView .sidebar,.dashboard .sidebar{
+  background:#fff;border-right-color:#e1e9ed;
+  box-shadow:5px 0 22px rgba(18,50,74,.025)
+}
+#appView .side-label,.dashboard .side-label{color:#82939d}
+#appView .nav-item,.dashboard .nav-item{color:#536a79}
+#appView .nav-item:hover,.dashboard .nav-item:hover{
+  color:#12324a;background:#f2f7f7;border-color:#e4eeee
+}
+#appView .nav-item.active,.dashboard .nav-item.active{
+  color:#11766f;background:linear-gradient(90deg,#e6f3f1,#f2f8f7);
+  border-color:#d6e9e5;box-shadow:inset 3px 0 0 #168f87
+}
+#appView .layout,.dashboard .layout,
+#appView .main-content,.dashboard .main-content{background:#f4f7f8}
+
+/* Brand surfaces */
+#appView .hero-banner,.dashboard .hero-banner{
+  background:linear-gradient(112deg,#12324a 0%,#1a4b62 58%,#16877f 100%);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 14px 30px rgba(18,50,74,.13)
+}
+#appView .hero-tag{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+#appView .submit-btn{background:#12324a;box-shadow:0 5px 14px rgba(18,50,74,.14)}
+#appView .submit-btn:hover{background:#1c4963}
+#appView .ai-composer button{background:#11766f}
+#appView .ai-composer button:hover{background:#0d665f}
+
+/* Consistent cards and interactive states */
+#appView .stat-card,.dashboard .stat-card,
+#appView .module-card,.dashboard .module-card,
+#appView .resource-panel,.dashboard .resource-panel,
+#appView .ai-chat,.dashboard .ai-chat,
+#appView .ai-side-info,.dashboard .ai-side-info{
+  border-color:#e1e9ed
+}
+#appView .stat-card:hover,.dashboard .stat-card:hover,
+#appView .module-card:hover,.dashboard .module-card:hover{
+  border-color:#b9dcd6;
+  box-shadow:0 12px 30px rgba(18,50,74,.075)
+}
+#appView .stat-label{color:#718391}
+#appView input:focus,#appView select:focus,#appView textarea:focus{
+  border-color:#168f87;box-shadow:0 0 0 3px rgba(22,143,135,.13)
+}
+#appView .back-btn:hover{background:#eaf5f3;border-color:#cfe5e0;color:#11766f}
+#appView .ai-suggestion:hover{border-color:#b9dcd6;background:#f0f7f6;color:#11766f}
+#appView .side-bottom{border-color:#e1e9ed;background:linear-gradient(145deg,#f0f7f6,#f6f8f9)}
+#appView *{scrollbar-color:#c4d5d8 transparent}
+#appView *::-webkit-scrollbar-thumb{background:#c4d5d8}
+
+/* Internal pages and course browser */
+#appView #innerPage .page-heading{border-bottom-color:#e1e9ed}
+#appView #innerPage .panel-head h2,
+#appView #innerPage .resource-head h2,
+#appView #innerPage .section-head h2{color:#12324a}
+#appView #innerPage .empty-state,
+#appView #innerPage .resource-empty,
+#appView #innerPage .teacher-empty,
+#appView #innerPage .sl-empty{
+  border-color:#cfdee2;background:linear-gradient(145deg,#fbfdfd,#f3f7f8);color:#718391
+}
+#appView #innerPage input:focus,
+#appView #innerPage select:focus,
+#appView #innerPage textarea:focus{border-color:#168f87;box-shadow:0 0 0 3px rgba(22,143,135,.12)}
+#innerPage .browser-guide{border-color:#dce9e7;background:linear-gradient(115deg,#edf6f4 0%,#fff 76%)}
+#innerPage .browser-guide-icon{background:#dff0ec;color:#11766f}
+#innerPage .browser-guide-tag{background:#e6f3f1;color:#11766f}
+#innerPage .browser-content-label span:last-child{color:#16877f}
+#innerPage .browser-workspace .choice-card:hover,
+#innerPage .browser-workspace button.list-row:hover{border-color:#b9dcd6}
+#innerPage .browser-workspace .doc-resource-type{background:#eaf5f3;color:#11766f}
+#innerPage .browser-workspace .doc-resource-actions .list-arrow{background:#edf5f4;color:#11766f}
+#innerPage .browser-workspace .doc-resource-actions .doc-download-link{background:#12324a}
+#innerPage .browser-workspace .doc-resource-actions .doc-download-link:hover{background:#11766f}
+
+/* Home/landing page shares the same brand palette */
+#homePage{color:#263b4b}
+#homePage a:not(.btn):hover{color:#11766f}
+#homePage .home-primary,#homePage .btn-primary{
+  background:#12324a;border-color:#12324a
+}
+#homePage .home-primary:hover,#homePage .btn-primary:hover{
+  background:#1c4963;border-color:#1c4963
+}
+#homePage .home-accent,#homePage .text-teal{color:#11766f}
+#homePage .home-hero{background:linear-gradient(112deg,#12324a 0%,#1a4b62 58%,#16877f 100%)}
+
+/* Keep feedback colors meaningful and distinct */
+#appView .success,#innerPage .success{color:#18794e}
+#appView .warning,#innerPage .warning{color:#9a650b}
+#appView .danger,#innerPage .danger{color:#b42332}
+
+@media(prefers-reduced-motion:reduce){
+  #appView *,#innerPage *{transition:none!important}
 }
 </style>
 
