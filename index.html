@@ -14805,5 +14805,117 @@ button{transition:background-color .18s ease,border-color .18s ease,color .18s e
 }
 
 </style>
+
+<style id="ish-internal-pages-v2">
+/* INTERNAL PAGES V2 — consistent rhythm, readable content and responsive controls */
+#appView #innerPage{
+  width:100%;min-width:0;color:var(--ish-text);overflow-wrap:anywhere;
+}
+#appView #innerPage > *{min-width:0;max-width:100%}
+#appView #innerPage .page-heading{
+  display:flex;flex-direction:column;gap:0;
+  margin:0 0 22px;padding:0 0 18px;
+  border-bottom:1px solid var(--ish-border);
+}
+#appView #innerPage .page-heading h1{line-height:1.18}
+#appView #innerPage .page-heading p{margin-top:8px}
+#appView #innerPage .back-btn{margin-bottom:18px}
+#appView #innerPage h2{line-height:1.3}
+#appView #innerPage h3{line-height:1.35}
+#appView #innerPage p{line-height:1.7}
+#appView #innerPage .resource-panel,
+#appView #innerPage .teacher-panel,
+#appView #innerPage .sl-panel,
+#appView #innerPage .help-card,
+#appView #innerPage .stage-card,
+#appView #innerPage .med-card,
+#appView #innerPage .cas-card{
+  min-width:0;overflow-wrap:anywhere;
+}
+#appView #innerPage .resource-panel + .resource-panel,
+#appView #innerPage .teacher-panel + .teacher-panel{margin-top:16px}
+#appView #innerPage .panel-head,
+#appView #innerPage .resource-head,
+#appView #innerPage .section-head,
+#appView #innerPage .toolbar,
+#appView #innerPage .filter-row{
+  min-width:0;gap:12px;flex-wrap:wrap;
+}
+#appView #innerPage .panel-head h2,
+#appView #innerPage .resource-head h2,
+#appView #innerPage .section-head h2{color:var(--ish-navy);font-weight:850}
+#appView #innerPage .empty-state,
+#appView #innerPage .resource-empty,
+#appView #innerPage .teacher-empty,
+#appView #innerPage .sl-empty{
+  border:1px dashed #d7e3e8;border-radius:14px;
+  background:linear-gradient(145deg,#fbfdfd,#f7fafb);
+  color:var(--ish-muted);
+}
+#appView #innerPage .list-row,
+#appView #innerPage .doc-card,
+#appView #innerPage .document-card,
+#appView #innerPage .resource-card,
+#appView #innerPage .choice-card{min-width:0}
+#appView #innerPage .list-row:focus-within,
+#appView #innerPage .doc-card:focus-within,
+#appView #innerPage .resource-card:focus-within{
+  outline:2px solid rgba(21,156,148,.24);outline-offset:2px;
+}
+#appView #innerPage label{
+  color:#43596b;font-size:12px;font-weight:700;
+}
+#appView #innerPage label input,
+#appView #innerPage label select,
+#appView #innerPage label textarea{margin-top:6px}
+#appView #innerPage input[type=checkbox],
+#appView #innerPage input[type=radio]{accent-color:var(--ish-teal-dark)}
+#appView #innerPage button:disabled{cursor:not-allowed;opacity:.55;transform:none;box-shadow:none}
+#appView #innerPage a{overflow-wrap:anywhere}
+#appView #innerPage img,
+#appView #innerPage iframe,
+#appView #innerPage video{max-width:100%}
+#appView #innerPage .tabs,
+#appView #innerPage .tab-list,
+#appView #innerPage .filter-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+}
+#appView #innerPage .tab-btn,
+#appView #innerPage .filter-btn,
+#appView #innerPage .seg-btn{min-height:36px;padding:8px 12px;font-weight:750}
+#appView #innerPage .badge,
+#appView #innerPage .status-badge{white-space:normal;line-height:1.35}
+#appView #innerPage .teacher-page{width:100%;max-width:1200px;margin:0 auto}
+#appView #innerPage .teacher-page-head{margin-bottom:20px}
+#appView #innerPage .teacher-page-head h1{line-height:1.15}
+#appView #innerPage .teacher-panel-title{align-items:flex-start}
+#appView #innerPage .teacher-admin-actions,
+#appView #innerPage .teacher-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){
+  #appView #innerPage .page-heading{margin-bottom:17px;padding-bottom:14px}
+  #appView #innerPage .page-heading h1{font-size:clamp(23px,6vw,28px)}
+  #appView #innerPage .panel-head,
+  #appView #innerPage .resource-head,
+  #appView #innerPage .section-head{align-items:flex-start}
+  #appView #innerPage .tabs,
+  #appView #innerPage .tab-list,
+  #appView #innerPage .filter-bar{overflow-x:auto;flex-wrap:nowrap;padding:2px 1px 7px;scrollbar-width:thin}
+  #appView #innerPage .tabs>*,
+  #appView #innerPage .tab-list>*,
+  #appView #innerPage .filter-bar>*{flex:0 0 auto}
+  #appView #innerPage .teacher-page-head{padding:20px;border-radius:16px}
+  #appView #innerPage .teacher-admin-actions,
+  #appView #innerPage .teacher-actions{width:100%}
+  #appView #innerPage .teacher-admin-actions button,
+  #appView #innerPage .teacher-actions button{flex:1 1 auto}
+}
+@media(max-width:480px){
+  #appView #innerPage .resource-panel,
+  #appView #innerPage .teacher-panel{padding:14px}
+  #appView #innerPage .list-row{padding:12px}
+  #appView #innerPage .page-heading p{font-size:12px}
+}
+</style>
+
 </body>
 </html>
