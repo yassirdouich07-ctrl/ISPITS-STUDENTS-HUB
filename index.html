@@ -15118,5 +15118,78 @@ body{background:#f4f7f8;color:#263b4b}
 }
 </style>
 
+
+<style id="ish-sidebar-brand-surface-v5">
+/* Sidebar now shares the welcome card's deep navy-to-teal brand surface */
+#appView .sidebar,.dashboard .sidebar{
+  background:linear-gradient(155deg,#12324a 0%,#17445b 62%,#117b78 100%);
+  border-right:1px solid rgba(255,255,255,.12);
+  box-shadow:5px 0 24px rgba(18,50,74,.12);
+  color:#f4fbfb;
+}
+#appView .side-label,.dashboard .side-label{
+  color:rgba(231,246,245,.62);
+}
+#appView .nav-item,.dashboard .nav-item{
+  color:rgba(241,249,249,.82);
+  border-color:transparent;
+}
+#appView .nav-item .nav-icon,.dashboard .nav-item .nav-icon{
+  color:rgba(225,243,241,.84);
+}
+#appView .nav-item:hover,.dashboard .nav-item:hover{
+  color:#fff;
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.12);
+}
+#appView .nav-item:hover .nav-icon,.dashboard .nav-item:hover .nav-icon{
+  color:#fff;
+}
+#appView .nav-item.active,.dashboard .nav-item.active{
+  color:#fff;
+  background:linear-gradient(90deg,rgba(255,255,255,.19),rgba(255,255,255,.09));
+  border-color:rgba(255,255,255,.2);
+  box-shadow:inset 3px 0 0 #72d1c4,0 5px 16px rgba(5,30,43,.12);
+}
+#appView .nav-item.active .nav-icon,.dashboard .nav-item.active .nav-icon{
+  color:#8ce0d4;
+}
+#appView .sidebar .badge,#appView .sidebar .nav-badge,
+.dashboard .sidebar .badge,.dashboard .sidebar .nav-badge{
+  background:rgba(255,255,255,.14);
+  color:#e7fffb;
+  border-color:rgba(255,255,255,.16);
+}
+#appView .sidebar .side-bottom,.dashboard .sidebar .side-bottom{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.15);
+  color:#effafa;
+  box-shadow:none;
+}
+#appView .sidebar .side-bottom *,.dashboard .sidebar .side-bottom *{
+  color:inherit;
+}
+#appView .sidebar .side-bottom button,.dashboard .sidebar .side-bottom button{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.18);
+}
+#appView .sidebar .side-bottom button:hover,.dashboard .sidebar .side-bottom button:hover{
+  background:rgba(255,255,255,.2);
+}
+#appView .sidebar .logo-text,.dashboard .sidebar .logo-text,
+#appView .sidebar .brand-name,.dashboard .sidebar .brand-name{
+  color:#fff;
+}
+#appView .sidebar .logo-sub,.dashboard .sidebar .logo-sub,
+#appView .sidebar .brand-sub,.dashboard .sidebar .brand-sub{
+  color:rgba(231,246,245,.68);
+}
+@media(max-width:900px){
+  #appView .sidebar,.dashboard .sidebar{
+    background:linear-gradient(155deg,#12324a 0%,#17445b 62%,#117b78 100%);
+  }
+}
+</style>
+
 </body>
 </html>
