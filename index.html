@@ -7687,8 +7687,14 @@ async function renderPartage() {
         <section class="sc-chat-panel" id="scChatPanel" hidden>
           <header class="sc-chat-head"><div><strong>💬 Chat · ${esc(gname(S.cur))}</strong><small id="scChatStatus">Connexion au chat…</small></div><button type="button" class="sc-chat-close" data-a="chat-close" aria-label="Fermer le chat">✕</button></header>
           <div class="sc-chat-messages" id="scChatMessages" aria-live="polite"><div class="sc-chat-empty">Chargement des messages…</div></div>
-          <form class="sc-chat-form" id="scChatForm"><textarea id="scChatInput" rows="2" maxlength="2000" placeholder="Écrivez un message aux étudiants de votre option…" required></textarea><button type="submit" id="scChatSend">Envoyer ➤</button></form>
-          <p class="sc-chat-note">Messages visibles uniquement par les membres autorisés de cette option. Respectez la confidentialité des patients.</p>
+          <div class="sc-chat-attachment-preview" id="scChatFilePreview" hidden></div>
+          <form class="sc-chat-form" id="scChatForm">
+            <label class="sc-chat-attach" for="scChatFile" title="Joindre une image ou un PDF">＋<span>Joindre</span></label>
+            <input id="scChatFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" hidden>
+            <textarea id="scChatInput" rows="2" maxlength="2000" placeholder="Écrivez un message aux étudiants de votre option…"></textarea>
+            <button type="submit" id="scChatSend">Envoyer ➤</button>
+          </form>
+          <p class="sc-chat-note">Image ou PDF · 5 Mo maximum. Fichiers visibles uniquement par les membres autorisés de cette option. Aucune donnée de patient.</p>
         </section>` : ""}
         <div class="sc-compose"><button type="button" class="sc-prompt" data-a="new">${shAv(meName)}<span>Quoi de neuf, ${esc(String(meName).split(" ")[0])} ?</span></button>
           <div class="sc-quick"><button type="button" data-a="new" data-k="question">❓ Question</button><button type="button" data-a="new" data-k="resume">📄 Résumé</button><button type="button" data-a="new" data-k="annale">🎓 Annale</button><button type="button" data-a="new" data-k="astuce">💡 Astuce</button></div></div>
@@ -7701,6 +7707,37 @@ async function renderPartage() {
 
   // ---------- Chat privé par option (isolé du fil de publications) ----------
   let chatChannel = null, chatGroup = null, chatRows = [], chatSending = false;
+  let chatSignedUrls = Object.create(null), chatReactions = Object.create(null);
+  const CHAT_REACTION_OPTIONS = ["👍","❤️","😂","👏","😮"];
+  const chatFileInput = () => root.querySelector("#scChatFile");
+  const chatFilePreview = () => {
+    const input = chatFileInput(), box = root.querySelector("#scChatFilePreview");
+    if (!input || !box) return;
+    const f = input.files && input.files[0];
+    box.hidden = !f;
+    box.innerHTML = f ? `<span>${/^image\//.test(f.type) ? "🖼️" : "📄"} ${esc(f.name)} · ${(f.size/1024/1024).toFixed(2)} Mo</span><button type="button" data-chat-file-remove aria-label="Retirer le fichier">✕</button>` : "";
+  };
+  const chatSignAttachments = async rows => {
+    const paths = [...new Set((rows || []).flatMap(m => Array.isArray(m.attachments) ? m.attachments.map(a => a.p).filter(Boolean) : []))];
+    await Promise.all(paths.map(async path => {
+      if (chatSignedUrls[path]) return;
+      const r = await db.storage.from("share-files").createSignedUrl(path, 3600);
+      if (!r.error && r.data?.signedUrl) chatSignedUrls[path] = r.data.signedUrl;
+    }));
+  };
+  const loadChatReactions = async ids => {
+    chatReactions = Object.create(null);
+    if (!ids.length) return;
+    const r = await db.from("share_chat_reactions").select("message_id,user_id,reaction").in("message_id", ids);
+    if (r.error) { console.warn("Chat reactions:", r.error); return; }
+    (r.data || []).forEach(x => (chatReactions[x.message_id] ||= []).push(x));
+  };
+  const refreshChatReaction = async messageId => {
+    const r = await db.from("share_chat_reactions").select("message_id,user_id,reaction").eq("message_id", messageId);
+    if (r.error) return;
+    chatReactions[messageId] = r.data || [];
+    paintChat();
+  };
   const stopChatRealtime = () => {
     if (chatChannel) { try { db.removeChannel(chatChannel); } catch (e) { console.warn("Chat unsubscribe:", e); } }
     chatChannel = null; chatGroup = null;
@@ -7720,7 +7757,19 @@ async function renderPartage() {
     box.innerHTML = chatRows.map(m => {
       const mine = m.user_id === me;
       const stamp = m.created_at ? new Date(m.created_at).toLocaleTimeString("fr-FR", {hour:"2-digit",minute:"2-digit"}) : "";
-      return `<article class="sc-chat-message${mine ? " mine" : ""}">${!mine ? `<span class="sc-chat-avatar">${esc(shInit(m.author_name))}</span>` : ""}<div class="sc-chat-bubble"><div class="sc-chat-author">${mine ? "Vous" : esc(m.author_name || "Étudiant")}</div><div class="sc-chat-body">${shLinkify(m.body || "")}</div><time>${esc(stamp)}</time></div></article>`;
+      const atts = Array.isArray(m.attachments) ? m.attachments : [];
+      const media = atts.map(a => {
+        const url = chatSignedUrls[a.p];
+        if (!url) return `<div class="sc-chat-file-unavailable">📎 ${esc(a.n || "Fichier")} · indisponible</div>`;
+        if (/^image\//.test(a.t || "")) return `<a class="sc-chat-image-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img class="sc-chat-image" src="${esc(url)}" alt="${esc(a.n || "Image partagée")}" loading="lazy"></a>`;
+        return `<a class="sc-chat-pdf" href="${esc(url)}" target="_blank" rel="noopener noreferrer">📄 <span>${esc(a.n || "Document PDF")}</span><b>Ouvrir ↗</b></a>`;
+      }).join("");
+      const rs = chatReactions[m.id] || [];
+      const reactionBar = CHAT_REACTION_OPTIONS.map(em => {
+        const users = rs.filter(x => x.reaction === em), own = users.some(x => x.user_id === me);
+        return `<button type="button" class="sc-chat-react${own ? " on" : ""}" data-chat-react="${em}" data-chat-id="${esc(m.id)}" aria-label="Réagir ${em}" title="Réagir ${em}">${em}${users.length ? `<small>${users.length}</small>` : ""}</button>`;
+      }).join("");
+      return `<article class="sc-chat-message${mine ? " mine" : ""}">${!mine ? `<span class="sc-chat-avatar">${esc(shInit(m.author_name))}</span>` : ""}<div class="sc-chat-message-content"><div class="sc-chat-bubble"><div class="sc-chat-author">${mine ? "Vous" : esc(m.author_name || "Étudiant")}</div>${m.body ? `<div class="sc-chat-body">${shLinkify(m.body)}</div>` : ""}${media ? `<div class="sc-chat-media">${media}</div>` : ""}<time>${esc(stamp)}</time></div><div class="sc-chat-reactions">${reactionBar}</div></div></article>`;
     }).join("");
     box.scrollTop = box.scrollHeight;
   };
@@ -7737,18 +7786,26 @@ async function renderPartage() {
     chatRows = [];
     const box = root.querySelector("#scChatMessages"); if (box) box.innerHTML = `<div class="sc-chat-empty">Chargement des messages…</div>`;
     chatStatus("Chargement…", false);
-    const r = await db.from("share_chat_messages").select("id,group_id,user_id,author_name,body,created_at").eq("group_id", group).order("created_at", {ascending:true}).limit(100);
+    const r = await db.from("share_chat_messages").select("id,group_id,user_id,author_name,body,attachments,created_at").eq("group_id", group).order("created_at", {ascending:true}).limit(100);
     if (r.error) { console.error("Chat load:", r.error); chatStatus("Impossible de charger les messages. Réessayez.", false); if (box) box.innerHTML = `<div class="sc-chat-empty">Le chat est momentanément indisponible.</div>`; return; }
-    chatRows = r.data || []; paintChat();
+    chatRows = r.data || [];
+    chatSignedUrls = Object.create(null);
+    await Promise.all([chatSignAttachments(chatRows), loadChatReactions(chatRows.map(x => x.id))]);
+    paintChat();
     stopChatRealtime(); chatGroup = group;
-    chatChannel = db.channel("share-chat:" + group).on("postgres_changes", {event:"INSERT", schema:"public", table:"share_chat_messages", filter:"group_id=eq." + group}, payload => {
-      const msg = payload.new;
-      if (!msg || msg.group_id !== chatGroup || chatRows.some(x => x.id === msg.id)) return;
-      chatRows.push(msg); paintChat();
-    }).subscribe(status => {
-      if (status === "SUBSCRIBED") chatStatus("● متصل · رسائل مباشرة", true);
-      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") chatStatus("انقطع الاتصال · حاول إعادة فتح الشات", false);
-    });
+    chatChannel = db.channel("share-chat:" + group)
+      .on("postgres_changes", {event:"INSERT", schema:"public", table:"share_chat_messages", filter:"group_id=eq." + group}, async payload => {
+        const msg = payload.new;
+        if (!msg || msg.group_id !== chatGroup || chatRows.some(x => x.id === msg.id)) return;
+        chatRows.push(msg); await chatSignAttachments([msg]); await loadChatReactions(chatRows.map(x => x.id)); paintChat();
+      })
+      .on("postgres_changes", {event:"*", schema:"public", table:"share_chat_reactions", filter:"group_id=eq." + group}, payload => {
+        const row = payload.new || payload.old;
+        if (row?.message_id) refreshChatReaction(row.message_id);
+      }).subscribe(status => {
+        if (status === "SUBSCRIBED") chatStatus("● متصل · رسائل مباشرة", true);
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") chatStatus("انقطع الاتصال · حاول إعادة فتح الشات", false);
+      });
   };
   const openChat = () => {
     if (S.cur === "general") return showToast("الشات متاح داخل مجموعة كل Option.");
@@ -7757,14 +7814,54 @@ async function renderPartage() {
   };
   const sendChatMessage = async form => {
     if (chatSending || !S.cur || S.cur === "general") return;
-    const input = form.querySelector("#scChatInput"), button = form.querySelector("#scChatSend"), body = input.value.trim();
-    if (!body) return;
+    const input = form.querySelector("#scChatInput"), button = form.querySelector("#scChatSend");
+    const fileInput = form.querySelector("#scChatFile"), body = input.value.trim(), file = fileInput?.files?.[0] || null;
+    if (!body && !file) return;
+    if (file) {
+      const allowed = ["image/png","image/jpeg","image/webp","image/gif","application/pdf"];
+      if (!allowed.includes(file.type)) return showToast("Format non accepté. Choisissez une image ou un PDF.");
+      if (file.size > 5 * 1024 * 1024) return showToast("Le fichier dépasse la limite de 5 Mo.");
+    }
     chatSending = true; button.disabled = true; button.textContent = "Envoi…";
-    const r = await db.from("share_chat_messages").insert({group_id:S.cur, body}).select("id,group_id,user_id,author_name,body,created_at").single();
-    chatSending = false; button.disabled = false; button.textContent = "Envoyer ➤";
-    if (r.error) { console.error("Chat send:", r.error); showToast("Message non envoyé. Vérifiez votre accès puis réessayez."); return; }
-    input.value = "";
-    if (!chatRows.some(x => x.id === r.data.id)) { chatRows.push(r.data); paintChat(); }
+    let uploadedPath = null;
+    try {
+      const attachments = [];
+      if (file) {
+        const safeName = file.name.normalize("NFKD").replace(/[^\w.\-]+/g, "_").slice(-70) || "fichier";
+        uploadedPath = `${S.cur}/${me}/${Date.now()}-${safeName}`;
+        const up = await db.storage.from("share-files").upload(uploadedPath, file, {contentType:file.type, upsert:false});
+        if (up.error) throw up.error;
+        attachments.push({p:uploadedPath,n:file.name,t:file.type,s:file.size});
+      }
+      const r = await db.from("share_chat_messages")
+        .insert({group_id:S.cur, body, attachments})
+        .select("id,group_id,user_id,author_name,body,attachments,created_at").single();
+      if (r.error) throw r.error;
+      const msg = r.data;
+      if (uploadedPath) await chatSignAttachments([msg]);
+      if (!chatRows.some(x => x.id === msg.id)) chatRows.push(msg);
+      input.value = ""; if (fileInput) fileInput.value = ""; chatFilePreview(); paintChat();
+    } catch (e) {
+      if (uploadedPath) await db.storage.from("share-files").remove([uploadedPath]);
+      console.error("Chat send:", e);
+      showToast("Message non envoyé : " + (e.message || "vérifiez votre accès et réessayez."));
+    } finally {
+      chatSending = false; button.disabled = false; button.textContent = "Envoyer ➤";
+    }
+  };
+  const toggleChatReaction = async (messageId, emoji) => {
+    if (!CHAT_REACTION_OPTIONS.includes(emoji)) return;
+    const rows = chatReactions[messageId] || [], own = rows.find(x => x.user_id === me);
+    let r;
+    if (own?.reaction === emoji) {
+      r = await db.from("share_chat_reactions").delete().eq("message_id", messageId).eq("user_id", me);
+    } else if (own) {
+      r = await db.from("share_chat_reactions").update({reaction:emoji}).eq("message_id", messageId).eq("user_id", me);
+    } else {
+      r = await db.from("share_chat_reactions").insert({message_id:messageId,group_id:chatGroup,reaction:emoji});
+    }
+    if (r.error) { console.warn("Chat reaction:", r.error); showToast("Impossible d'enregistrer la réaction."); return; }
+    await refreshChatReaction(messageId);
   };
   const openGroup = () => { closeChat(); lsSet("ish_share_cur", S.cur); S.kind = "all"; S.q = ""; S.stats = null; S.openCom.clear(); shell(); stats(); load(true); };
 
@@ -8030,6 +8127,9 @@ async function renderPartage() {
     if (rr && p) { rr.closest(".sc-reactwrap").classList.remove("open"); return setReaction(p, rr.dataset.r); }
     const mi = t.closest("[data-m]"); if (mi && p) { mi.closest(".sc-menu").classList.add("hidden"); return postMenu(p, mi.dataset.m); }
     const im = t.closest("[data-img]"); if (im && p) return lightbox(p, +im.dataset.img);
+    const chatReact = t.closest("[data-chat-react]");
+    if (chatReact) return toggleChatReaction(chatReact.dataset.chatId, chatReact.dataset.chatReact);
+    if (t.closest("[data-chat-file-remove]")) { const fi = chatFileInput(); if (fi) fi.value = ""; chatFilePreview(); return; }
     const a = t.closest("[data-a]"); if (!a) return;
     const act = a.dataset.a;
     if (act === "chat-open") return openChat();
@@ -8070,7 +8170,10 @@ async function renderPartage() {
   });
   let qt = null;
   root.addEventListener("input", e => { if (e.target && e.target.id === "scQ") { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; load(true); }, 350); } });
-  root.addEventListener("change", e => { if (e.target && e.target.id === "scG") { S.cur = e.target.value; openGroup(); } });
+  root.addEventListener("change", e => {
+    if (e.target && e.target.id === "scG") { S.cur = e.target.value; openGroup(); }
+    if (e.target && e.target.id === "scChatFile") chatFilePreview();
+  });
 
   // ---------- Démarrage ----------
   try {
@@ -15320,6 +15423,37 @@ body{background:#f4f7f8;color:#263b4b}
  .sc-chat-message{max-width:94%}
  .sc-chat-form{padding:9px;gap:7px}
  .sc-chat-form button{padding:0 11px}
+}
+</style>
+
+
+<style id="ish-chat-media-reactions-v7">
+.sc-chat-form{align-items:flex-end}
+.sc-chat-attach{display:flex;flex:0 0 auto;align-items:center;gap:5px;min-height:42px;padding:0 10px;border:1px solid #dce6e9;border-radius:11px;background:#f4f8f8;color:#147e77;font-size:11px;font-weight:800;cursor:pointer}
+.sc-chat-attach:hover{background:#eaf5f3;border-color:#b9dcd6}
+.sc-chat-attachment-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px;padding:8px 10px;border:1px solid #dce9e7;border-radius:10px;background:#f4faf9;color:#3d5967;font-size:11px}
+.sc-chat-attachment-preview[hidden]{display:none!important}
+.sc-chat-attachment-preview button{border:0;background:transparent;color:#a33b45;font-size:14px;cursor:pointer}
+.sc-chat-message-content{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
+.sc-chat-message.mine .sc-chat-message-content{align-items:flex-end}
+.sc-chat-media{display:grid;gap:7px;margin-top:7px}
+.sc-chat-image-link{display:block;max-width:min(300px,65vw);border-radius:10px;overflow:hidden}
+.sc-chat-image{display:block;max-width:100%;max-height:260px;object-fit:cover}
+.sc-chat-pdf{display:flex;align-items:center;gap:8px;max-width:280px;padding:10px;border:1px solid #dce7eb;border-radius:10px;background:#f8fbfb;color:#21485b;text-decoration:none;font-size:11px}
+.sc-chat-pdf span{flex:1;min-width:0;overflow-wrap:anywhere}
+.sc-chat-pdf b{color:#137e76;white-space:nowrap;font-size:10px}
+.sc-chat-file-unavailable{color:#8a989f;font-size:10px}
+.sc-chat-reactions{display:flex;flex-wrap:wrap;gap:4px}
+.sc-chat-react{display:inline-flex;align-items:center;gap:4px;min-height:25px;padding:2px 7px;border:1px solid #e0e9ed;border-radius:999px;background:#fff;color:#425b69;font-size:13px;cursor:pointer}
+.sc-chat-react:hover{border-color:#9bcfc5;background:#f1f8f6}
+.sc-chat-react.on{border-color:#8bc9bd;background:#e6f4f0;box-shadow:0 0 0 1px rgba(22,143,135,.08)}
+.sc-chat-react small{font-size:9px;font-weight:800;color:#3e6770}
+.sc-chat-form textarea{min-height:42px}
+@media(max-width:640px){
+ .sc-chat-attach{padding:0 8px;font-size:10px}
+ .sc-chat-attach span{display:none}
+ .sc-chat-image-link{max-width:min(250px,68vw)}
+ .sc-chat-image{max-height:220px}
 }
 </style>
 
