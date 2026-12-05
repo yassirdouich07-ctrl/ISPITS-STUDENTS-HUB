@@ -7682,6 +7682,7 @@ async function renderPartage() {
       : `<div class="sc-tabs">${S.access.map(id => `<button type="button" class="sc-tab${id === S.cur ? " on" : ""}" data-g="${esc(id)}">${id === "general" ? "🌍 Général" : "🎓 " + esc(gname(id))}</button>`).join("")}</div>`;
     root.innerHTML = `<div class="sc-cover" style="--h:${shHue(S.cur)}"><small>COMMUNAUTÉ</small><h2>${esc(gname(S.cur))}</h2><span id="scStats"></span>${coverBtns()}</div>
       <div class="sc-grid"><div class="sc-main">
+        <nav class="sc-community-nav" aria-label="Navigation Communauté"><button type="button" class="on" data-a="feed-home">Publications</button><button type="button" data-a="chat-open">Chat de l’option</button><button type="button" data-a="dm-home">Messages privés</button></nav>
         ${sw}
         ${S.cur !== "general" ? `<button type="button" class="sc-chat-launch" data-a="chat-open"><span class="sc-chat-launch-icon">💬</span><span><strong>Chat privé de l'option</strong><small>Échangez en direct avec les étudiants de ${esc(gname(S.cur))}</small></span><span class="sc-chat-launch-arrow">Ouvrir →</span></button>
         <section class="sc-chat-panel" id="scChatPanel" hidden>
@@ -7863,7 +7864,61 @@ async function renderPartage() {
     if (r.error) { console.warn("Chat reaction:", r.error); showToast("Impossible d'enregistrer la réaction."); return; }
     await refreshChatReaction(messageId);
   };
-  const openGroup = () => { closeChat(); lsSet("ish_share_cur", S.cur); S.kind = "all"; S.q = ""; S.stats = null; S.openCom.clear(); shell(); stats(); load(true); };
+  const openGroup = () => { dmStopRealtime(); closeChat(); lsSet("ish_share_cur", S.cur); S.kind = "all"; S.q = ""; S.stats = null; S.openCom.clear(); shell(); stats(); load(true); };
+
+  // ---------- Messages privés entre étudiants (toutes options) ----------
+  let dmChannel = null, dmPeer = null, dmRows = [], dmBusy = false;
+  const dmStopRealtime = () => { if (dmChannel) { db.removeChannel(dmChannel); dmChannel = null; } };
+  const dmPeerId = row => row.sender_id === me ? row.recipient_id : row.sender_id;
+  const dmName = async uid => {
+    const r = await db.rpc("share_profile", { uid });
+    return r.data || { id:uid, name:"Étudiant", option_name:"", semestre:"" };
+  };
+  const dmHome = async () => {
+    closeChat(); dmStopRealtime(); S.view = "dm"; dmPeer = null; dmRows = [];
+    root.innerHTML = `<div class="sc-dm-page"><div class="sc-dm-top"><button type="button" class="tt-chip" data-a="dm-back">← Retour à Communauté</button><div><h2>Messages privés</h2><p>Échangez directement avec n’importe quel étudiant approuvé de l’ISPITS.</p></div></div><div class="sc-dm-layout"><section class="sc-dm-list"><div class="sc-dm-search"><input id="scDmSearch" type="search" placeholder="Rechercher un étudiant par son nom…" autocomplete="off"><div id="scDmResults"></div></div><h3>Vos conversations</h3><div id="scDmInbox"><p class="search-hint">Chargement des conversations…</p></div></section><section class="sc-dm-thread" id="scDmThread"><div class="sc-dm-placeholder">✉️<strong>Vos messages privés</strong><span>Choisissez une conversation ou recherchez un étudiant pour commencer.</span></div></section></div></div>`;
+    await dmLoadInbox();
+    dmChannel = db.channel("share-private-messages:" + me).on("postgres_changes", {event:"*",schema:"public",table:"share_private_messages"}, payload => {
+      const row = payload.new || payload.old;
+      if (!row || (row.sender_id !== me && row.recipient_id !== me)) return;
+      if (dmPeer && (row.sender_id === dmPeer.id || row.recipient_id === dmPeer.id)) dmLoadThread(dmPeer.id, false);
+      dmLoadInbox();
+    }).subscribe();
+  };
+  const dmLoadInbox = async () => {
+    const box = root.querySelector("#scDmInbox"); if (!box) return;
+    const r = await db.from("share_private_messages").select("id,sender_id,recipient_id,body,created_at,read_at").or(`sender_id.eq.${me},recipient_id.eq.${me}`).order("created_at",{ascending:false}).limit(500);
+    if (r.error) { box.innerHTML = `<p class="search-hint">Impossible de charger les conversations.</p>`; return; }
+    const latest = new Map(); (r.data||[]).forEach(m => { const id=dmPeerId(m); if (!latest.has(id)) latest.set(id,m); });
+    const entries = await Promise.all([...latest.entries()].map(async ([id,m]) => ({id,m,profile:await dmName(id)})));
+    box.innerHTML = entries.length ? entries.map(x => `<button type="button" class="sc-dm-person${dmPeer?.id===x.id?" on":""}" data-dm-open="${esc(x.id)}"><span class="sc-dm-avatar">${esc((x.profile.name||"É").slice(0,1).toUpperCase())}</span><span class="sc-dm-person-main"><strong>${esc(x.profile.name)}</strong><small>${esc(x.m.body.slice(0,72))}</small></span><time>${esc(shAgo(x.m.created_at))}</time>${x.m.recipient_id===me&&!x.m.read_at?`<i class="sc-dm-unread"></i>`:""}</button>`).join("") : `<div class="sc-dm-empty">Aucune conversation pour le moment. Recherchez un étudiant pour lui écrire.</div>`;
+  };
+  const dmSearch = async q => {
+    const box = root.querySelector("#scDmResults"); if (!box) return;
+    if (!q.trim()) { box.innerHTML=""; return; }
+    box.innerHTML = `<p class="search-hint">Recherche…</p>`;
+    const r = await db.rpc("share_dm_search_students",{q:q.trim()});
+    if (r.error) { box.innerHTML=`<p class="search-hint">Recherche indisponible.</p>`; return; }
+    box.innerHTML = (r.data||[]).length ? `<div class="sc-dm-result-list">${r.data.map(x=>`<button type="button" class="sc-dm-person" data-dm-open="${esc(x.user_id)}"><span class="sc-dm-avatar">${esc((x.full_name||"É").slice(0,1).toUpperCase())}</span><span class="sc-dm-person-main"><strong>${esc(x.full_name)}</strong><small>${esc([x.filiere,x.semestre].filter(Boolean).join(" · ")||"Étudiant ISPITS")}</small></span><b>Écrire →</b></button>`).join("")}</div>`:`<p class="search-hint">Aucun étudiant approuvé trouvé.</p>`;
+  };
+  const dmLoadThread = async (uid, markRead=true) => {
+    dmPeer = await dmName(uid); const box=root.querySelector("#scDmThread"); if (!box) return;
+    const r=await db.from("share_private_messages").select("id,sender_id,recipient_id,body,created_at,read_at").or(`and(sender_id.eq.${me},recipient_id.eq.${uid}),and(sender_id.eq.${uid},recipient_id.eq.${me})`).order("created_at",{ascending:true}).limit(300);
+    if (r.error) { box.innerHTML=`<p class="search-hint">Impossible d’ouvrir cette conversation.</p>`; return; }
+    dmRows=r.data||[];
+    if (markRead) { const unread=dmRows.filter(x=>x.recipient_id===me&&!x.read_at).map(x=>x.id); if(unread.length) await db.from("share_private_messages").update({read_at:new Date().toISOString()}).in("id",unread); }
+    box.innerHTML=`<header class="sc-dm-thread-head"><span class="sc-dm-avatar">${esc((dmPeer.name||"É").slice(0,1).toUpperCase())}</span><div><strong>${esc(dmPeer.name)}</strong><small>${esc([dmPeer.option_name,dmPeer.semestre].filter(Boolean).join(" · ")||"Étudiant ISPITS")}</small></div><button type="button" class="tt-chip" data-a="dm-profile" data-dm-user="${esc(uid)}">Profil</button></header><div class="sc-dm-messages" id="scDmMessages">${dmRows.length?dmRows.map(m=>`<div class="sc-dm-bubble-wrap ${m.sender_id===me?"mine":""}"><div class="sc-dm-bubble">${esc(m.body).replace(/\n/g,"<br>")}</div><time>${esc(new Date(m.created_at).toLocaleString("fr-FR",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"}))}</time></div>`).join(""): `<div class="sc-dm-empty">C’est le début de votre conversation. Envoyez le premier message.</div>`}</div><form id="scDmForm" class="sc-dm-compose"><textarea id="scDmInput" rows="2" maxlength="4000" placeholder="Écrire un message…"></textarea><button type="submit">Envoyer ➤</button></form>`;
+    const messages=root.querySelector("#scDmMessages"); if(messages) messages.scrollTop=messages.scrollHeight;
+    await dmLoadInbox();
+  };
+  const dmSend = async form => {
+    if(dmBusy||!dmPeer) return; const input=form.querySelector("#scDmInput"), body=input.value.trim(); if(!body)return;
+    dmBusy=true; const btn=form.querySelector("button"); btn.disabled=true;
+    const r=await db.from("share_private_messages").insert({sender_id:me,recipient_id:dmPeer.id,body}).select("id,sender_id,recipient_id,body,created_at,read_at").single();
+    dmBusy=false; btn.disabled=false;
+    if(r.error){showToast("Message non envoyé. Vérifiez que le compte destinataire est approuvé.");return;}
+    input.value=""; dmRows.push(r.data); await dmLoadThread(dmPeer.id,false); await dmLoadInbox();
+  };
 
   // ---------- Profil d'un étudiant ----------
   const fmtJoined = d => d ? new Date(d).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) : "";
@@ -7875,12 +7930,12 @@ async function renderPartage() {
         <div class="sc-prof-body"><div class="sc-prof-av">${shAv(d.name)}</div>
           <div class="sc-prof-id"><h2>${esc(d.name)} ${badge}</h2>${d.username ? `<small>@${esc(d.username)}</small>` : ""}
             <div class="sc-prof-chips">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div></div>
-          <div class="sc-prof-act">${self ? `<button type="button" class="primary-btn" data-a="editme">Modifier mon profil</button>` : `<button type="button" class="primary-btn${d.is_following ? " ghost" : ""}" data-a="follow">${d.is_following ? "✓ Abonné" : "+ Suivre"}</button>`}</div></div>
+          <div class="sc-prof-act">${self ? `<button type="button" class="primary-btn" data-a="editme">Modifier mon profil</button>` : `<button type="button" class="primary-btn" data-a="dm-start" data-dm-user="${esc(d.id)}">✉️ Message</button><button type="button" class="primary-btn${d.is_following ? " ghost" : ""}" data-a="follow">${d.is_following ? "✓ Abonné" : "+ Suivre"}</button>`}</div></div>
         <div class="sc-prof-stats"><div><b>${d.posts}</b><span>Publications</span></div><div><b>${d.likes}</b><span>J'aime reçus</span></div><button type="button" class="sc-stat" data-a="flist" data-k="followers"><b id="scFol">${d.followers}</b><span>Abonnés</span></button><button type="button" class="sc-stat" data-a="flist" data-k="following"><b>${d.following}</b><span>Abonnements</span></button></div></div>
       <h3 class="sc-sec">Publications</h3><div id="scFeed"><div class="sc-skel"></div></div><div id="scMore"></div>`;
   };
   const openProfile = async uid => {
-    stopChatRealtime();
+    dmStopRealtime(); stopChatRealtime();
     const r = await db.rpc("share_profile", { uid });
     if (r.error || !r.data) { showToast("Profil indisponible."); return; }
     S.view = "profile"; S.prof = r.data; S.openCom.clear();
@@ -8121,6 +8176,7 @@ async function renderPartage() {
     if (!t.closest(".sc-mwrap")) root.querySelectorAll(".sc-menu:not(.hidden)").forEach(m => m.classList.add("hidden"));
     if (!t.closest(".sc-reactwrap")) root.querySelectorAll(".sc-reactwrap.open").forEach(w => w.classList.remove("open"));
     const au = t.closest("[data-u]"); if (au) return openProfile(au.dataset.u);
+    const dmOpen = t.closest("[data-dm-open]"); if (dmOpen) return dmLoadThread(dmOpen.dataset.dmOpen);
     const g = t.closest("[data-g]"); if (g) { S.cur = g.dataset.g; return openGroup(); }
     const kd = t.closest("[data-kind]"); if (kd && S.view === "feed") { S.kind = kd.dataset.kind; root.querySelectorAll("[data-kind]").forEach(b => b.classList.toggle("on", b === kd)); return load(true); }
     const rr = t.closest("[data-r]"); const card = t.closest(".sc-post"), p = card && findPost(card.dataset.p);
@@ -8133,6 +8189,11 @@ async function renderPartage() {
     const a = t.closest("[data-a]"); if (!a) return;
     const act = a.dataset.a;
     if (act === "chat-open") return openChat();
+    if (act === "feed-home") return openGroup();
+    if (act === "dm-home") return dmHome();
+    if (act === "dm-back") { dmStopRealtime(); return openGroup(); }
+    if (act === "dm-profile") return openProfile(a.dataset.dmUser);
+    if (act === "dm-start") { const uid=a.dataset.dmUser; await dmHome(); return dmLoadThread(uid); }
     if (act === "chat-close") { closeChat(); return; }
     if (act === "new") return compose(a.dataset.k);
     if (act === "me") return openProfile(me);
@@ -8163,13 +8224,17 @@ async function renderPartage() {
     }
   });
   root.addEventListener("submit", e => {
+    if (e.target && e.target.id === "scDmForm") { e.preventDefault(); dmSend(e.target); return; }
     if (e.target && e.target.id === "scChatForm") { e.preventDefault(); sendChatMessage(e.target); return; }
     const f = e.target.closest(".sc-cform"); if (!f) return; e.preventDefault();
     const card = f.closest(".sc-post"), p = card && findPost(card.dataset.p), inp = f.querySelector("input"), txt = inp.value.trim();
     if (p && txt) { inp.value = ""; addComment(p, txt, f.dataset.parent || null); }
   });
   let qt = null;
-  root.addEventListener("input", e => { if (e.target && e.target.id === "scQ") { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; load(true); }, 350); } });
+  root.addEventListener("input", e => {
+    if (e.target && e.target.id === "scDmSearch") { clearTimeout(qt); qt = setTimeout(() => dmSearch(e.target.value), 250); return; }
+    if (e.target && e.target.id === "scQ") { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; load(true); }, 350); }
+  });
   root.addEventListener("change", e => {
     if (e.target && e.target.id === "scG") { S.cur = e.target.value; openGroup(); }
     if (e.target && e.target.id === "scChatFile") chatFilePreview();
@@ -15459,3 +15524,13 @@ body{background:#f4f7f8;color:#263b4b}
 
 </body>
 </html>
+
+
+/* Community private messaging — stays inside the Communauté section */
+.sc-community-tools{margin:0 0 13px}.sc-dm-entry{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:1px solid #d7e6ed;border-radius:15px;background:linear-gradient(110deg,#f0f6fa,#fff);color:#12324a;text-align:left;cursor:pointer}.sc-dm-entry>span:first-child{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e1edf4;font-size:20px}.sc-dm-entry>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.sc-dm-entry strong{font-size:13px}.sc-dm-entry small{font-size:11px;color:#718391}.sc-dm-entry>b{font-size:11px;color:#11766f;white-space:nowrap}
+.sc-dm-page{display:grid;gap:16px}.sc-dm-top{display:grid;gap:12px}.sc-dm-top h2{margin:0;color:#12324a;font-size:24px}.sc-dm-top p{margin:4px 0 0;color:#718391;font-size:13px}.sc-dm-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:14px;min-height:560px}.sc-dm-list,.sc-dm-thread{min-width:0;border:1px solid #e1e9ed;border-radius:16px;background:#fff;overflow:hidden}.sc-dm-search{padding:13px;border-bottom:1px solid #edf1f3}.sc-dm-search input{width:100%;padding:11px 12px;border:1px solid #dce5e9;border-radius:10px;font:inherit;font-size:13px}.sc-dm-list h3{margin:14px 14px 8px;color:#12324a;font-size:13px}.sc-dm-person{display:flex;align-items:center;gap:10px;width:100%;padding:11px 13px;border:0;border-top:1px solid #f0f3f5;background:#fff;text-align:left;cursor:pointer;color:#263b4b}.sc-dm-person:hover,.sc-dm-person.on{background:#f2f8f7}.sc-dm-avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#e3f0ed;color:#11766f;font-weight:800}.sc-dm-person-main{display:grid;gap:3px;flex:1;min-width:0}.sc-dm-person-main strong{font-size:12px}.sc-dm-person-main small{overflow:hidden;color:#718391;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.sc-dm-person time{color:#8997a1;font-size:10px;white-space:nowrap}.sc-dm-person>b{color:#11766f;font-size:10px}.sc-dm-unread{width:8px;height:8px;border-radius:50%;background:#159c94}.sc-dm-result-list{margin-top:8px;border:1px solid #e5ecef;border-radius:10px;overflow:hidden}.sc-dm-thread{display:flex;flex-direction:column;min-height:560px}.sc-dm-thread-head{display:flex;align-items:center;gap:10px;padding:13px;border-bottom:1px solid #e8eef1}.sc-dm-thread-head>div{display:grid;gap:3px;flex:1}.sc-dm-thread-head strong{color:#12324a;font-size:13px}.sc-dm-thread-head small{color:#718391;font-size:11px}.sc-dm-messages{display:flex;flex:1;flex-direction:column;gap:10px;max-height:440px;min-height:360px;overflow:auto;padding:16px;background:#f8fafb}.sc-dm-bubble-wrap{display:flex;max-width:82%;flex-direction:column;align-self:flex-start;gap:4px}.sc-dm-bubble-wrap.mine{align-self:flex-end}.sc-dm-bubble{padding:10px 12px;border:1px solid #e4eaed;border-radius:14px 14px 14px 4px;background:#fff;color:#263b4b;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.sc-dm-bubble-wrap.mine .sc-dm-bubble{border-color:#d5e9e4;border-radius:14px 14px 4px 14px;background:#eaf5f3}.sc-dm-bubble-wrap time{padding:0 4px;color:#8997a1;font-size:9px}.sc-dm-compose{display:flex;align-items:end;gap:8px;padding:12px;border-top:1px solid #e8eef1}.sc-dm-compose textarea{flex:1;min-width:0;resize:vertical;padding:10px;border:1px solid #dce5e9;border-radius:10px;font:inherit;font-size:13px}.sc-dm-compose button{padding:11px 14px;border:0;border-radius:10px;background:#12324a;color:#fff;font-weight:700;cursor:pointer}.sc-dm-compose button:disabled{opacity:.5}.sc-dm-placeholder,.sc-dm-empty{display:grid;place-items:center;gap:9px;padding:28px;text-align:center;color:#718391;font-size:12px}.sc-dm-placeholder{flex:1}.sc-dm-placeholder strong{color:#12324a;font-size:15px}.sc-prof-act{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:760px){.sc-dm-layout{grid-template-columns:1fr;min-height:0}.sc-dm-thread{min-height:480px}.sc-dm-messages{min-height:300px;max-height:420px}.sc-dm-person{padding:10px}.sc-dm-entry{padding:11px}.sc-dm-entry>b{font-size:10px}}
+
+
+/* Community internal navigation */
+.sc-community-nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px;padding:6px;border:1px solid #e1e9ed;border-radius:13px;background:#f7fafb}.sc-community-nav button{padding:9px 13px;border:0;border-radius:9px;background:transparent;color:#526779;font-size:12px;font-weight:750;cursor:pointer}.sc-community-nav button:hover,.sc-community-nav button:focus-visible{background:#eaf5f3;color:#11766f}.sc-community-nav button.on{background:#12324a;color:#fff;box-shadow:0 3px 9px rgba(18,50,74,.13)}@media(max-width:520px){.sc-community-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}.sc-community-nav button{padding:9px 5px;font-size:10px}}
