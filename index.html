@@ -6997,34 +6997,22 @@ function addBackButton(inner, label = "Retour au dashboard", handler = showHome)
 // Les modules d'un nouveau code s'ajoutent ensuite dans CURRICULUM (voir plus bas).
 const FILIERE_GROUPS = [
   { name: "Soins Infirmiers", options: [
-    { code: "IP", name: "Infirmier polyvalent" },
-    { code: "ISM", name: "Infirmier en santé mentale" },
-    { code: "IAR", name: "Infirmier en anesthésie réanimation" },
-    { code: "ISUSI", name: "Infirmier en soins d'urgence et soins intensifs" },
-    { code: "ISFSC", name: "Infirmier en santé communautaire" },
-    { code: "INP", name: "Infirmier en néonatologie" }
+    { code: "IP", name: "Infirmier Polyvalent" },
+    { code: "ISM", name: "Infirmier en Santé Mentale" },
+    { code: "INP", name: "Infirmier en Néonatologie et Pédiatrie" },
+    { code: "ISFSC", name: "Infirmier en Soins de Famille et Santé Communautaire" },
+    { code: "IAR", name: "Infirmier Anesthésiste-Réanimateur" }
   ] },
   { name: "Sage-Femme", options: [
     { code: "SF", name: "Sage-femme" }
   ] },
   { name: "Techniques de Santé", options: [
     { code: "LABO", name: "Laboratoire" },
-    { code: "SEN", name: "Santé et environnement" },
-    { code: "TRX", name: "Radiologie" },
-    { code: "DN", name: "Diététique / Nutrition" },
-    { code: "PP", name: "Préparateur en pharmacie" },
-    { code: "MB", name: "Maintenance biomédicale" },
-    { code: "SS", name: "Statistiques sanitaires" }
-  ] },
-  { name: "Rééducation et Réhabilitation", options: [
-    { code: "OPR", name: "Orthoprothésie" },
-    { code: "KIN", name: "Kinésithérapie / Physiothérapie" },
-    { code: "OPH", name: "Orthophonie" },
-    { code: "OPT", name: "Orthoptie" },
-    { code: "PSM", name: "Psychomotricité" }
+    { code: "RADIO", name: "Radiologie" },
+    { code: "SEV", name: "Santé Environnement" }
   ] },
   { name: "Assistance Médico-Sociale", options: [
-    { code: "AS", name: "Assistant social" }
+    { code: "AS", name: "Assistant Social" }
   ] }
 ];
 const FILIERES = FILIERE_GROUPS.flatMap(g => g.options.map(o => o.code));
@@ -7510,7 +7498,7 @@ function elLearn(box) {
 // Chaque étudiant accède à la communauté « Général » et à celle de son option (choix définitif, vérifié par le serveur).
 // L'administrateur accède à toutes les communautés.
 // =====================================
-const SH_GROUPS = [["general", "Général · toutes les options"], ["ip", "Infirmier polyvalent"], ["ism", "Infirmier en santé mentale"], ["iar", "Infirmier en anesthésie réanimation"], ["isu", "Infirmier en soins d'urgence et soins intensifs"], ["sf", "Sage-femme"], ["lab", "Laboratoire"], ["se", "Santé et environnement"], ["rad", "Radiologie"], ["diet", "Diététique / Nutrition"], ["pharm", "Préparateur en pharmacie"], ["mb", "Maintenance biomédicale"], ["stat", "Statistiques sanitaires"], ["orp", "Orthoprothésie"], ["kine", "Kinésithérapie / Physiothérapie"], ["orth", "Orthophonie"], ["orto", "Orthoptie"], ["psy", "Psychomotricité"], ["as", "Assistant social"]];
+const SH_GROUPS = [["general", "Général · toutes les options"], ["ip", "IP — Infirmier Polyvalent"], ["ism", "ISM — Infirmier en Santé Mentale"], ["lab", "LABO — Laboratoire"], ["rad", "RADIO — Radiologie"], ["inp", "INP — Infirmier en Néonatologie et Pédiatrie"], ["isfsc", "ISFSC — Infirmier en Soins de Famille et Santé Communautaire"], ["se", "SEV — Santé Environnement"], ["sf", "SF — Sage-femme"], ["iar", "IAR — Infirmier Anesthésiste-Réanimateur"], ["as", "AS — Assistant Social"]];
 const SH_KINDS = { discussion: "Discussion", question: "Question", resume: "Résumé", annale: "Annale", astuce: "Astuce" };
 const SH_REACT = [["like", "👍", "J'aime"], ["love", "❤️", "J'adore"], ["haha", "😂", "Haha"], ["wow", "😮", "Wow"], ["sad", "😢", "Triste"]];
 const shReact = t => SH_REACT.find(r => r[0] === t) || SH_REACT[0];
