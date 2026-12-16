@@ -8168,7 +8168,7 @@ async function renderPartage() {
     S.admin = await annCheckAdmin();
     const [g, m, ad] = await Promise.all([db.from("share_groups").select("id,name,sort").order("sort"), db.from("share_members").select("group_id").eq("user_id", me), db.from("admins").select("user_id")]);
     if (g.error) throw g.error; if (m.error) throw m.error;
-    S.groups = g.data || []; S.adm = new Set((ad.data || []).map(r => r.user_id));
+    S.groups = (g.data || []).filter(x => SH_GROUPS.some(([id]) => id === x.id)); S.adm = new Set((ad.data || []).map(r => r.user_id));
     const mine = (m.data || []).map(r => r.group_id), opt = mine.find(x => x !== "general");
     if (!S.admin && !opt) return chooseOption();
     if (!S.admin && !mine.includes("general")) await db.rpc("share_choose_option", { opt });
