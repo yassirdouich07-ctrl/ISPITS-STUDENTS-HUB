@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<noscript></noscript>
 
 <style>
 :root{
@@ -3404,6 +3404,76 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
 <style id="teacher-admin-v3-management">
 .teacher-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px;border-bottom:1px solid #e4edf1;padding-bottom:10px}.teacher-admin-tabs button{border:1px solid #dce7ec;background:#f7fafb;color:#29445b;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}.teacher-admin-tabs button.active{background:#e5f6f3;border-color:#9bd9d0;color:#087f79}.teacher-admin-tabs b{display:inline-flex;min-width:20px;justify-content:center;margin-left:4px;border-radius:20px;background:#fff;padding:1px 6px;font-size:11px}.teacher-admin-pane{display:none}.teacher-admin-pane.active{display:block}.teacher-admin-pane h3{margin:14px 0 6px;color:#14335c}.teacher-admin-v3 .teacher-admin-row{align-items:flex-start}.teacher-admin-v3 .teacher-admin-actions{max-width:420px}.teacher-admin-v3 .teacher-admin-actions button{font-size:12px;padding:8px 10px}.teacher-admin-v3 .teacher-account-list{max-height:52vh;overflow:auto;padding:2px}.teacher-admin-v3 .teacher-account-row small{line-height:1.45}.teacher-admin-v3 .teacher-status{display:inline-flex}.teacher-admin-v3 hr{border:0;border-top:1px solid #e5edf1;margin:18px 0}@media(max-width:620px){.teacher-admin-tabs{display:grid;grid-template-columns:1fr}.teacher-admin-tabs button{text-align:left;width:100%}.teacher-admin-v3 .teacher-admin-actions{max-width:none;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-admin-v3 .teacher-admin-actions button{white-space:normal;min-height:40px}.teacher-admin-v3 .teacher-account-list{max-height:58vh}.teacher-admin-v3 .teacher-admin-row{padding:12px}}
 </style>
+
+<style id="ish-mobile-refinement-v23">
+/* Mobile refinement: layout-only overrides. Desktop rules and application logic stay intact. */
+@media (max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  #appView,#appView>.layout,#appView .main-content,#appView .content-inner,
+  #appView #homePage,#appView #pageContent,#innerPage{min-width:0;max-width:100%}
+  #appView .main-content{
+    padding:18px 14px calc(104px + env(safe-area-inset-bottom,0px));
+  }
+  #appView .page-heading{
+    display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;
+    margin-bottom:16px;min-width:0;
+  }
+  #appView .page-heading h1,#appView .page-heading h2{
+    max-width:100%;font-size:clamp(21px,5.8vw,27px);line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  #appView .page-heading p{max-width:100%;font-size:13px;line-height:1.55}
+  #appView .resource-panel,#appView .teacher-panel,#appView .panel,
+  #appView .card{min-width:0;max-width:100%}
+  #appView .modules-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  #appView .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #appView .stats-grid>* ,#appView .modules-grid>*{min-width:0}
+  #appView input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  #appView select,#appView textarea{font-size:16px;max-width:100%;min-width:0}
+  #appView button,#appView [role="button"]{touch-action:manipulation}
+  #appView img,#appView video,#appView iframe{max-width:100%;height:auto}
+  #appView pre,#appView code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+  #appView .table-wrap,#appView .table-responsive,#appView .overflow-auto{
+    max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  }
+  #appView .modal-overlay{
+    position:fixed;inset:0;align-items:center;justify-content:center;
+    padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  #appView .modal{
+    width:100%;max-width:560px;max-height:calc(100dvh - 24px);
+    margin:auto;overflow-y:auto;overscroll-behavior:contain;
+  }
+  #appView .bnav,.bnav{
+    left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    height:66px;padding:6px;gap:3px;border-radius:19px;
+  }
+  #appView .bnav button,.bnav button{min-width:0;min-height:48px;font-size:10px;gap:3px}
+  #appView .bnav button .ico,.bnav button .ico{width:21px;height:21px;flex:0 0 21px}
+  #appView .sc-post{padding:13px 12px 8px;border-radius:15px}
+  #appView .sc-compose,#appView .sc-filters,#appView .sc-post,
+  #appView .sc-chat-panel{min-width:0;max-width:100%}
+  #appView .sc-chat-form{align-items:stretch;flex-wrap:wrap}
+  #appView .sc-chat-form textarea{flex:1 1 100%;width:100%;min-height:44px}
+  #appView .sc-chat-form button,#appView .sc-chat-attach{min-height:42px}
+  body.kb-open .bnav{display:none!important}
+}
+@media (max-width:420px){
+  #appView .main-content{padding-left:11px;padding-right:11px}
+  #appView .stats-grid{gap:8px}
+  #appView .stat-card{padding:11px}
+  #appView .stat-number{font-size:20px}
+  #appView .bnav,.bnav{left:7px;right:7px}
+  #appView .bnav button,.bnav button{font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  #appView *,#appView *::before,#appView *::after{
+    scroll-behavior:auto!important;animation:none!important;transition:none!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -3900,7 +3970,7 @@ html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip}
               <p>Pilotez votre parcours, mesurez vos acquis et planifiez votre progression.</p>
               <div class="academic-identity"><span class="academic-avatar" id="academicAvatar">É</span><span><strong id="academicStudentName">Mon parcours étudiant</strong><small id="academicStudentMeta">ISPITS Students Hub · Espace privé</small></span></div>
             </div>
-            <div class="academic-head-side"><span class="academic-private"><i></i> Données personnelles</span><div class="academic-date-label" id="academicTodayLabel"></div></div>
+            <div class="academic-head-side"><span class="academic-private"><i></i> Données personnelles</span><div class="academic-date-label" id="academicHeaderDateLabel"></div></div>
           </div>
           <div class="academic-report-line"><button type="button" class="academic-report-btn" id="academicPrintReport">↧ Exporter mon rapport académique</button></div>
           <nav class="ish-academic-nav" aria-label="Navigation dans Mon espace">
@@ -12392,7 +12462,11 @@ function renderAssistant() {
 
 // Sidebar navigation
 document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => openPage(button.dataset.page));
+  button.addEventListener("click", () => {
+    openPage(button.dataset.page);
+    // On phones, selecting a destination should also dismiss the drawer.
+    document.getElementById("sidebar")?.classList.remove("open");
+  });
 });
 
 // Dashboard cards
@@ -13416,7 +13490,7 @@ function renderAcademicManualTracking(state,goals=[],done=0){
  set('academicStudentName',name);set('academicStudentMeta',[meta.option||meta.filiere,meta.semestre?'Semestre '+String(meta.semestre).replace(/^S/i,''):null,'ISPITS Students Hub'].filter(Boolean).join(' · '));
  set('academicAvatar',String(name).trim().charAt(0).toUpperCase()||'É');
  const todayLabel=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
- set('academicTodayLabel',todayLabel);set('campusPortalDate',new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date()));
+ set('academicHeaderDateLabel',todayLabel);set('campusPortalDate',new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date()));
  const resources=document.getElementById('academicResourcesCount');if(resources&&resources.textContent==='—')resources.textContent='0';
  const list=document.getElementById('academicModuleList');if(list){list.innerHTML=modules.length?modules.map(m=>`<article class="academic-module-row"><div class="academic-module-main"><strong>${esc(m.name)}</strong><small>Progression déclarée · ${Math.max(0,Math.min(100,Number(m.progress)||0))}%</small><div class="academic-progress-track"><span style="width:${Math.max(0,Math.min(100,Number(m.progress)||0))}%"></span></div></div><div class="academic-module-control"><input type="range" min="0" max="100" step="5" value="${Math.max(0,Math.min(100,Number(m.progress)||0))}" data-academic-progress="${m.id}" aria-label="Progression ${esc(m.name)}"><output>${Math.max(0,Math.min(100,Number(m.progress)||0))}%</output><button type="button" data-academic-delete="${m.id}" aria-label="Supprimer ${esc(m.name)}">×</button></div></article>`).join(''):'<div class="sd-empty-small">Aucun module personnel. Ajoutez votre premier module pour suivre votre progression.</div>';
  list.querySelectorAll('[data-academic-progress]').forEach(input=>input.addEventListener('input',()=>{const st=sdReadState(),m=(st.academicModules||[]).find(x=>x.id===input.dataset.academicProgress);if(!m)return;m.progress=Number(input.value);sdWriteState(st);const out=input.parentElement.querySelector('output');if(out)out.textContent=m.progress+'%';const track=input.closest('.academic-module-row')?.querySelector('.academic-progress-track span');if(track)track.style.width=m.progress+'%';const arr=st.academicModules||[];set('academicOverallProgress',arr.length?Math.round(arr.reduce((a,x)=>a+(Number(x.progress)||0),0)/arr.length)+'%':'—')}));
