@@ -4376,6 +4376,10 @@ async function showDashboard(user) {
   const roleLabel = document.getElementById("userRole");
   if (roleLabel) roleLabel.textContent = currentRole === "teacher" || currentRole === "teacher-applicant" ? "Espace Enseignant" : currentRole === "admin" ? "Administration" : "Étudiant ISPITS";
 
+  // Update dashboard counters only after the app data constants and user role are ready.
+  setStats();
+  refreshStorageDocStat().catch(err => console.warn("Document counter:", err));
+
   document.getElementById("todayDate").textContent = new Intl.DateTimeFormat("fr-FR", {
     weekday:"long", day:"numeric", month:"long", year:"numeric"
   }).format(new Date());
@@ -4414,8 +4418,45 @@ function setStats() {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set("statFilieres", FILIERE_GROUPS.length);
   set("statOptions", FILIERES.length);
-  set("statFiches", FICHES.length);
-  set("statDocs", RESOURCES.length || "—");
+  set("statFiches", Array.isArray(FICHES) ? FICHES.length : 0);
+  // RESOURCES are the manually registered fallback entries; Storage files are counted separately below.
+  set("statDocs", Array.isArray(RESOURCES) ? RESOURCES.length : 0);
+}
+
+// Count real PDF resources in Supabase Storage (both buckets), recursively.
+// This is read-only and does not modify files or database records.
+async function refreshStorageDocStat() {
+  const el = document.getElementById("statDocs");
+  if (!el || !db?.storage) return;
+  const buckets = ["cours", "resumes"];
+  const seen = new Set();
+  async function walk(bucket, folder = "", depth = 0) {
+    if (depth > 8) return;
+    let data = null, error = null;
+    try {
+      ({ data, error } = await db.storage.from(bucket).list(folder, {
+        limit: 1000, sortBy: { column: "name", order: "asc" }
+      }));
+    } catch (e) { return; }
+    if (error || !Array.isArray(data)) return;
+    const jobs = [];
+    for (const item of data) {
+      const name = String(item?.name || "");
+      if (!name || name === ".emptyFolderPlaceholder") continue;
+      const full = folder ? folder + "/" + name : name;
+      if (item.id && /\.pdf$/i.test(name)) seen.add(bucket + "/" + full);
+      else if (!item.id) jobs.push(walk(bucket, full, depth + 1));
+    }
+    await Promise.all(jobs);
+  }
+  const results = await Promise.all(buckets.map(bucket => walk(bucket)));
+  void results;
+  // Avoid double-counting any manually registered item that points to an already counted Storage path.
+  const manual = (Array.isArray(RESOURCES) ? RESOURCES : []).filter(r => {
+    const raw = String(r?.url || "");
+    return /^https?:\/\//i.test(raw) && ![...seen].some(path => raw.includes(path.split("/").slice(1).join("/")));
+  }).length;
+  el.textContent = String(seen.size + manual);
 }
 
 function showAuth() {
